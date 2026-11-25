@@ -1,22 +1,81 @@
-# beopgyesan.com — rapport de construction (en cours)
+# beopgyesan.com — rapport de construction (EN PAUSE, non validé)
 
-État au 2026-11-25, 21 h :
-- Volumes : `~/Documents/GitHub/reports/kr-litiges-volumes-2026-11-25.csv` (164 438, GO). SERP : `kr-litiges-serp-2026-11-25.md` (GO, 3 CLONE).
-- Config `_trame/_cfg-beopgyesan.com.json`, site généré, npm install fait.
-- FAIT : params `src/data/params-2026.json` (3 recherches officielles, ~90 sources law.go.kr / scourt / mohw / fsc), moteur `src/lib/engine/*` + 42 tests verts,
-  accueil pilier (`src/content/accueil.ts`, mini `sosongbiyong`), page méthode, pages de service, embeds, charte §10.5, favicon.
-- FAIT (21 h 45) : 25 pages outils (8 sous-agents), build 72 pages, tous les contrôles sans navigateur verts SAUF check-regles « chiffres à revoir » :
-  RE_MAJ n'a aucun mot coréen (확인일/업데이트) → la date « 법령 확인일 » de l'accueil n'est pas vue. Défaut de trame ; modifier le contrôle a été refusé (à juste titre), à corriger dans _trame.
-- Contrôles navigateur : premier écran, contraste, saisie verts ; check-layout 1 défaut (le test tape 99 999 999 dans le 소가 de l'accueil, valeur légitime ; plafond technique 100억 : faux positif pour un montant de procès, non contourné).
-- Tour 1 testeurs (8e2944e) : 6/6/5 · 7/6/5 · 7/7/7 → non validé ; corrections dans test-naif-2026-11-25/synthese.md.
-- Tour 2 (4dd1dc7) : 7/6/6 · 8/6/6 · 8/7/6 → non validé ; corrections dans tour2/synthese.md.
-- Tour 3 (22122c5) lancé : test-naif-2026-11-25-tour3/.
-- Réforme du 2026-10-02 (검찰청 → 공소청) : gosojang renvoie aux voies de recours de l'avis de décision (articles du 형사소송법 possiblement renumérotés : non relus).
+État au 2026-11-25, fin de session. Pause demandée par le coordinateur : une refonte de la trame doit être portée dans ce site avant tout nouveau tour.
 
-Points de droit non tranchés (sources contradictoires) : 등기촉탁 수수료 du 임차권등기명령 (3 000 / 4 000 / 18 000 원, non compté) ;
-ordre arrondi/9-10 du 전자소송 ; région de l'ex-광주광역시 après la fusion du 2026-07-01 ; chiffres 신복위 issus de copies archivées (site injoignable).
+## Validation testeurs naïfs : NON VALIDÉ
+Notes Clarté / Facilité / Utilité, testeurs 1 / 2 / 3, seuil 7 :
 
-Défauts de trame relevés : libelles-trame sans entrée ko ; check-cookies ne reconnaît pas la négation coréenne ; LegalIdentity sans libellés ko ;
-gen-flag-icon sans 'kr' ; check-domaines ne gère pas .kr ; MethodPage du gabarit = copie allemande d'un autre site.
+| Tour | Commit | Testeur 1 | Testeur 2 | Testeur 3 |
+|---|---|---|---|---|
+| 1 | 8e2944e | 6/6/5 | 7/6/5 | 7/7/7 |
+| 2 | 4dd1dc7 | 7/6/6 | 8/6/6 | 8/7/6 |
+| 3 | 22122c5 | 7/7/6 | 8/7/6 | 7/7/6 |
+| 4 (dernier testé) | d1212bf | 8/7/8 | 7/6/8 | 6/6/8 |
 
-- check-regles : RE_MAJ sans coréen ; check-trame DISCLAIMER : seul « 참고용 » reconnu en coréen (ajouté au pied de page).
+- Les corrections du tour 4 sont faites et commitées. Le dossier `reports/test-naif-2026-11-25-tour5/` contient version.txt et les captures, mais AUCUN testeur n'y a été lancé (pause).
+- Conséquence : `check-test-naif.py` lit le dossier tour5, qui n'a pas de rapport, et échoue. Avant de relancer : refaire les captures après le portage de la trame, puis lancer 3 testeurs dans un nouveau dossier.
+
+## Ce que les testeurs reprochent encore (tour 4)
+1. **Accueil.** Le haut de page « 소송비용 » parle à celui qui réclame de l'argent, ce qui fait fuir le débiteur et le pressé. → Corrigé après le tour, mais pas retesté : intro « 못 받은 월급, 벌금, 압류, 빚… », débiteur rassuré.
+2. **Champs repliés.** « ▸ 더 자세히 … 지금: » se lisait comme un bug. → Devenu « 더 입력하기 / 현재 입력값 ». Pas retesté ; la refonte de la trame touchera probablement ce point.
+3. **임금체불.** Le 퇴직금 était caché ; le plafond 700 + 700 / 1 000만 se lisait comme une erreur ; on ne savait pas qui paie les intérêts. → Corrigé. Reste à faire : le nombre de jours se saisit à la main, une date de départ avec calcul automatique serait mieux.
+4. **압류.**
+   - « 월급 250 + 통장 250 » se lisait comme 500 protégés.
+   - L'angle créancier était mélangé à celui du débiteur.
+   - La colonne 185만 était répétée sous chaque montant.
+   - Rien n'expliquait le délai de 2 semaines du 지급명령.
+   → Les quatre points sont corrigés.
+5. **Liste des 25 calculateurs.** Le jargon n'était pas expliqué (개인워크아웃, 신속채무조정, 임차권등기명령…). → Une ligne en mots simples sous chaque lien (ko).
+6. **범칙금.**
+   - Le lien vers 과태료 était trop bas ; c'est désormais un bouton dans le résultat.
+   - La phrase sur le 즉결심판 se lisait à l'envers ; elle est réécrite.
+   - Non traité : pour plus de 80 km/h, le tableau affiche un montant alors que l'alerte parle de voie pénale (à revérifier sur 시행령 별표8).
+7. **Mots non expliqués.** 1심, 공동인증서 : une aide a été ajoutée sur 공동인증서 (« 잘 모르면 '아니요' »), mais 1심 n'est toujours pas expliqué.
+
+## Contrôles (`npm run check`)
+- Tous verts, sauf trois points :
+  - **check-regles** : « pas de date de mise à jour visible ». RE_MAJ ne connaît aucun mot coréen, c'est un défaut de trame. Modifier la copie du contrôle a été refusé, à juste titre.
+  - **check-layout** : 1 faux positif. Le test tape 99 999 999 dans le 소가 de l'accueil, une valeur légitime pour un procès ; le plafond technique est de 100억. Non contourné.
+  - **check-premier-ecran** : vert (0 page fautive), après réduction des marges du héros de l'accueil.
+- vitest : 92 tests verts. Build : 72 pages, avec 0 lien mort.
+
+## Domaines (rien acheté)
+- Préféré : **beopgyesan.com**.
+- Libres : sosongbi.com, korealegalcost.com, sosonggyesan.com, sosongbiyong.com, apryugyesan.com.
+- Pris : beopbiyong.com. Le .kr n'a pas été vérifié, car check-domaines ne le gère pas. Détail dans `reports/DOMAINES.md`.
+
+## Contenu
+- Paramètres : `src/data/params-2026.json`, avec environ 90 sources officielles (law.go.kr, scourt, mohw, fsc, moel…).
+- Moteur : `src/lib/engine/*`. Bug d'arrondi du 인지대 corrigé : 5천만 donne bien 230 000.
+- 25 pages outils ko/en, une page méthode, un accueil pilier.
+- Réforme du 2026-10-02 (검찰청 → 공소청) : prise en compte dans gosojang et eumju, avec renvois prudents aux articles.
+
+## Points de droit à faire relire
+- 등기촉탁 수수료 (임차권등기명령) non compté.
+- Ordre arrondi / -10 % du 전자소송.
+- Région de l'ex-광주 après la fusion du 2026-07-01.
+- Chiffres 신복위 tirés de copies archivées.
+- Échéance du 새출발기금 au 2026-12-31.
+- Articles et arrêts cités de mémoire : 채무자회생법 556/557/567, 2006도346, 2016다35833, 2017다16778, 2023다302838.
+- Numérotation du 형사소송법 après la réforme 공소청.
+- Amendes moto, bus et camion non paramétrées.
+- Cas des années bissextiles dans `sursis`.
+- Formule d'annuité codée dans minis/sinsok.ts.
+
+## Défauts de trame relevés
+- libelles-trame : pas d'entrée ko.
+- check-cookies : ne reconnaît pas la négation coréenne.
+- check-trame : DISCLAIMER ne reconnaît que « 참고용 » en coréen.
+- check-regles : RE_MAJ n'a pas de coréen.
+- check-layout : faux positif « valeur trop grande » sur les montants.
+- LegalIdentity : pas de libellés ko.
+- gen-flag-icon : pas de 'kr'.
+- check-domaines : ne gère pas le .kr.
+- MethodPage du gabarit : copie allemande d'un autre site.
+- captures.mjs : ne capture aucune page du sitemap, seulement l'accueil et les pages passées en `--aussi`.
+
+## Icône (à copier par l'éditeur, non copiée)
+`public/favicon.svg` : « 법 » sur bleu #0047A0, coin rouge.
+
+## Git
+Dépôt local uniquement, sans remote ni push. Dernier commit : d7ed57b (prêt pour le tour 5 ; captures du tour 5 faites sur ce commit, aucun testeur lancé).
