@@ -12,7 +12,7 @@ export default (l: L): MiniSpec => {
   title: T(l, '민사소송 총비용 계산기', 'Civil lawsuit total cost calculator'),
   cta: '',
   exemple: (v) => T(l,
-    `예: ${man(v.soga, l)}을 청구하는 1심 소송, 내 변호사 수임료 ${man(v.fee, l)}`,
+    `예: ${man(v.soga, l)}을 청구하는 첫 재판(1심), 내 변호사 수임료 ${man(v.fee, l)}`,
     `Example for a ${won(v.soga, l)} first-instance claim with a ${won(v.fee, l)} lawyer fee`),
   inputs: [
     { id: 'soga', label: T(l, '청구 금액 (소가)', 'Amount claimed'), def: 50_000_000, unit: U(l), max: 100_000_000_000 },

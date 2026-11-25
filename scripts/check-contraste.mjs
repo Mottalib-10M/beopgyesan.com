@@ -168,6 +168,10 @@ function inspecter() {
     const propre = [...el.childNodes]
       .filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').trim();
     if (propre.length < 2) continue;
+    // Contenu d'un <details> fermé (hors son titre) : jamais peint. Chrome le garde en page (content-visibility) avec
+    // une boîte qui déborde de la carte : il était jugé sur le mauvais fond (faux défaut, poabystate.com, 2026-11-25).
+    const ferme = el.closest('details:not([open])');
+    if (ferme && !el.closest('summary')) continue;
     if (!visible(el)) continue;
     const s = getComputedStyle(el);
     const txt = rgba(s.color);

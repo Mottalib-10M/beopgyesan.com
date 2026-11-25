@@ -66,6 +66,8 @@ SERVICE = re.compile(
     r'chi-siamo|contatti|metodo(?=/|$)|glossario|note-legali|protezione-dati|domande-frequenti|glosario|o-nas|regulamin|polityka-prywatnosci|polityka-redakcyjna|slownik|'
     r'impressum|mentions|aviso|colofon|legal|privacy|datenschutz|confidentialite|privacidad|'
     r'disclaimer|haftungsausschluss|'
+    # 2026-11-25 (modelosautonomo.com) : « quienes-somos » (es) et voisins nl, it, de, ko (adresses latines) et en.
+    r'quienes-somos|quien-somos|aviso-legal|politica-de-privacidad|wie-zijn-wij|chi-sono|uber-uns|hoesa-sogae|about-us|contact-us|소개|문의|개인정보|이용약관|면책|'
     # « cgu » : abréviation française de conditions générales d'utilisation, page de service
     # au même titre que /terms/ (cartegrisesimple.fr, 2026-09-20)
     # « agb » en allemand et « protection-donnees » en francais sont les memes

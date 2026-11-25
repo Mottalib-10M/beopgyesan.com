@@ -130,6 +130,8 @@ DISCLAIMER = re.compile(
     r'danışmanlık değildir|tahmin|'
     # Italien (it-calendario-ponti, 2026-10-28) : « il sito non sostituisce una consulenza ».
     r'non sostituisc|'
+    # 2026-11-25 (modelosautonomo.com) : « estimación », « estimaciones » (es), et voisins nl, it, de, ko, en.
+    r'estimaci|no constituye|cálculo orientativo|geen (?:juridisch|financieel|fiscaal)? ?advies|indicatief|stima |stime |non costituisc|keine (?:rechts|steuer)beratung|추정|예상치|자문이 아닙니다|대체하지|for information only|'
     # Portugais (br-feriados, 2026-10-28) : « não substitui orientação jurídica ».
     r'n[ãa]o substitu|n[ãa]o constitu|'
     # Turc (tr-bayram, 2026-10-28) : « yatırım / hukuki tavsiye değildir », « bilgi amaçlıdır »,

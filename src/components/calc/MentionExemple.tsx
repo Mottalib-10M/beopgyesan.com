@@ -2,25 +2,30 @@
  * Mention posée sur un résultat calculé avec les valeurs d'exemple (testeurs naïfs du 2026-11-08,
  * RECETTE §15.8) : tant que le lecteur n'a modifié aucun champ, le résultat n'est pas le sien.
  * Elle disparaît dès la première saisie. À poser dans le bloc du résultat de tout calculateur
- * pré-rempli : `<MentionExemple lang={lang} touched={touched} suppose="…" modifiables={n} />`.
+ * pré-rempli : `<MentionExemple lang={lang} touched={touched} suppose="…" champs={visibles} />`.
  *
  * 2026-11-09 (testeurs naïfs de 11 sites) : « Example, not your result yet » faisait douter du chiffre.
  * - `suppose` : ce que l'exemple suppose, dit par le calculateur (« Example for a 40-year-old with a
- *   £180,000 mortgage ») ; la mention devient « {suppose} — change any figure to see your own result ».
- *   Sans lui : « Example with typical figures — change any figure… » dans la langue de la page.
- * - `modifiables` : nombre de champs que le lecteur peut changer ; à 0, aucune mention (rien à changer :
- *   le chiffre est celui de la page, pas un exemple).
+ *   £180,000 mortgage ») ; il remplace le titre de la mention.
+ * - `modifiables` : nombre de champs que le lecteur peut changer ; à 0, aucune mention.
+ * 2026-11-25 (demande de l'éditeur : corrige la trame) : langage simple et selon les champs (`champs`, ceux que le
+ * lecteur voit) : listes seules → « Example answers. Pick your own answers above to see your result. » ; chiffres →
+ * « Example figures. Type your own figures above… » ; les deux → « Change the answers above… ». Plus de « change any
+ * figure » sur un outil sans chiffre ni de « Zahl » pour une question Oui/Non. Une ligne grise, plus un encadré jaune.
  */
-import { libellesTrame, resultatExemple } from '../../lib/libelles-trame';
+import { libellesTrame, mentionExemple, resultatExemple } from '../../lib/libelles-trame';
 
-interface Props { lang?: string; touched?: Record<string, boolean>; className?: string; suppose?: string; modifiables?: number }
+interface Props { lang?: string; touched?: Record<string, boolean>; className?: string; suppose?: string; modifiables?: number;
+  /** Champs que le lecteur peut changer ; sans eux, la mention suppose des chiffres. */
+  champs?: Array<{ options?: unknown }>; style?: Record<string, string> }
 
-export default function MentionExemple({ lang, touched, className = '', suppose, modifiables }: Props) {
-  if (modifiables === 0 || !resultatExemple(touched)) return null;
-  const l = libellesTrame(lang);
+export default function MentionExemple({ lang, touched, className = '', suppose, modifiables, champs, style }: Props) {
+  const n = champs ? champs.length : modifiables;
+  if (n === 0 || !resultatExemple(touched)) return null;
+  const { titre, aide } = champs ? mentionExemple(lang, champs, suppose) : { titre: suppose?.trim() || libellesTrame(lang).exemple, aide: libellesTrame(lang).exempleAide };
   return (
-    <p data-exemple className={`mb-2 rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-xs leading-snug text-amber-900 ${className}`}>
-      <strong className="font-semibold">{suppose?.trim() || l.exemple}</strong> — {l.exempleAide}
+    <p data-exemple className={`mb-2 text-xs leading-snug text-navy-600 ${className}`} style={style}>
+      <strong className="font-semibold">{titre.replace(/[.。]$/, '')}</strong>{/^(zh|ja)/.test(lang ?? '') ? '。' : '. '}{aide}
     </p>
   );
 }

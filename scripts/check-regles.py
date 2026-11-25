@@ -24,7 +24,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sources_officielles
 RE_A_PROPOS = re.compile(r"/(about|about-us|a-propos|qui-sommes-nous|ueber-uns|uber-uns|sobre|sobre-nosotros|sobre-nos|chi-siamo|over-ons|om-oss|om-os|om|quem-somos|tietoa|meista|o-nas|sxetika|chi-siamo|despre|hakkimizda|tentang-kami)\b", re.I)
 RE_METHODE = re.compile(r"(method|methodo|méthodo|methodik|metodolog|metode|berekening|calcul-|how-we-calculate|comment-calcul|sources|laskentatapa|menetelma|metod|yontem)", re.I)
-RE_MAJ = re.compile(r"(mis à jour|mise à jour|vérifié le|updated|last updated|checked on|last checked|geprüft am|verificato il|comprobado el|verificado em|gecontroleerd op|aktualisiert|stand:|actualizad[oa]s?|aggiornat|bijgewerkt|oppdatert|uppdaterad|atualizad|opdateret|päivitetty|zaktualizowano|aktualizacja|ενημερώθηκε|ενημέρωση|aggiornato|güncellendi|güncelleme|diperbarui|pembaruan)", re.I)
+# 2026-11-25 : coréen ajouté (beopgyesan.com : date jamais reconnue), et les mots des dates de lecture des sources
+# (« read on », « abgerufen am », « geraadpleegd op », « consultada el », « letta il ») en en, de, nl, es, it.
+RE_MAJ = re.compile(r"(mis à jour|mise à jour|vérifié le|updated|last updated|checked on|last checked|geprüft am|verificato il|comprobado el|verificado em|gecontroleerd op|aktualisiert|stand:|actualizad[oa]s?|aggiornat|bijgewerkt|oppdatert|uppdaterad|atualizad|opdateret|päivitetty|zaktualizowano|aktualizacja|ενημερώθηκε|ενημέρωση|aggiornato|güncellendi|güncelleme|diperbarui|pembaruan|read on|lue? le|consultée?s? le|abgerufen am|geraadpleegd op|laatst gecontroleerd|consultad[oa]s? el|consultat[oe] il|lett[ae] il|업데이트|갱신|최종 수정|수정일|기준일|확인일)", re.I)
 SLOTS = re.compile(r"<ins\b[^>]*adsbygoogle|data-ad-slot|class=[\"'][^\"']*\bad-slot", re.I)
 
 def lire(p):

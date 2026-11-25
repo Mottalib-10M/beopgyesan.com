@@ -839,6 +839,15 @@
    },
    "retrieved": "2026-11-25",
    "published": "2026-05-12"
+  },
+  "doro154": {
+   "url": "https://www.law.go.kr/법령/도로교통법/제154조",
+   "label": {
+    "ko": "도로교통법 제151조의2·제153조·제154조 (과속 벌칙)",
+    "en": "Road Traffic Act arts. 151-2, 153 and 154 (speeding penalties)"
+   },
+   "published": "2026-10-13",
+   "retrieved": "2026-11-26"
   }
  },
  "court": {
@@ -1159,17 +1168,17 @@
    },
    "speed100": {
     "normal": [
-     120000,
+     0,
      130000,
      80
     ],
     "school": [
-     150000,
+     0,
      160000,
      120
     ],
     "senior": [
-     150000,
+     0,
      160000,
      120
     ],
@@ -1177,17 +1186,17 @@
    },
    "speedMax": {
     "normal": [
-     120000,
+     0,
      130000,
      100
     ],
     "school": [
-     150000,
+     0,
      160000,
      120
     ],
     "senior": [
-     150000,
+     0,
      160000,
      120
     ],
@@ -1323,6 +1332,14 @@
     "twiceOrAccident": 2,
     "death": 5
    }
+  },
+  "criminalSpeed": {
+   "_note": "80 km/h 초과 : 범칙행위가 아님 (제162조), 형사 벌금. 도로교통법 제154조 제9호, 제153조 제2항 제2호, 제151조의2 제2호 ; corroboré par korea.kr (정책브리핑, 2020-12-10)",
+   "speed100": 300000,
+   "speedMax": 1000000,
+   "repeatTimes": 3,
+   "repeatPrisonYears": 1,
+   "repeatFineMax": 5000000
   }
  },
  "labor": {

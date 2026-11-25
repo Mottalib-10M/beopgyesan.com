@@ -5,14 +5,26 @@ export interface MiniInput { id: string; label: string; def: number; unit?: stri
   avance?: boolean;
   /** Champ montré seulement quand il change le résultat (financecertcost.com, 2026-11-08 : un champ sans effet se lit
    *  comme une panne). Un champ caché garde sa valeur et ne compte pas parmi les champs modifiables. */
-  showIf?: (v: Record<string, number>) => boolean }
+  showIf?: (v: Record<string, number>) => boolean;
+  /** 2026-11-25 (demande de l'éditeur : corrige la trame) — choix vide par défaut : libellé de l'option vide
+   *  (« Choose your state »), valeur 0 (mettre `def: 0`). Tant qu'il est vide, pas de résultat : une invite, et les
+   *  `rapides` (valeurs d'options, 3 ou 4 au plus) en boutons. Jamais un pays ou un État imposé. */
+  choisir?: string; rapides?: string[];
+  /** Clé localStorage : le choix du lecteur est retenu d'une page à l'autre (même clé pour tous les outils du site,
+   *  ex. « monsite-etat »). Relu après le premier rendu, sauf si la page donne ce champ (`defaults`). */
+  remember?: string }
 export interface MiniOut { head: [string, string]; rows: Array<[string, string]>; note?: string;
   /** Ligne d'alerte en gras juste sous le gros chiffre : ce que le chiffre laisse de côté, ou ce qui le rend
    *  inapplicable pour cette réponse (financecertcost.com, 2026-11-09 : « la préparation, la plus grosse ligne, est cachée »). */
   alert?: string;
   /** Lien qui dépend de la réponse : [libellé, chemin] (« Not eligible? See the other route → »). Remplace le lien
    *  fixe de la spec (`cta` + `href`) pour cette réponse ; chemin en dur, sans importer le routeur côté client. */
-  go?: [string, string] }
+  go?: [string, string];
+  /** 2026-11-25 — repli sous le résultat : le texte de fond (étapes détaillées, lignes secondaires) va dans « Details »,
+   *  les références de loi et sources datées dans « Sources » ; fermés par défaut, présents dans le HTML (indexés). */
+  details?: Array<[string, string]> | string; sources?: string;
+  /** Pas encore de réponse (calcul impossible) : ni mention d'exemple ni résultat chiffré. */
+  vide?: boolean }
 export interface MiniSpec {
   title: string; cta: string; inputs: MiniInput[];
   /** Ce que suppose l'exemple, en une phrase qui commence par « Example for… » dans la langue de la page

@@ -376,7 +376,12 @@ async function overMax(page) {
     if (fast !== '12') out.push(`#${id} : clic puis frappe immédiate de « 12 » → « ${fast} »`);
     await i.press('Tab'); await page.waitForTimeout(100);
     await i.click(); await page.keyboard.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A');
-    await page.keyboard.type('99999999', { delay: 15 }); await page.waitForTimeout(150);
+    // Borne du champ lui-même (data-max, 2026-11-25) : un montant réclamé légitime de 99 999 999 n'est pas « trop grand »
+    // quand le champ accepte 1 000 000 000 (beopgyesan.com). Sans borne déclarée : 99 999 999 comme avant.
+    const borne = Number(await i.getAttribute('data-max'));
+    if (borne >= 1e12) { await i.press('Tab'); continue; }
+    const trop = Number.isFinite(borne) && borne > 0 ? String(Math.floor(borne) + 1) : '99999999';
+    await page.keyboard.type(trop, { delay: 15 }); await page.waitForTimeout(150);
     // Champ sans id : on passe par l'élément lui-même (getElementById(null) plantait).
     const shown = await i.evaluate((el) => { const box = el.closest('div')?.parentElement; return !!box && [...box.querySelectorAll('[role="status"]')].some((m) => m.textContent.trim()); });
     await i.press('Tab'); await page.waitForTimeout(150);

@@ -62,7 +62,7 @@ export default (l: L): MiniSpec => {
         [T(l, `공소시효 ${num(e.ans, l)}년 (형사소송법 제249조)`, `Limitation: ${num(e.ans, l)} years (CPA art. 249)`), date(e.finPrescription, l)],
         [T(l, '고소기간 (제230조)', 'Complaint period (art. 230)'), e.finPlainte ? date(e.finPlainte, l) : T(l, '따로 없음 (공소시효 안이면 가능)', 'None (any time before limitation)')],
         [T(l, '처벌 조건', 'Condition'), cond],
-        [T(l, '고소 취소 (제232조)', 'Withdrawal (art. 232)'), T(l, '1심 판결 선고 전까지', 'Until the first-instance judgment')],
+        [T(l, '고소 취소 (제232조)', 'Withdrawal (art. 232)'), T(l, '첫 재판(1심) 판결 선고 전까지', 'Until the first-instance judgment')],
       ],
       note: T(l, '공소시효는 범죄가 끝난 날부터 셉니다. 기소되거나 범인이 해외로 도피한 동안에는 멈춥니다(형사소송법 제253조). 늦어도 마지막 날보다 몇 달 앞서 고소해야 수사가 끝날 시간이 있습니다.', 'Limitation runs from the day the offence ended and stops while the case is charged or the offender is abroad to evade it (CPA art. 253). File months before the last day so the investigation can finish.'),
     };

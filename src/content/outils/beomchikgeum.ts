@@ -22,6 +22,10 @@ const grille = (h: Helpers) => KEYS.map((k) => {
   const a = h.M.amende(k, 'normal');
   const s = h.M.amende(k, 'school');
   const b = a.beomchik ?? 0;
+  // 80 km/h 초과 : pas de 범칙금 (형사 벌금, 도로교통법 제153조·제154조) ; la case le dit au lieu d'un montant.
+  const crim = (Tr.criminalSpeed as Record<string, number>)[k];
+  const pas = h.lang === 'ko' ? `범칙금 없음 (형사 벌금 최대 ${h.man(crim ?? 0)})` : `No ticket (criminal fine up to ${h.won(crim ?? 0)})`;
+  if (!a.beomchik && crim) return [nom(k, h.lang), pas, h.num(a.points), '–', '–', h.num(s.points)];
   return [nom(k, h.lang), h.won(b), h.num(a.points), h.won(h.M.beomchikTotal(b, 2).total), s.zoneDouble ? h.won(s.beomchik ?? 0) : '–', s.zoneDouble ? h.num(s.points) : '–'];
 });
 /** Seuils de 취소 : [années, points]. */
@@ -33,7 +37,7 @@ export default defineGuide({
   order: 2,
   mini: 'beomchik',
   related: ['gwataeryo', 'eumju-unjeon-beolgeum', 'gyotong-sago-hapuigeum'],
-  sources: ['doroSiheng93', 'doro164', 'doro93', 'doroSiheng88'],
+  sources: ['doroSiheng93', 'doro164', 'doro93', 'doroSiheng88', 'doro154'],
   ko: {
     slug: 'beomchikgeum',
     nav: '범칙금·벌점',
@@ -58,7 +62,7 @@ export default defineGuide({
 <h2>범칙금과 벌점 표: 위반별, 장소별</h2>
 <p>범칙금은 ${h.src('doroSiheng93', '시행령 별표8')}(일반)과 별표10(어린이·노인·장애인 보호구역)이, 벌점은 ${h.src('doro93', '시행규칙 별표28')}이 정합니다. 보호구역 금액과 가중 벌점은 시행령이 정한 시간대(오전 8시부터 오후 8시까지)에만 적용됩니다. 표는 계산기와 같은 엔진으로 만들었습니다.</p>
 ${h.table(['위반', '범칙금', '벌점', `2차 기한 (+${h.pct(Tr.beomchikSecondSurcharge, 0)})`, '어린이보호구역 범칙금', '어린이보호구역 벌점'], grille(h), '승용자동차 기준. 「–」는 보호구역 가중 규정이 없는 위반입니다.', ['l', 'r', 'r', 'r', 'r', 'r'])}
-<p>속도위반 범칙금은 시속 ${h.num(SB[2].upTo)}km 초과에서 더 오르지 않지만 벌점은 초과 폭에 따라 계속 커집니다. 초과 속도가 시속 ${h.num(SB[3].upTo)}km를 넘으면 범칙행위가 아니라 벌금이나 구류가 정해진 형사 사건으로 처리될 수 있으며, 이때도 벌점은 그대로 부과됩니다.</p>
+<p>속도위반 범칙금은 시속 ${h.num(SB[2].upTo)}km 초과 ${h.num(SB[3].upTo)}km 이하에서 가장 높습니다. 초과 속도가 시속 ${h.num(SB[3].upTo)}km를 넘으면 범칙금 딱지로 끝나지 않습니다. 범칙행위가 아니라 형사 사건이어서, ${h.num(SB[4].upTo)}km 이하는 ${h.man(Tr.criminalSpeed.speed100)} 이하 벌금 또는 구류(도로교통법 제154조 제9호), ${h.num(SB[4].upTo)}km 초과는 ${h.man(Tr.criminalSpeed.speedMax)} 이하 벌금 또는 구류(제153조 제2항 제2호)입니다. ${h.num(SB[4].upTo)}km 초과로 ${h.num(Tr.criminalSpeed.repeatTimes)}번 이상 운전하면 ${h.num(Tr.criminalSpeed.repeatPrisonYears)}년 이하 징역 또는 ${h.man(Tr.criminalSpeed.repeatFineMax)} 이하 벌금입니다(${h.src('doro154', '제151조의2')}). 벌점은 따로 부과됩니다.</p>
 
 <h2>납부기한: ${h.num(Tr.beomchikDays1)}일, ${h.num(Tr.beomchikDays2)}일, 그리고 즉결심판</h2>
 <p>${h.src('doro164', '도로교통법 제164조')}에 따라 범칙금은 납부통고서를 받은 날부터 ${h.num(Tr.beomchikDays1)}일 안에 냅니다. 이 기간을 넘기면 다음 ${h.num(Tr.beomchikDays2)}일 안에 통고받은 금액의 ${h.pct(Tr.beomchikSecondSurcharge, 0)}를 더해 내야 합니다. 두 번째 기간까지 지나면 경찰서장은 즉결심판을 청구합니다(제165조). 즉결심판 선고 전까지 통고받은 금액에 ${h.pct(Tr.beomchikSummarySurcharge, 0)}를 더해 내고 증명하면 청구가 취소됩니다.</p>
@@ -122,7 +126,7 @@ ${h.table(['기간', '취소 기준 누산 벌점'], revoke.map(([y, pts]) => [`
 <h2>Korean traffic ticket amounts and points by offence and place</h2>
 <p>Ticket amounts come from ${h.src('doroSiheng93', 'annex 8 of the Enforcement Decree')} (ordinary roads) and annex 10 (child, senior and disability protection zones). Points come from ${h.src('doro93', 'annex 28 of the Enforcement Rule')}. Protection-zone amounts and doubled points apply only during the hours set by the decree, 8 am to 8 pm. The table uses the same engine as the calculator.</p>
 ${h.table(['Offence', 'Ticket', 'Points', `Second window (+${h.pct(Tr.beomchikSecondSurcharge, 0)})`, 'Child-zone ticket', 'Child-zone points'], grille(h), 'Passenger car. A dash means the offence has no protection-zone rate.', ['l', 'r', 'r', 'r', 'r', 'r'])}
-<p>The speeding ticket stops rising above ${h.num(SB[2].upTo)} km/h over the limit, but the points keep growing with the excess. Above ${h.num(SB[3].upTo)} km/h over, police may treat it not as a ticket offence but as a criminal case with a fine or short detention; the points still apply.</p>
+<p>The speeding ticket is highest between ${h.num(SB[2].upTo)} and ${h.num(SB[3].upTo)} km/h over the limit. Above ${h.num(SB[3].upTo)} km/h over, there is no ticket: it is a criminal offence. Up to ${h.num(SB[4].upTo)} km/h over, the penalty is a fine of up to ${h.won(Tr.criminalSpeed.speed100)} or short detention (Road Traffic Act art. 154(9)); above ${h.num(SB[4].upTo)} km/h over, a fine of up to ${h.won(Tr.criminalSpeed.speedMax)} or detention (art. 153(2)(2)). Driving more than ${h.num(SB[4].upTo)} km/h over ${h.num(Tr.criminalSpeed.repeatTimes)} times or more carries up to ${h.num(Tr.criminalSpeed.repeatPrisonYears)} year in prison or a fine of up to ${h.won(Tr.criminalSpeed.repeatFineMax)} (${h.src('doro154', 'art. 151-2')}). Points are added on top.</p>
 
 <h2>Deadlines: ${h.num(Tr.beomchikDays1)} days, ${h.num(Tr.beomchikDays2)} more, then summary court</h2>
 <p>Under ${h.src('doro164', 'article 164 of the Road Traffic Act')}, you pay within ${h.num(Tr.beomchikDays1)} days of receiving the notice. Miss that and you have ${h.num(Tr.beomchikDays2)} more days, at ${h.pct(Tr.beomchikSecondSurcharge, 0)} on top. After the second window, the police chief asks a summary court (jeukgyeol simpan, 즉결심판) to rule (art. 165). Paying the ticket plus ${h.pct(Tr.beomchikSummarySurcharge, 0)} before the ruling, with proof, cancels that request.</p>

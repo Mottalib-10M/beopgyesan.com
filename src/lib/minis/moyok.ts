@@ -27,7 +27,7 @@ export default (l: L): MiniSpec => ({
         [T(l, '가해자를 안 날', 'Day you knew the offender'), date(connu, l)],
         [T(l, `고소기간 ${num(P.penal.complaintMonths, l)}개월 (형사소송법 제230조)`, `Complaint period: ${num(P.penal.complaintMonths, l)} months (CPA art. 230)`), date(finPlainte, l)],
         [T(l, `공소시효 ${num(e.ans, l)}년 끝 (제249조, 첫날 포함)`, `End of the ${num(e.ans, l)}-year limitation period (art. 249)`), date(e.finPrescription, l)],
-        [T(l, '고소 취소', 'Withdrawing the complaint'), T(l, '1심 판결 선고 전까지, 취소하면 다시 고소 불가', 'Until the first-instance judgment; no refiling afterwards')],
+        [T(l, '고소 취소', 'Withdrawing the complaint'), T(l, '첫 재판(1심) 판결 선고 전까지, 취소하면 다시 고소 불가', 'Until the first-instance judgment; no refiling afterwards')],
       ],
       alert: trop ? T(l, '고소기간이 공소시효보다 늦게 끝납니다. 공소시효가 지나면 고소해도 기소할 수 없습니다.', 'The complaint period ends after the limitation period; once limitation has run, no charge can be brought.') : undefined,
       note: T(l, '모욕죄는 친고죄라 피해자의 고소가 있어야 처벌할 수 있습니다(형법 제312조). 고소기간 마지막 날이 토요일이나 공휴일이면 다음 평일까지 늘어납니다(형사소송법 제66조).', 'Insult is prosecuted only on the victim’s complaint (Criminal Act art. 312). If the last complaint day falls on a Saturday or public holiday, it moves to the next working day (CPA art. 66).'),

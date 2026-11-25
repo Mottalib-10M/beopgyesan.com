@@ -11,13 +11,16 @@
  * connue, elle l'écrit (« sans date ») au lieu de la taire (ztlorari.it, testeurs naïfs du 2026-11-14,
  * MASTERFACTORY §17.9). `retrieved` absent → `retrieved_at` du fichier.
  * Contrôlé par scripts/check-seo.py (échec si < 3 liens officiels sur le pilier).
+ * 2026-11-25 (demande de l'éditeur : corrige la trame) : repliée dans un <details> fermé par défaut (`ouvert` pour
+ * l'ouvrir) ; le titre dit la date de lecture. Les liens et les dates restent dans le HTML : lus par les moteurs
+ * et par check-sources ; un <details> fermé n'est pas jugé par check-contraste.
  */
 import P from '../data/params-2026.json';
 import { displayDate } from '../lib/format';
 import { LANG_TAGS } from '../data/site-config';
 // `intro` : phrase propre au site (check-portefeuille refuse la phrase commune recopiée d'un site à l'autre).
-interface Props { lang: string; intro?: string }
-const { lang, intro } = Astro.props;
+interface Props { lang: string; intro?: string; ouvert?: boolean }
+const { lang, intro, ouvert = false } = Astro.props;
 
 const INTRO: Record<string, string> = {
   fr: 'Chaque chiffre de cette page provient d’une de ces sources officielles, consultées le',
@@ -49,8 +52,9 @@ const quand = (s: Src) => `${s.published ? `${motPub} ${jour(s.published)}` : sa
 const sources: Src[] = Object.values((P as { sources?: Record<string, Src> }).sources ?? {});
 ---
 {sources.length > 0 && (
-  <>
-    <h2 id="sources">{H2[lang] ?? H2.en}</h2>
+  <details id="sources" data-sources open={ouvert} class="group not-prose my-8 rounded-xl border border-navy-200 bg-white px-4 py-3">
+    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-3 [&::-webkit-details-marker]:hidden"><h2 class="m-0 text-lg font-semibold text-navy-900">{H2[lang] ?? H2.en}</h2><span class="text-sm text-navy-600">{/^\d{4}-\d{2}-\d{2}$/.test(P.retrieved_at) ? displayDate(P.retrieved_at, tag) : P.retrieved_at}</span></summary>
+    <div class="prose mt-3 max-w-none">
     {/* Gabarit littéral : « {A} {B} » perdait l'espace au rendu (« read on2026-11-07 ») et la date restait
          au format machine (financecertcost.com, dumpfeesbystate.com, testeurs naïfs du 2026-11-08). */}
     <p>{`${intro ?? INTRO[lang] ?? INTRO.en} ${/^\d{4}-\d{2}-\d{2}$/.test(P.retrieved_at) ? displayDate(P.retrieved_at, LANG_TAGS[lang] ?? lang) : P.retrieved_at}.`}</p>
@@ -59,5 +63,6 @@ const sources: Src[] = Object.values((P as { sources?: Record<string, Src> }).so
         <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label[lang] ?? s.label.en}</a> <span class="text-sm text-navy-600">({quand(s)})</span></li>
       ))}
     </ul>
-  </>
+    </div>
+  </details>
 )}
