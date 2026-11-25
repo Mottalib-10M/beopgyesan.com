@@ -27,6 +27,7 @@ const sources = x.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.s
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 const ko = lang === 'ko';
 const cats = navCategories(lang);
+const DESC: Record<string, string> = { pasan: '빚을 갚을 수 없을 때, 면책까지', 'chaemu-jojeong': '어떤 빚 정리 방법이 맞는지', 'sinyong-hoebok': '카드값·대출이 밀릴 때 어디로 가야 하나', wokeuaut: '3개월 넘게 밀렸을 때 신복위 채무조정', 'saechulbal-gigeum': '자영업자·소상공인 빚 정리', 'sinsok-chaemu-jojeong': '카드값이 막 밀리기 시작했을 때', apryu: '월급·통장에서 지켜지는 돈', 'jigeup-myeongnyeong': '빌려준 돈, 소송보다 싸게 받기', 'minsa-sosong': '소송 낼 때 법원에 내는 돈', 'byeonhosa-biyong': '지면 상대 변호사비 얼마까지', 'naeyong-jeungmyeong': '돈 갚으라는 공식 편지 보내기', 'jeonse-sagi': '보증금 중 먼저 돌려받는 돈', 'imchagwon-deunggi': '이사 가도 보증금 지키기', 'myeongye-hweson': '인터넷 글·말로 고소당하거나 고소할 때', moyokjoe: '욕을 들었을 때·했을 때', gosojang: '고소한 뒤 기한과 절차', sagijoe: '사기당했을 때 처벌과 돌려받기', 'jiphaeng-yuye': '집행유예 기간 계산', gwataeryo: '우편으로 온 카메라 단속 고지서', beomchikgeum: '경찰이 직접 준 딱지', 'eumju-unjeon-beolgeum': '음주운전 벌금과 면허', 'gyotong-sago-hapuigeum': '교통사고 합의금 기준', 'budang-haego': '부당하게 잘렸을 때', 'imgeum-chebul': '못 받은 월급·퇴직금과 이자', 'haego-yego-sudang': '30일 전에 말 안 하고 잘랐을 때' };
 const SITUATIONS: Array<[string, string, string]> = [['apryu', '내 월급·통장 압류 걱정', 'Worried about seizure'], ['jigeup-myeongnyeong', '빌려준 돈 받기', 'Getting money back'], ['imgeum-chebul', '월급을 못 받았어요', 'Unpaid wages'], ['sinyong-hoebok', '빚을 정리하고 싶어요', 'Too much debt'], ['beomchikgeum', '교통 벌금', 'Traffic fine']];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
@@ -46,7 +47,7 @@ const SITUATIONS: Array<[string, string, string]> = [['apryu', '내 월급·통�
       {cats.map((c) => (
         <div class="rounded-lg border border-navy-200 bg-white p-4">
           <h3 class="font-semibold text-navy-900">{c.label}</h3>
-          <ul class="mt-2 space-y-1 text-sm">{c.links.map((l) => <li><a href={l.href} class="text-accent-700 underline decoration-taeguk-red underline-offset-2">{l.label}</a></li>)}</ul>
+          <ul class="mt-2 space-y-1 text-sm">{c.links.map((l) => <li><a href={l.href} class="text-accent-700 underline decoration-taeguk-red underline-offset-2">{l.label}</a>{ko && DESC[l.href.split('/')[2]] && <span class="block text-xs text-navy-700">{DESC[l.href.split('/')[2]]}</span>}</li>)}</ul>
         </div>
       ))}
     </div>

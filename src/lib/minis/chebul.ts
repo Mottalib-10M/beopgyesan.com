@@ -15,7 +15,7 @@ export default (l: L) => ({
       { value: '1', label: T(l, '아직 다니고 있습니다', 'I still work there') }] },
     { id: 'montant', label: T(l, '못 받은 임금', 'Unpaid wages'), def: 6_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '급여명세서나 통장 입금 내역의 차액', 'The gap between your payslips and what reached your bank account') },
     { id: 'jours', label: T(l, '퇴직한 날(재직 중이면 월급날)부터 지난 날수', 'Days since you left (or since the missed payday)'), def: 120, unit: T(l, '일', 'days'), max: 3_650 },
-    { id: 'severance', label: T(l, '못 받은 퇴직금', 'Unpaid severance pay'), def: 0, unit: U(l), max: 10_000_000_000, avance: true, showIf: (v: Record<string, number>) => v.statut !== 1, help: T(l, '퇴직금 대상이면 못 받은 퇴직금도 넣습니다', 'Add unpaid severance if you were entitled to it') },
+    { id: 'severance', label: T(l, '못 받은 퇴직금 (없으면 0)', 'Unpaid severance pay (0 if none)'), def: 0, unit: U(l), max: 10_000_000_000, showIf: (v: Record<string, number>) => v.statut !== 1, help: T(l, '퇴직금 대상이면 못 받은 퇴직금도 넣습니다', 'Add unpaid severance if you were entitled to it') },
   ],
   run: ({ statut, montant, jours, severance }: Record<string, number>) => {
     const enPoste = statut === 1;
@@ -28,8 +28,8 @@ export default (l: L) => ({
       rows: [
         [T(l, '못 받은 금액 합계', 'Total owed'), won(montant + sev, l)],
         [T(l, `이자 붙는 날수 (${enPoste ? '정기 지급일부터' : `퇴직 ${num(P.labor.paymentDeadlineDays, l)}일 뒤부터`})`, `Days of interest (${enPoste ? 'from the missed payday' : `from day ${num(P.labor.paymentDeadlineDays + 1, l)} after leaving`})`), T(l, `${num(r.jours, l)}일`, `${num(r.jours, l)} days`)],
-        [T(l, `사장이 더 줘야 할 이자: 연 ${pct(r.taux, l, 0)} (근로기준법 제37조)`, `Late interest at ${pct(r.taux, l, 0)} a year (LSA art. 37)`), won(r.interets, l)],
-        [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), enPoste ? man(P.labor.daejigeup.simpleEmployed, l) : T(l, `월급 ${man(P.labor.daejigeup.simpleRetiredWage, l)} + 퇴직금 ${man(P.labor.daejigeup.simpleRetiredSeverance, l)}, 합쳐 최대 ${man(P.labor.daejigeup.simpleRetired, l)}`, `wages ${won(P.labor.daejigeup.simpleRetiredWage, l)} + severance ${won(P.labor.daejigeup.simpleRetiredSeverance, l)}, ${won(P.labor.daejigeup.simpleRetired, l)} in total`)],
+        [T(l, `사장에게 따로 받을 이자: 연 ${pct(r.taux, l, 0)} (나라가 주는 대지급금에는 포함 안 됨)`, `Late interest at ${pct(r.taux, l, 0)} a year (LSA art. 37)`), won(r.interets, l)],
+        [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), enPoste ? man(P.labor.daejigeup.simpleEmployed, l) : T(l, `월급 최대 ${man(P.labor.daejigeup.simpleRetiredWage, l)}, 퇴직금 최대 ${man(P.labor.daejigeup.simpleRetiredSeverance, l)}. 단, 둘을 합쳐 ${man(P.labor.daejigeup.simpleRetired, l)}까지`, `wages ${won(P.labor.daejigeup.simpleRetiredWage, l)} + severance ${won(P.labor.daejigeup.simpleRetiredSeverance, l)}, ${won(P.labor.daejigeup.simpleRetired, l)} in total`)],
         [T(l, '작은 가게·아르바이트도 받을 수 있나요?', 'Small shop or part-time job?'), T(l, '예, 직원 5명 미만 사업장도 같습니다', 'Yes, workplaces with under 5 staff too')],
         [T(l, '받는 순서', 'Next steps'), T(l, '① 고용노동부에 "월급 못 받았다"고 신고(진정, 온라인 가능) ② 체불 확인서 받기 ③ 근로복지공단에 나라가 먼저 주는 돈(간이대지급금) 신청', '① File a wage complaint with the Ministry of Employment and Labor (online) ② get the unpaid-wage confirmation ③ apply to the Workers’ Compensation and Welfare Service for the substitute payment')],
       ] as [string, string][],

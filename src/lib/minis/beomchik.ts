@@ -31,11 +31,12 @@ export default (l: L): MiniSpec => ({
     rows.push([T(l, '면허정지', 'Licence suspension'), a.points >= Tr.pointsSuspendFrom
       ? T(l, `이 위반만으로 정지 (${num(Tr.pointsSuspendFrom, l)}점 이상)`, `Yes, this offence alone (${num(Tr.pointsSuspendFrom, l)}+ points)`)
       : T(l, `벌점이 모여 ${num(Tr.pointsSuspendFrom, l)}점이 되면 정지`, `From ${num(Tr.pointsSuspendFrom, l)} accumulated points`)]);
-    rows.push([T(l, `${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}일을 넘기면 즉결심판(법원에 불려 감). 그 전에 내면 (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`, `After day ${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}: summary court, unless paid before it (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`), won(M.beomchikTotal(base, 3).total, l)]);
+    rows.push([T(l, `${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}일 안에도 못 냈다면: 즉결심판 날 전까지 ${pct(Tr.beomchikSummarySurcharge, l, 0)} 더해 내면 법원에 안 가도 됨`, `After day ${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}: summary court, unless paid before it (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`), won(M.beomchikTotal(base, 3).total, l)]);
     if (a.gwatae) rows.push([T(l, '같은 위반이 카메라에 찍혔다면: 과태료', 'Same offence on camera: owner fine'), T(l, `${won(a.gwatae, l)}, 벌점 없음`, `${won(a.gwatae, l)}, no points`)]);
     return {
       head: [T(l, '경찰이 직접 준 딱지(범칙금)', 'Ticket handed over by police'), won(t.total, l)],
       rows,
+      go: [T(l, '우편 고지서(카메라 단속)를 받았나요? → 과태료 계산하기', 'Got a camera notice by post? Work out the owner fine'), T(l, '/ko/gwataeryo/', '/en/administrative-fine/')] as [string, string],
       alert: key === 'speed100' || key === 'speedMax'
         ? T(l, `시속 ${num(Tr.speedBands[3].upTo, l)}km를 넘는 초과 속도는 범칙금 통고가 아니라 형사 입건으로 처리될 수 있습니다. 벌점은 그대로 부과됩니다.`, `Above ${num(Tr.speedBands[3].upTo, l)} km/h over the limit, police may book you as a criminal case instead of issuing a ticket. The points still apply.`)
         : zone > 0 && !a.zoneDouble ? T(l, '이 위반은 보호구역 가중 금액표에 없어 일반 도로 금액을 적용했습니다.', 'This offence has no protection-zone rate, so the ordinary-road amount applies.') : T(l, '승용차 금액입니다. 오토바이·승합·화물차는 금액이 다릅니다. 경찰이 현장에서 준 딱지가 범칙금이고, 우편으로 온 카메라 단속은 과태료(벌점 없음)입니다.', 'Car amounts: motorcycles, vans and lorries pay different amounts. A ticket handed over by police is a beomchikgeum; a camera notice by post is an owner fine with no points.'),

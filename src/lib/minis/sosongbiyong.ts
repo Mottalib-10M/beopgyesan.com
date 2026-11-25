@@ -10,7 +10,7 @@ export default (l: L) => ({
   cta: T(l, '변호사 비용까지 계산하기', 'Work out lawyer fees too'),
   exemple: (v: Record<string, number>) => T(l, `예시: 소가 ${num(v.soga / 10000, l)}만 원, 당사자 ${num(v.parties, l)}명, 1심 종이 소장`, `Example for a ₩${num(v.soga, l)} claim, ${num(v.parties, l)} parties, paper filing at first instance`),
   inputs: [
-    { id: 'soga', label: T(l, '받을 돈 (청구 금액, 소가)', 'Amount claimed'), def: 20_000_000, unit: U(l), max: 10_000_000_000 },
+    { id: 'soga', label: T(l, '받을 돈 (빌려준 돈·못 받은 돈 = 소가)', 'Amount claimed'), def: 20_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '2,000만 원은 예시입니다. 내 금액으로 바꾸세요', 'The figure shown is an example: enter your own') },
     { id: 'etape', label: T(l, '어떻게 청구하나요?', 'How are you claiming?'), def: 0, options: [
       { value: '0', label: T(l, '법원에 소송 내기 (처음 내는 경우)', 'First-instance lawsuit') },
       { value: '1', label: T(l, '항소 (2심)', 'Appeal (2nd instance)') },
@@ -18,7 +18,7 @@ export default (l: L) => ({
       { value: '3', label: T(l, '지급명령 신청', 'Payment order') },
       { value: '4', label: T(l, '민사조정 신청', 'Civil conciliation') }] },
     { id: 'parties', label: T(l, '사람 수 (나 + 상대방)', 'Number of parties (both sides)'), def: 2, max: 50, avance: true },
-    { id: 'efile', label: T(l, '인터넷(전자소송)으로 내나요? 공동인증서로 집에서 내면 인지대 10% 할인', 'Filing online (e-court)? 10% off the stamp'), def: 0, options: yesNo(l) },
+    { id: 'efile', label: T(l, '인터넷(전자소송)으로 내나요? 공동인증서로 집에서 내면 인지대 10% 할인', 'Filing online (e-court)? 10% off the stamp'), def: 0, options: yesNo(l), help: T(l, "잘 모르면 '아니요' 그대로 두세요", 'If unsure, leave it on no') },
   ],
   run: ({ soga, etape, parties, efile }: Record<string, number>) => {
     const e = ETAPES[etape] ?? 'first';

@@ -52,10 +52,11 @@ export default defineGuide({
 <li><strong>최고금액</strong>(${h.src('minjipSi4', '시행령 제4조')}): 절반이 ${h.man(S.wageMaxBase)}을 넘으면, 보호액은 ${h.man(S.wageMaxBase)}에 (절반 − ${h.man(S.wageMaxBase)})의 ${h.pct(S.wageMaxShare, 0)}를 더한 금액에 그칩니다. 세후 월급이 ${h.man(S.wageMaxBase * 2)}을 넘을 때만 문제가 됩니다.</li>
 </ul>
 <p>회사가 두 곳 이상이거나 월급과 상여금처럼 급여가 여러 종류이면 모두 더한 다음 한 번에 계산합니다(시행령 제5조).</p>
-${h.table(['세후 월급', '보호되는 금액', '압류 가능한 금액', `${h.date(old)}까지 접수 시 보호액`], SAL.map((m) => {
+<p>지금은 아래 금액이 적용됩니다. ${h.date(S.from)} 전에 이미 접수된 압류만 옛 기준 ${h.man(S.wageMin.before)}으로 계산합니다.</p>
+${h.table(['세후 월급 (세금·보험료 빼고 손에 받는 돈)', '보호되는 금액', '압류 가능한 금액'], SAL.map((m) => {
   const n = h.M.salaire(m);
-  return [h.man(m), h.man(n.protege), h.man(n.saisissable), h.man(h.M.salaire(m, old).protege)];
-}), `매달 기준. ${h.date(S.from)} 이후 접수된 압류명령. 계산기와 같은 엔진으로 계산한 값입니다.`, ['l', 'r', 'r', 'r'])}
+  return [h.man(m), h.man(n.protege), h.man(n.saisissable)];
+}), `매달 기준. 계산기와 같은 엔진으로 계산한 값입니다.`, ['l', 'r', 'r'])}
 
 <h2>기준일: 압류명령 신청을 접수한 날</h2>
 <p>최저금액과 예금 보호액은 ${h.date(S.from)}부터 ${h.man(S.wageMin.before)}에서 ${h.man(S.wageMin.after)}으로 올랐습니다. 개정 시행령 부칙은 이 금액을 그날 이후 <strong>접수된 압류명령 신청사건</strong>에 적용합니다. 그러니 월급이 들어온 날이나 결정문을 받은 날이 아니라, 채권자가 법원에 신청서를 낸 날을 봐야 합니다. 그 전에 접수된 사건은 지금도 옛 금액으로 계산됩니다. 결정문에 적힌 사건번호와 접수일로 확인할 수 있습니다.</p>
