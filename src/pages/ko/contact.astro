@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'ko';
+---
+<PageLayout title="법계산 문의: 오류 제보와 계산기 퍼가기 안내" description="바뀐 금액이나 반영되지 않은 법령 개정을 제보하거나 계산 방법을 묻고, 계산기를 퍼가실 때 연락하실 곳입니다. 개별 법률 상담은 하지 않습니다." lang={lang} noindex={true} breadcrumbs={[{ label: '문의' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>문의</h1>
+    <p>연락처는 하나뿐이며 매주 확인합니다: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. 전화나 문의 양식은 운영하지 않습니다.</p>
+    <h2>오류 제보</h2>
+    <p>바뀐 출처의 링크(law.go.kr 조문, 법원이나 기관의 공지)를 보내 주시거나, 입력값만 담긴 계산기 링크를 보내 주십시오. 신분증, 소송 서류, 사건 기록 등 개인 문서는 보내지 마십시오. 저희에게 필요하지 않으며, 받더라도 삭제합니다. 처리 절차는 <a href={route('editorial', lang)}>편집 원칙</a>에 적어 두었습니다.</p>
+    <h2>저희가 도와드릴 수 없는 일</h2>
+    <p>개별 사건에 대한 법률 상담, 서류 검토, 변호사 추천은 하지 않습니다. 무료 법률 상담은 대한법률구조공단(국번 없이 132)에 문의하십시오. 신청 절차는 관할 법원 민원실에, 범죄나 사기 피해는 경찰(182)에, 임금체불이나 해고 문제는 고용노동부(1350)에 문의하시면 됩니다.</p>
+    <h2>계산기 퍼가기</h2>
+    <p>커뮤니티, 주민센터, 지역 언론 등은 인지대·송달료 계산기를 iframe으로 무료로 게시할 수 있습니다. 코드는 <a href={route('widget', lang)}>계산기 퍼가기</a>에 있습니다.</p>
+    <h2>발행인</h2>
+    <LegalIdentity lang={lang} />
+    <p>법계산의 내용은 {AUTHOR_NAME}가 책임집니다. 자세한 정보는 <a href={route('terms', lang)}>법적 고지</a>에 있습니다. 최종 수정일: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

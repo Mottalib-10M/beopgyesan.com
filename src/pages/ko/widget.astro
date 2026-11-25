@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { breadcrumbSchema } from '../../lib/seo';
+const lang = 'ko';
+const code = `<iframe src="${SITE_URL}/embed/beopwon-biyong/" title="법원 인지대·송달료 계산기" width="100%" height="900" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
+---
+<PageLayout title="법계산 위젯: 인지대·송달료 계산기를 무료로 퍼가기" description="소송과 지급명령의 인지대·송달료 계산기를 iframe 코드 한 줄로 무료로 게시하세요. 회원가입과 쿠키가 없고, 금액은 법령 개정에 맞춰 바로 갱신됩니다." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: '홈', path: route('home', lang) }, { name: '계산기 퍼가기', path: route('widget', lang) }])]} breadcrumbs={[{ label: '계산기 퍼가기' }]} showAuthor={false}>
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">인지대·송달료 계산기 퍼가기</h1>
+    <p class="mt-3 text-lg text-navy-700">코드 한 줄만 복사하면 됩니다. 회원가입도 비용도 없습니다. 커뮤니티, 주민센터, 지역 언론에서 1분 만에 게시할 수 있습니다.</p>
+  </header>
+  <div class="prose prose-slate max-w-none">
+    <pre class="overflow-x-auto rounded-lg bg-navy-900 p-4 text-sm text-white"><code>{code}</code></pre>
+    <p>이용 조건: 계산기 아래의 링크를 그대로 두고, 계산기를 변경하지 않으며, 별도의 보증은 없습니다. 인지대나 송달료가 바뀌면 이곳에서 갱신되고 게시하신 페이지에도 그대로 반영됩니다. 영어판: <code>{`${SITE_URL}/embed/court-cost-calculator/`}</code>.</p>
+    <p>방문자가 입력한 값은 방문자의 브라우저에만 남습니다. 저희 서버를 거치지 않으며, 이 프레임은 게시하신 사이트에 쿠키를 저장하지 않습니다. 궁금한 점은 <a href={route('contact', lang)}>문의</a> 페이지로 보내 주십시오.</p>
+  </div>
+  <div class="mt-8 overflow-hidden rounded-xl border border-navy-200">
+    <iframe src="/embed/beopwon-biyong/" title="법원 인지대·송달료 계산기" width="100%" height="900" style="border:0" loading="lazy"></iframe>
+  </div>
+</PageLayout>

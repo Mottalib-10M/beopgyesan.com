@@ -1,0 +1,34 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'ko';
+---
+<PageLayout title="법계산 법적 고지: 발행인, 호스팅, 법률자문 아님 안내" description="법계산의 발행인과 호스팅 업체, 사이트의 목적, 법률사무소가 아니며 법률 상담을 하지 않는다는 점, 인용한 법령과 공개 자료, 책임의 한계를 밝힙니다." lang={lang} noindex={true} breadcrumbs={[{ label: '법적 고지' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>법적 고지</h1>
+    <p>프랑스에서 발행되는 온라인 서비스인 {SITE_URL}의 발행인과 호스팅 업체에 관한 정보입니다.</p>
+    <h2>발행인</h2>
+    <LegalIdentity lang={lang} />
+    <p>발행 책임자: {AUTHOR_NAME}(주소는 위와 같습니다).</p>
+    <h2>호스팅</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>사이트의 목적과 법률 상담이 아니라는 점</h2>
+    <p>이 사이트는 방문자가 입력한 값으로 대한민국 법령에 따른 금액과 기간을 무료로 계산합니다. 인지대와 송달료, 압류금지 금액, 채무조정 기준, 과태료와 범칙금, 해고예고수당과 임금체불 지연이자 등이 그 대상입니다. 결과는 일반적인 계산이며 법률 상담이 아닙니다.</p>
+    <p>Radif Partners는 법률사무소가 아니며 변호사나 법무사를 두고 있지 않습니다. 「변호사법」상 법률사무를 취급하지 않습니다. 즉 개별 사건에 대한 법률 상담을 하지 않고, 사건을 맡지 않으며, 누구를 위해서도 서류를 작성하지 않고, 어떠한 보수도 받지 않습니다. 변호사에게 사건을 소개하지 않으며 수수료도 받지 않습니다. 구체적인 사안은 대한법률구조공단(국번 없이 132)이나 직접 선임한 변호사와 상담하십시오.</p>
+    <h2>인용 자료</h2>
+    <p>국가법령정보센터(law.go.kr)에 공개된 법률, 시행령, 규칙을 인용합니다. 「저작권법」 제7조에 따라 법령, 법원의 판결, 국가의 고시·공고 등은 저작권의 보호를 받지 않습니다. 법원(대법원 전자소송), 신용회복위원회, 경찰청, 고용노동부가 공개한 수치와 절차 안내는 링크와 확인 날짜를 밝혀 인용합니다.</p>
+    <h2>책임의 한계</h2>
+    <p>법령과 수치는 직접 읽고 점검하지만, 오류가 없거나 빠짐이 없거나 열람 시점에 최신이라고 보증하지 않습니다. 페이지를 갱신하기 전에 법령 개정이 시행될 수도 있습니다. 최종 기준은 법원, 관계 기관, 현행 법령입니다. 발행인은 이곳에 표시된 금액이나 날짜만을 근거로 한 결정, 기한을 놓친 일에 대해 책임을 지지 않습니다. 오류는 <a href={route('contact', lang)}>문의</a> 페이지로 알려 주십시오.</p>
+    <h2>지식재산권</h2>
+    <p>사이트 고유의 글, 그래픽, 계산기, 코드는 보호되며 발행인에게 권리가 있습니다. 원문 페이지 링크를 밝히는 짧은 인용은 허용합니다. 인용한 법령은 그대로 공공 저작물입니다.</p>
+    <h2>계산기 퍼가기</h2><p>인지대·송달료 계산기는 표시된 링크를 유지하는 조건으로 iframe을 이용해 무료로 게시할 수 있습니다. <a href={route('widget', lang)}>계산기 퍼가기</a> 페이지를 참고하십시오.</p>
+    {/* gen-legal-pages:terms */}
+    <h2>개인정보와 쿠키</h2>
+    {GA4_ID ? (<p>계산기에 입력하신 내용은 브라우저에만 남습니다. 이 사이트는 광고 없이 Google Analytics 방문 통계 쿠키(<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 최대 13개월)를 사용합니다{CLARITY_ID && '. 페이지 안정성은 쿠키 미사용 모드의 Microsoft Clarity로 점검합니다'}. 자세한 내용, 처리 근거, 거부 방법은 <a href={route('privacy', lang)}>개인정보 처리방침</a>과 <a href={route('cookies', lang)}>쿠키 안내</a>에 있습니다.</p>) : (<p>계산기에 입력하신 내용은 브라우저에만 남고, 이 사이트는 쿠키를 저장하지 않습니다{CLARITY_ID && '. 페이지 안정성은 쿠키 미사용 모드의 Microsoft Clarity로 익명 점검합니다'}. 「개인정보 보호법」상 개인정보도 수집하지 않습니다. <a href={route('privacy', lang)}>개인정보 처리방침</a>과 <a href={route('cookies', lang)}>쿠키 안내</a>를 참고하십시오.</p>)}
+    {/* /gen-legal-pages:terms */}
+    <h2>신고</h2><p>불법 콘텐츠나 법령 요약의 오류는 페이지 주소와 사유를 적어 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 알려 주십시오.</p>
+    <p>최종 수정일: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

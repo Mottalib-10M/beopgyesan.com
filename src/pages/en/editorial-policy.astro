@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Beopgyesan editorial policy: rules from statutes, not blogs" description="How Beopgyesan turns Korean statutes and official notices into calculators, keeps estimates apart from rules, rereads statutes on each amendment, fixes errors." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong service fee gets a payment order sent back; a wrong seizure-protected amount leaves someone without money for rent. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every amount, every time limit and every rule summed up here. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Two kinds of source, never mixed</h2>
+    <ul>
+      <li><strong>The rules</strong> (stamp duty, service fees, seizure limits, debt relief thresholds, fines, notice pay) come from the statutes, decrees and court rules on law.go.kr and from official notices of the courts and agencies. Each is given with its article and the date it was read.</li>
+      <li><strong>The estimates</strong> (settlement amounts such as 합의금, ranges of lawyer fees, usual time frames) have no official scale. They are always labelled as estimates, with their basis, and never presented as a tariff or as what you are owed.</li>
+    </ul>
+    <p>No rule comes from a blog, a forum or a law-firm advert. A figure we cannot trace to a statute or an official source is not used as a rule.</p>
+    <h2>No recommended lawyer</h2><p>We rate and recommend no lawyer, law firm or scrivener, and none has paid to appear here. Sources are cited for their content, not as recommendations.</p>
+    <h2>Checks before publication</h2><p>Every calculation is covered by tests built from worked examples in the statute or the official guidance (thresholds, brackets, rounding, time limits); an update that fails them is not published.</p>
+    <h2>Update schedule</h2><p>Each statute is reread at least every six months and whenever it is amended (개정), including amendments announced but not yet in force; the date read is shown on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check the report against the statute or the official source.</li><li>Fix the parameter file and add a test for the case.</li><li>Put a new date on the pages concerned and, for a significant error, say what changed.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any law firm, scrivener office, debt-relief agency, lender or insurer. Any such link would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

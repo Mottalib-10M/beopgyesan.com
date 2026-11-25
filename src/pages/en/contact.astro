@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Beopgyesan contact: report an error or a changed court fee" description="Write to the publisher of Beopgyesan to report a changed fee or an amendment we missed, ask about the method or embed the calculator. We give no legal advice." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. It is the only way to reach us: there is no phone line and no form.</p>
+    <h2>Reporting an error</h2>
+    <p>Send the link to the source that has changed (the article on law.go.kr, the court or agency notice), or the calculator link, which holds only your choices. Please never send personal documents, court papers or case files: we do not need them and will delete them. The procedure is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We give no legal advice on individual cases, review no documents and recommend no lawyer. For free legal help, contact the Korea Legal Aid Corporation (대한법률구조공단, dial 132 from any phone). For questions about a filing, ask the civil affairs office (민원실) of the competent court; for a crime or fraud, the police (182); for unpaid wages or dismissal, the Ministry of Employment and Labor (1350).</p>
+    <h2>Embedding the calculator</h2>
+    <p>Expat groups, community centres, local media: the court fee calculator can be embedded for free with an iframe. The code is on <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of Beopgyesan; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

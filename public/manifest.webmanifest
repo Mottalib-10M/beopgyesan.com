@@ -1,0 +1,21 @@
+{
+ "name": "법계산",
+ "short_name": "법계산",
+ "description": "지급명령·소송 인지대와 송달료, 통장 압류금지 금액, 채무조정, 과태료·벌금, 해고예고수당을 법령 원문으로 계산합니다. 출처와 날짜를 모두 밝힙니다.",
+ "start_url": "/ko/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0047A0",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

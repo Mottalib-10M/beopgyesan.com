@@ -1,0 +1,29 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Beopgyesan: who publishes this Korean legal cost calculator" description="Who publishes Beopgyesan, why it computes Korean court fees, seizure limits and fines from statutes on law.go.kr, where each figure comes from, what we are not." lang={lang} noindex={true} showAuthor={false} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Beopgyesan</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Beopgyesan (법계산) is published by Radif Partners, a company based in France. It answers the questions you face before filing a payment order, after your bank account is frozen or when your landlord will not return the deposit: how much will this cost, how much is protected, and how long will it take?</p>
+    <h2>Why this site exists</h2>
+    <p>Search in Korean and you find blog posts and law-firm columns that each give a different service fee, a different seizure-protected amount or a different stamp duty for the same claim, usually with no source and no date. Many of them were written before the last amendment. We compute each figure from the statute itself, read on law.go.kr, and show the article and the date it was read.</p>
+    <h2>Where the figures come from</h2>
+    <p>The rules come from Korean statutes and enforcement decrees on the National Law Information Center (law.go.kr), read on {displayDate(P.retrieved_at, 'en-GB')}. Procedural amounts come from the Supreme Court’s e-court guidance (대법원 전자소송), the Credit Counseling and Recovery Service (신용회복위원회), the Korean National Police Agency (경찰청) and the Ministry of Employment and Labor (고용노동부). Every page cites its sources; the calculation is set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>Radif Partners is not a law firm, and nobody here acts as an attorney (변호사) or judicial scrivener (법무사). We give no advice on individual cases, refer no case to any lawyer and take no commission. A result here is a calculation, not an opinion on your situation: only the court, the agency or a lawyer you instruct can give you that.</p>
+    <h2>Funding and data</h2>
+    <p>The site is free and needs no sign-up. The calculation runs in your browser: nothing you type is sent to us. Should advertising ever appear here, it will never sit above a calculator or be presented as a recommendation of a lawyer.</p>
+    <h2>Why in English too</h2>
+    <p>Every page exists in English for foreign residents of Korea, who face the same court fees, seizures and deposit disputes, often without being able to read the statutes or the court’s guidance in Korean.</p>
+    <h2>Write to us</h2>
+    <p>A fee has changed, an amendment is not reflected, a rule is summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Statutes and official figures read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

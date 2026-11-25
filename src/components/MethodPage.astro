@@ -1,0 +1,75 @@
+---
+/** 계산 방법과 출처 (page de confiance, RECETTE §8.2) : d'où viennent les chiffres, comment le moteur calcule, ce qu'il ne fait pas. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatWon, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const w = (n: number) => formatWon(n, lang);
+const d = (iso: string) => displayDate(iso, ko ? 'ko-KR' : 'en-GB');
+const title = ko ? '법계산 계산 방법: 법령·출처·검증 2026' : 'Calculation method 2026: Korean statutes, sources and tests';
+const description = ko ? '법계산의 모든 숫자는 법령 조문과 법원·정부 공지에서 옵니다. 출처, 계산 순서, 반올림 규칙, 검증 테스트와 계산의 한계를 모두 공개합니다.' : 'Every figure on Beopgyesan comes from a Korean statute or an official court or ministry notice: the sources, the order of each calculation, rounding and tests.';
+const h1 = ko ? '계산 방법과 출처' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const ex = M.courtCost(25_000_000, 'soaek', 2);
+const exBrut = M.injiBrut(25_000_000);
+const sal = M.salaire(4_000_000);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: ko ? '홈' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {ko ? (
+  <div class="prose prose-slate max-w-none">
+    <p>법계산의 계산기는 국가법령정보센터(law.go.kr)에 공포된 법령, 대법원과 각급 법원의 공지, 정부 부처의 고시에 적힌 숫자만 씁니다. 모든 금액, 비율, 기간은 한 파일에 모여 있고, 각 숫자 옆에 근거 조문과 확인 날짜가 붙어 있습니다. 마지막 확인일은 <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>입니다. 페이지 본문은 숫자를 직접 적지 않고 이 파일에서 읽어 오므로, 법이 바뀌면 한 곳만 고치면 모든 페이지가 함께 바뀝니다.</p>
+    <h2>1. 출처를 고르는 기준</h2>
+    <p>법률, 시행령, 대법원규칙, 재판예규, 부처 고시처럼 효력이 있는 원문을 먼저 봅니다. 원문이 표를 별도 파일로 두거나 화면에 보이지 않을 때는 그 표를 인용한 법원 공지를 쓰고, 그 사실을 출처 목록에 밝힙니다. 블로그, 법률사무소 광고, 언론 기사는 숫자의 근거로 쓰지 않습니다. 개정이 최근이면 시행일을 함께 적고, 시행일 전후로 결과가 달라지는 계산기는 날짜를 물어봅니다.</p>
+    <h2>2. 계산 순서: 인지대를 예로</h2>
+    <p data-etapes>소가 {w(25_000_000)}인 소액사건이라면, 민사소송 등 인지법 제2조의 두 번째 구간을 적용해 {w(exBrut)}이 나오고, 100원 미만을 버려 인지대 {w(ex.inji)}가 됩니다. 송달료는 1회분 {w(P.court.songdal.unit)} × {P.court.songdal.counts.soaek}회분 × 2명 = {w(ex.songdal)}입니다. 합계 {w(ex.total)}. 같은 계산을 테스트가 매번 다시 확인합니다.</p>
+    <h2>3. 날짜와 기간</h2>
+    <p>기간은 민법 제157조와 제160조에 따라 계산합니다. 첫날은 넣지 않고, 월이나 연으로 정한 기간은 마지막 달의 같은 날 전날에 끝나며, 그날이 없으면 그달 말일에 끝납니다. 공소시효처럼 형사소송법이 따로 정한 기간은 그 법의 규칙을 따릅니다. 화면이 처음 열릴 때 오늘 날짜를 쓰지 않고, 사이트를 만든 날을 기준일로 적어 둡니다.</p>
+    <h2>4. 반올림</h2>
+    <p>법이 정한 반올림이 있으면 그대로 따릅니다. 인지대는 1,000원 미만이면 1,000원, 그 이상은 100원 미만을 버립니다. 법이 정하지 않은 경우에는 원 단위로 반올림해 보여 주고, 중간 계산에서는 반올림하지 않습니다.</p>
+    <h2>5. 검증</h2>
+    <p>계산 엔진에는 법령의 예시와 경계값으로 만든 자동 테스트가 붙어 있습니다. 인지대 구간의 경계, 소액사건과 합의부의 경계, 변호사보수 산입 한도의 각 구간, 압류금지 금액(예: 월급 {w(4_000_000)}이면 {w(sal.protege)} 보호), 공소시효, 음주운전 혈중알코올농도 구간이 모두 테스트됩니다. 테스트가 하나라도 실패하면 사이트를 새로 올릴 수 없습니다.</p>
+    <h2>6. 계산기가 하지 않는 것</h2>
+    <ul>
+      <li>재판 결과, 형량, 합의금을 예측하지 않습니다. 법이 정한 범위와 공식 기준표만 보여 줍니다.</li>
+      <li>판사가 실제로 선고하는 형이나 법원의 재량 판단은 계산할 수 없습니다.</li>
+      <li>개별 사건에 대해 법률 자문을 하지 않으며, 변호사나 법무사를 소개하지 않습니다.</li>
+    </ul>
+    <h2>7. 업데이트와 오류 신고</h2>
+    <p>모든 출처는 적어도 6개월마다 다시 읽고, 송달료나 최저임금처럼 정기적으로 바뀌는 숫자는 바뀌는 날에 맞춰 고칩니다. 오류를 발견하면 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>으로 알려 주십시오. 원문과 대조해 고치고, 같은 오류가 다시 생기지 않도록 테스트를 추가합니다. 자세한 원칙은 <a href={route('editorial', lang)}>편집 원칙</a>에 있습니다.</p>
+    <h2>모든 출처</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.ko}</a></li>)}</ul>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>Beopgyesan's calculators use only figures published in Korean statutes on the National Law Information Center (law.go.kr), in notices from the Supreme Court and the courts, and in ministry notices. Every amount, rate and period sits in a single file, each with its legal basis and the date it was checked. The last check was on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>. Page texts never type a figure by hand: they read it from that file, so when the law changes, one edit updates every page.</p>
+    <h2>1. Which sources we use</h2>
+    <p>We read the binding text first: acts, enforcement decrees, Supreme Court rules, practice directions and ministry notices. Where the official text keeps a table in a separate file or does not display it, we use a court notice that quotes the table and say so in the source list. Blogs, law-firm adverts and news articles are never the basis for a figure. When a change is recent, its effective date is given, and calculators whose result depends on it ask for the date.</p>
+    <h2>2. Order of a calculation: stamp duty as an example</h2>
+    <p data-etapes>For a {w(25_000_000)} small claim, the second bracket of article 2 of the Civil Litigation Stamp Act gives {w(exBrut)}; dropping amounts under ₩100 gives a stamp duty of {w(ex.inji)}. Service fees are {w(P.court.songdal.unit)} × {P.court.songdal.counts.soaek} rounds × 2 parties = {w(ex.songdal)}. Total {w(ex.total)}. A test checks the same calculation on every build.</p>
+    <h2>3. Dates and periods</h2>
+    <p>Periods follow articles 157 and 160 of the Civil Act: the first day is not counted, and a period in months or years ends the day before the same date in the final month, or on the last day of that month if the date does not exist. Periods set by the Criminal Procedure Act, such as limitation, follow that act's own rule. Pages do not read today's date when they first load; they show the date the site was built.</p>
+    <h2>4. Rounding</h2>
+    <p>Where the law sets a rounding rule, we apply it: stamp duty under ₩1,000 becomes ₩1,000, and above that anything under ₩100 is dropped. Where the law is silent, results are shown rounded to the won, and intermediate steps are not rounded.</p>
+    <h2>5. Tests</h2>
+    <p>The calculation engine carries automated tests built from statutory examples and boundary values: stamp-duty brackets, the small-claim and panel thresholds, every bracket of the lawyer-fee cap, the seizure-protected amount (a {w(4_000_000)} salary keeps {w(sal.protege)}), limitation periods and the blood-alcohol bands for drink-driving. A single failing test blocks publication.</p>
+    <h2>6. What the calculators do not do</h2>
+    <ul>
+      <li>They do not predict a judgment, a sentence or a settlement; they show the ranges and official tables set by law.</li>
+      <li>They cannot compute the sentence a judge will actually give or any decision left to a court's discretion.</li>
+      <li>They give no legal advice on individual cases and refer no one to a lawyer.</li>
+    </ul>
+    <h2>7. Updates and error reports</h2>
+    <p>Every source is reread at least every six months, and figures that change on a fixed date, such as service fees and the minimum wage, are updated on that date. If you spot an error, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>: we check it against the official text, fix it and add a test so it cannot return. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+  </div>
+  )}
+</PageLayout>

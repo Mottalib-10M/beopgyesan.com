@@ -1,0 +1,1641 @@
+{
+ "_lisezmoi": "Tous les paramètres légaux du site (RECETTE §4). Chaque valeur relue sur la source officielle citée le retrieved_at.",
+ "year": 2026,
+ "retrieved_at": "2026-11-25",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "sources": {
+  "inji2": {
+   "url": "https://www.law.go.kr/법령/민사소송등인지법/제2조",
+   "label": {
+    "ko": "민사소송 등 인지법 제2조 (소장의 인지액)",
+    "en": "Civil Litigation Stamp Act, art. 2 (stamp on a complaint)"
+   },
+   "published": "2025-03-01",
+   "retrieved": "2026-11-25"
+  },
+  "inji3": {
+   "url": "https://www.law.go.kr/법령/민사소송등인지법/제3조",
+   "label": {
+    "ko": "민사소송 등 인지법 제3조 (항소장·상고장)",
+    "en": "Civil Litigation Stamp Act, art. 3 (appeals)"
+   },
+   "published": "2025-03-01",
+   "retrieved": "2026-11-25"
+  },
+  "inji7": {
+   "url": "https://www.law.go.kr/법령/민사소송등인지법/제7조",
+   "label": {
+    "ko": "민사소송 등 인지법 제7조 (화해·지급명령)",
+    "en": "Civil Litigation Stamp Act, art. 7 (payment orders)"
+   },
+   "published": "2025-03-01",
+   "retrieved": "2026-11-25"
+  },
+  "inji9": {
+   "url": "https://www.law.go.kr/법령/민사소송등인지법/제9조",
+   "label": {
+    "ko": "민사소송 등 인지법 제9조 (신청서의 인지)",
+    "en": "Civil Litigation Stamp Act, art. 9 (applications)"
+   },
+   "published": "2025-03-01",
+   "retrieved": "2026-11-25"
+  },
+  "inji16": {
+   "url": "https://www.law.go.kr/법령/민사소송등인지법/제16조",
+   "label": {
+    "ko": "민사소송 등 인지법 제16조 (전자소송 인지액)",
+    "en": "Civil Litigation Stamp Act, art. 16 (e-filing)"
+   },
+   "published": "2025-03-01",
+   "retrieved": "2026-11-25"
+  },
+  "jojeong3": {
+   "url": "https://www.law.go.kr/법령/민사조정규칙/제3조",
+   "label": {
+    "ko": "민사조정규칙 제3조 (조정신청 수수료)",
+    "en": "Civil Conciliation Rules, art. 3 (fee)"
+   },
+   "published": "2021-11-18",
+   "retrieved": "2026-11-25"
+  },
+  "soaek": {
+   "url": "https://www.law.go.kr/법령/소액사건심판규칙/제1조의2",
+   "label": {
+    "ko": "소액사건심판규칙 제1조의2 (소액사건의 범위)",
+    "en": "Small Claims Rules, art. 1-2 (scope)"
+   },
+   "published": "2017-01-01",
+   "retrieved": "2026-11-25"
+  },
+  "songdal": {
+   "url": "https://djgodung.scourt.go.kr/dcboard/new/DcNewsViewAction.work?seqnum=20986&gubun=41",
+   "label": {
+    "ko": "대전고등법원 공지: 송달료 1회분 5,640원 (2026. 7. 1.부터)",
+    "en": "Daejeon High Court notice: service fee per round from 1 July 2026"
+   },
+   "published": "2026-09-28",
+   "retrieved": "2026-11-25"
+  },
+  "songdalCounts": {
+   "url": "https://incheon.scourt.go.kr/dcboard/new/DcNewsViewAction.work?seqnum=194&gubun=47",
+   "label": {
+    "ko": "인천지방법원 안내: 사건별 송달료 계산 기준 (재일 87-4 별표1)",
+    "en": "Incheon District Court: service fee rounds by case type"
+   },
+   "published": "2023-01-01",
+   "retrieved": "2026-11-25"
+  },
+  "jigeupGuide": {
+   "url": "https://www.scourt.go.kr/nm/min_1/min_1_7/min_1_7_2/index.html",
+   "label": {
+    "ko": "대법원 나홀로소송: 지급명령 신청 비용",
+    "en": "Supreme Court self-help: payment order costs"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "apryuGuide": {
+   "url": "https://www.scourt.go.kr/nm/min_6/min_6_5/min_6_5_1/index.html",
+   "label": {
+    "ko": "대법원 나홀로소송: 채권압류 및 추심명령",
+    "en": "Supreme Court self-help: garnishment and collection orders"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "lawyerFee": {
+   "url": "https://www.law.go.kr/법령/변호사보수의소송비용산입에관한규칙/제3조",
+   "label": {
+    "ko": "변호사보수의 소송비용 산입에 관한 규칙 제3조와 별표",
+    "en": "Rules on including attorney fees in litigation costs, art. 3 and table"
+   },
+   "published": "2020-12-28",
+   "retrieved": "2026-11-25"
+  },
+  "minbeop379": {
+   "url": "https://www.law.go.kr/법령/민법/제379조",
+   "label": {
+    "ko": "민법 제379조 (법정이율 연 5%)",
+    "en": "Civil Act, art. 379 (statutory interest)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "sochok3": {
+   "url": "https://www.law.go.kr/법령/소송촉진등에관한특례법/제3조",
+   "label": {
+    "ko": "소송촉진 등에 관한 특례법 제3조 (법정이율)",
+    "en": "Act on Special Cases Concerning Expedition of Legal Proceedings, art. 3"
+   },
+   "published": "2019-06-01",
+   "retrieved": "2026-11-25"
+  },
+  "imchaRule": {
+   "url": "https://www.law.go.kr/법령/임차권등기명령절차에관한규칙/제2조",
+   "label": {
+    "ko": "임차권등기명령 절차에 관한 규칙 제2조",
+    "en": "Rules on lease registration order procedure, art. 2"
+   },
+   "published": "2023-07-19",
+   "retrieved": "2026-11-25"
+  },
+  "jibangse28": {
+   "url": "https://www.law.go.kr/법령/지방세법/제28조",
+   "label": {
+    "ko": "지방세법 제28조 (등록면허세 세율)",
+    "en": "Local Tax Act, art. 28 (registration tax)"
+   },
+   "published": "2026-01-01",
+   "retrieved": "2026-11-25"
+  },
+  "post": {
+   "url": "https://www.law.go.kr/행정규칙/국내통상우편요금및우편이용에관한수수료",
+   "label": {
+    "ko": "과학기술정보통신부 고시 제2026-45호: 국내 통상우편요금 및 수수료",
+    "en": "Ministry of Science and ICT notice 2026-45: domestic postage and fees"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-25"
+  },
+  "pasanGuide": {
+   "url": "https://www.scourt.go.kr/nm/min_2/min_2_1/min_2_1_5/index.html",
+   "label": {
+    "ko": "대법원 나홀로소송: 개인파산·면책 신청 비용",
+    "en": "Supreme Court self-help: personal bankruptcy costs"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hoesaengGuide": {
+   "url": "https://www.scourt.go.kr/nm/min_2/min_2_2/min_2_2_2/index.html",
+   "label": {
+    "ko": "대법원 나홀로소송: 개인회생 신청 비용",
+    "en": "Supreme Court self-help: individual rehabilitation costs"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeong307": {
+   "url": "https://www.law.go.kr/법령/형법/제307조",
+   "label": {
+    "ko": "형법 제307조 (명예훼손)",
+    "en": "Criminal Act, art. 307 (defamation)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeong309": {
+   "url": "https://www.law.go.kr/법령/형법/제309조",
+   "label": {
+    "ko": "형법 제309조 (출판물 등에 의한 명예훼손)",
+    "en": "Criminal Act, art. 309 (defamation by publication)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeong310": {
+   "url": "https://www.law.go.kr/법령/형법/제310조",
+   "label": {
+    "ko": "형법 제310조 (위법성의 조각)",
+    "en": "Criminal Act, art. 310 (public interest defence)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeong311": {
+   "url": "https://www.law.go.kr/법령/형법/제311조",
+   "label": {
+    "ko": "형법 제311조 (모욕)",
+    "en": "Criminal Act, art. 311 (insult)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeong312": {
+   "url": "https://www.law.go.kr/법령/형법/제312조",
+   "label": {
+    "ko": "형법 제312조 (고소와 피해자의 의사)",
+    "en": "Criminal Act, art. 312 (complaint and victim’s wishes)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "jeongtong70": {
+   "url": "https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률/제70조",
+   "label": {
+    "ko": "정보통신망법 제70조 (사이버 명예훼손)",
+    "en": "Network Act, art. 70 (online defamation)"
+   },
+   "published": "2026-07-07",
+   "retrieved": "2026-11-25"
+  },
+  "hyeong347": {
+   "url": "https://www.law.go.kr/법령/형법/제347조",
+   "label": {
+    "ko": "형법 제347조 (사기)",
+    "en": "Criminal Act, art. 347 (fraud)"
+   },
+   "published": "2025-12-23",
+   "retrieved": "2026-11-25"
+  },
+  "teukgyeong3": {
+   "url": "https://www.law.go.kr/법령/특정경제범죄가중처벌등에관한법률/제3조",
+   "label": {
+    "ko": "특정경제범죄 가중처벌 등에 관한 법률 제3조",
+    "en": "Aggravated Punishment of Specific Economic Crimes Act, art. 3"
+   },
+   "published": "2018-03-20",
+   "retrieved": "2026-11-25"
+  },
+  "hyeongso249": {
+   "url": "https://www.law.go.kr/법령/형사소송법/제249조",
+   "label": {
+    "ko": "형사소송법 제249조 (공소시효의 기간)",
+    "en": "Criminal Procedure Act, art. 249 (limitation periods)"
+   },
+   "published": "2007-12-21",
+   "retrieved": "2026-11-25"
+  },
+  "hyeongso230": {
+   "url": "https://www.law.go.kr/법령/형사소송법/제230조",
+   "label": {
+    "ko": "형사소송법 제230조 (고소기간)",
+    "en": "Criminal Procedure Act, art. 230 (complaint period)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeongso232": {
+   "url": "https://www.law.go.kr/법령/형사소송법/제232조",
+   "label": {
+    "ko": "형사소송법 제232조 (고소의 취소)",
+    "en": "Criminal Procedure Act, art. 232 (withdrawing a complaint)"
+   },
+   "published": "2020-12-08",
+   "retrieved": "2026-11-25"
+  },
+  "hyeong62": {
+   "url": "https://www.law.go.kr/법령/형법/제62조",
+   "label": {
+    "ko": "형법 제62조 (집행유예의 요건)",
+    "en": "Criminal Act, art. 62 (suspended sentence)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeong63": {
+   "url": "https://www.law.go.kr/법령/형법/제63조",
+   "label": {
+    "ko": "형법 제63조 (집행유예의 실효)",
+    "en": "Criminal Act, art. 63 (lapse of suspension)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hyeong65": {
+   "url": "https://www.law.go.kr/법령/형법/제65조",
+   "label": {
+    "ko": "형법 제65조 (집행유예의 효과)",
+    "en": "Criminal Act, art. 65 (effect of suspension)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "gongmuwon33": {
+   "url": "https://www.law.go.kr/법령/국가공무원법/제33조",
+   "label": {
+    "ko": "국가공무원법 제33조 (결격사유)",
+    "en": "State Public Officials Act, art. 33 (disqualification)"
+   },
+   "published": "2026-10-22",
+   "retrieved": "2026-11-25"
+  },
+  "doro148": {
+   "url": "https://www.law.go.kr/법령/도로교통법/제148조의2",
+   "label": {
+    "ko": "도로교통법 제148조의2 (음주운전 벌칙)",
+    "en": "Road Traffic Act, art. 148-2 (drink-driving penalties)"
+   },
+   "published": "2026-10-13",
+   "retrieved": "2026-11-25"
+  },
+  "doro82": {
+   "url": "https://www.law.go.kr/법령/도로교통법/제82조",
+   "label": {
+    "ko": "도로교통법 제82조 (면허 결격기간)",
+    "en": "Road Traffic Act, art. 82 (licence disqualification)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "doro93": {
+   "url": "https://www.law.go.kr/법령/도로교통법시행규칙/제91조",
+   "label": {
+    "ko": "도로교통법 시행규칙 제91조와 별표28 (벌점·면허 정지·취소)",
+    "en": "Road Traffic Act Enforcement Rule, art. 91 and table 28 (points)"
+   },
+   "published": "2025-12-02",
+   "retrieved": "2026-11-25"
+  },
+  "doroSiheng93": {
+   "url": "https://www.law.go.kr/법령/도로교통법시행령/제93조",
+   "label": {
+    "ko": "도로교통법 시행령 제93조와 별표8·10 (범칙금)",
+    "en": "Road Traffic Act Enforcement Decree, art. 93 and tables 8 and 10 (on-the-spot fines)"
+   },
+   "published": "2025-06-02",
+   "retrieved": "2026-11-25"
+  },
+  "doroSiheng88": {
+   "url": "https://www.law.go.kr/법령/도로교통법시행령/제88조",
+   "label": {
+    "ko": "도로교통법 시행령 제88조와 별표6·7 (과태료)",
+    "en": "Road Traffic Act Enforcement Decree, art. 88 and tables 6 and 7 (camera fines)"
+   },
+   "published": "2025-03-18",
+   "retrieved": "2026-11-25"
+  },
+  "doroRule146": {
+   "url": "https://www.law.go.kr/법령/도로교통법시행규칙/제146조",
+   "label": {
+    "ko": "도로교통법 시행규칙 제146조와 별표39 (과태료 감경)",
+    "en": "Road Traffic Act Enforcement Rule, art. 146 and table 39 (early-payment discount)"
+   },
+   "published": "2021-12-31",
+   "retrieved": "2026-11-25"
+  },
+  "doro164": {
+   "url": "https://www.law.go.kr/법령/도로교통법/제164조",
+   "label": {
+    "ko": "도로교통법 제164조 (범칙금 납부)",
+    "en": "Road Traffic Act, art. 164 (paying an on-the-spot fine)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "jilseo24": {
+   "url": "https://www.law.go.kr/법령/질서위반행위규제법/제24조",
+   "label": {
+    "ko": "질서위반행위규제법 제24조 (가산금)",
+    "en": "Act on the Regulation of Violations of Public Order, art. 24 (late surcharge)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "gyoteuk3": {
+   "url": "https://www.law.go.kr/법령/교통사고처리특례법/제3조",
+   "label": {
+    "ko": "교통사고처리 특례법 제3조 (12대 중과실)",
+    "en": "Act on Special Cases Concerning Traffic Accidents, art. 3"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "gyoteuk4": {
+   "url": "https://www.law.go.kr/법령/교통사고처리특례법/제4조",
+   "label": {
+    "ko": "교통사고처리 특례법 제4조 (보험 가입 특례)",
+    "en": "Act on Special Cases Concerning Traffic Accidents, art. 4"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "fssYakgwan": {
+   "url": "https://www.fss.or.kr/fss/bbs/B0000115/view.do?nttId=227751&menuNo=200504&pageIndex=1",
+   "label": {
+    "ko": "금융감독원 자동차보험 표준약관 (2026. 8. 28. 개정)",
+    "en": "Financial Supervisory Service: standard motor insurance terms (amended 28 Aug 2026)"
+   },
+   "published": "2026-09-11",
+   "retrieved": "2026-11-25"
+  },
+  "geungi11": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제11조",
+   "label": {
+    "ko": "근로기준법 제11조 (적용 범위)",
+    "en": "Labor Standards Act, art. 11 (scope)"
+   },
+   "published": "2026-10-08",
+   "retrieved": "2026-11-25"
+  },
+  "geungi23": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제23조",
+   "label": {
+    "ko": "근로기준법 제23조 (해고 등의 제한)",
+    "en": "Labor Standards Act, art. 23 (restrictions on dismissal)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "geungi26": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제26조",
+   "label": {
+    "ko": "근로기준법 제26조 (해고의 예고)",
+    "en": "Labor Standards Act, art. 26 (notice of dismissal)"
+   },
+   "published": "2019-01-15",
+   "retrieved": "2026-11-25"
+  },
+  "geungi27": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제27조",
+   "label": {
+    "ko": "근로기준법 제27조 (해고사유 등의 서면통지)",
+    "en": "Labor Standards Act, art. 27 (written notice)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "geungi28": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제28조",
+   "label": {
+    "ko": "근로기준법 제28조 (부당해고 구제신청)",
+    "en": "Labor Standards Act, art. 28 (remedy application)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "geungi30": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제30조",
+   "label": {
+    "ko": "근로기준법 제30조 (구제명령·금전보상)",
+    "en": "Labor Standards Act, art. 30 (remedy order, compensation)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "geungi36": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제36조",
+   "label": {
+    "ko": "근로기준법 제36조 (금품 청산)",
+    "en": "Labor Standards Act, art. 36 (settlement on leaving)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "geungi37": {
+   "url": "https://www.law.go.kr/법령/근로기준법/제37조",
+   "label": {
+    "ko": "근로기준법 제37조 (미지급 임금 지연이자)",
+    "en": "Labor Standards Act, art. 37 (late-payment interest)"
+   },
+   "published": "2025-10-23",
+   "retrieved": "2026-11-25"
+  },
+  "geungiSi17": {
+   "url": "https://www.law.go.kr/법령/근로기준법시행령/제17조",
+   "label": {
+    "ko": "근로기준법 시행령 제17조 (지연이자 연 20%)",
+    "en": "Labor Standards Act Enforcement Decree, art. 17 (20% rate)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "geungiSi6": {
+   "url": "https://www.law.go.kr/법령/근로기준법시행령/제6조",
+   "label": {
+    "ko": "근로기준법 시행령 제6조 (통상임금)",
+    "en": "Labor Standards Act Enforcement Decree, art. 6 (ordinary wage)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "minWage": {
+   "url": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do",
+   "label": {
+    "ko": "최저임금위원회: 연도별 최저임금 결정",
+    "en": "Minimum Wage Commission: yearly decisions"
+   },
+   "published": "2025-08-05",
+   "retrieved": "2026-11-25"
+  },
+  "minWage2027": {
+   "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744",
+   "label": {
+    "ko": "고용노동부 보도자료: 2027년 최저임금 10,700원 고시",
+    "en": "Ministry of Employment and Labor: 2027 minimum wage notice"
+   },
+   "published": "2026-08-05",
+   "retrieved": "2026-11-25"
+  },
+  "daejigeup": {
+   "url": "https://www.law.go.kr/법령/임금채권보장법/제7조",
+   "label": {
+    "ko": "임금채권보장법 제7조 (대지급금)",
+    "en": "Wage Claim Guarantee Act, art. 7 (substitute payment)"
+   },
+   "published": "2026-08-20",
+   "retrieved": "2026-11-25"
+  },
+  "daejigeupMoel": {
+   "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19795",
+   "label": {
+    "ko": "고용노동부 보도자료: 도산대지급금 6개월분 확대",
+    "en": "Ministry of Employment and Labor: insolvency substitute payment extended"
+   },
+   "published": "2026-08-19",
+   "retrieved": "2026-11-25"
+  },
+  "minso98": {
+   "url": "https://www.law.go.kr/법령/민사소송법/제98조",
+   "label": {
+    "ko": "민사소송법 제98조 (소송비용 부담의 원칙)",
+    "en": "Civil Procedure Act, art. 98 (loser pays)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "minso109": {
+   "url": "https://www.law.go.kr/법령/민사소송법/제109조",
+   "label": {
+    "ko": "민사소송법 제109조 (변호사의 보수와 소송비용)",
+    "en": "Civil Procedure Act, art. 109 (lawyer fees as costs)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "minso110": {
+   "url": "https://www.law.go.kr/법령/민사소송법/제110조",
+   "label": {
+    "ko": "민사소송법 제110조 (소송비용액의 확정결정)",
+    "en": "Civil Procedure Act, art. 110 (fixing the amount of costs)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "minso128": {
+   "url": "https://www.law.go.kr/법령/민사소송법/제128조",
+   "label": {
+    "ko": "민사소송법 제128조 (소송구조)",
+    "en": "Civil Procedure Act, art. 128 (litigation aid)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "minso462": {
+   "url": "https://www.law.go.kr/법령/민사소송법/제462조",
+   "label": {
+    "ko": "민사소송법 제462조 (지급명령의 요건)",
+    "en": "Civil Procedure Act, art. 462 (payment orders)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "samul2": {
+   "url": "https://www.law.go.kr/법령/민사및가사소송의사물관할에관한규칙/제2조",
+   "label": {
+    "ko": "민사 및 가사소송의 사물관할에 관한 규칙 제2조 (합의부 관할)",
+    "en": "Rules on subject-matter jurisdiction, art. 2 (three-judge panels)"
+   },
+   "published": "2022-03-01",
+   "retrieved": "2026-11-25"
+  },
+  "sangbeop54": {
+   "url": "https://www.law.go.kr/법령/상법/제54조",
+   "label": {
+    "ko": "상법 제54조 (상사법정이율 연 6%)",
+    "en": "Commercial Act, art. 54 (commercial interest)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "minjip246": {
+   "url": "https://www.law.go.kr/법령/민사집행법/제246조",
+   "label": {
+    "ko": "민사집행법 제246조 (압류금지채권)",
+    "en": "Civil Execution Act, art. 246 (exempt claims)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-01"
+  },
+  "minjip246_2": {
+   "url": "https://www.law.go.kr/법령/민사집행법/제246조의2",
+   "label": {
+    "ko": "민사집행법 제246조의2 (생계비계좌)",
+    "en": "Civil Execution Act, art. 246-2 (living-expense account)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-01"
+  },
+  "minjipSi3": {
+   "url": "https://www.law.go.kr/법령/민사집행법시행령/제3조",
+   "label": {
+    "ko": "민사집행법 시행령 제3조 (압류금지 최저금액)",
+    "en": "Civil Execution Act Enforcement Decree, art. 3 (minimum protected pay)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-01"
+  },
+  "minjipSi4": {
+   "url": "https://www.law.go.kr/법령/민사집행법시행령/제4조",
+   "label": {
+    "ko": "민사집행법 시행령 제4조 (압류금지 최고금액)",
+    "en": "Civil Execution Act Enforcement Decree, art. 4 (maximum protected pay)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2011-07-06"
+  },
+  "minjipSi6": {
+   "url": "https://www.law.go.kr/법령/민사집행법시행령/제6조",
+   "label": {
+    "ko": "민사집행법 시행령 제6조 (압류금지 보장성보험금)",
+    "en": "Civil Execution Act Enforcement Decree, art. 6 (insurance)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-01"
+  },
+  "minjipSi7": {
+   "url": "https://www.law.go.kr/법령/민사집행법시행령/제7조",
+   "label": {
+    "ko": "민사집행법 시행령 제7조 (압류금지 예금)",
+    "en": "Civil Execution Act Enforcement Decree, art. 7 (bank deposits)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-01"
+  },
+  "minjipSi8": {
+   "url": "https://www.law.go.kr/법령/민사집행법시행령/제8조",
+   "label": {
+    "ko": "민사집행법 시행령 제8조 (생계비계좌)",
+    "en": "Civil Execution Act Enforcement Decree, art. 8 (living-expense account)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-01"
+  },
+  "medianIncome": {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1487098",
+   "label": {
+    "ko": "보건복지부: 2026년 기준 중위소득 고시",
+    "en": "Ministry of Health and Welfare: 2026 standard median income"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2025-07-31"
+  },
+  "medianIncome2027": {
+   "url": "https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1491453&mid=a10503010100",
+   "label": {
+    "ko": "보건복지부: 2027년 기준 중위소득",
+    "en": "Ministry of Health and Welfare: 2027 standard median income"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-07-28"
+  },
+  "hoesaeng579": {
+   "url": "https://www.law.go.kr/법령/채무자회생및파산에관한법률/제579조",
+   "label": {
+    "ko": "채무자회생법 제579조 (개인회생채무자·가용소득)",
+    "en": "Debtor Rehabilitation and Bankruptcy Act, art. 579"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2021-04-20"
+  },
+  "hoesaeng611": {
+   "url": "https://www.law.go.kr/법령/채무자회생및파산에관한법률/제611조",
+   "label": {
+    "ko": "채무자회생법 제611조 (변제계획, 변제기간)",
+    "en": "Debtor Rehabilitation and Bankruptcy Act, art. 611 (repayment period)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2018-06-13"
+  },
+  "hoesaeng564": {
+   "url": "https://www.law.go.kr/법령/채무자회생및파산에관한법률/제564조",
+   "label": {
+    "ko": "채무자회생법 제564조 (면책허가)",
+    "en": "Debtor Rehabilitation and Bankruptcy Act, art. 564 (discharge)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "hoesaeng566": {
+   "url": "https://www.law.go.kr/법령/채무자회생및파산에관한법률/제566조",
+   "label": {
+    "ko": "채무자회생법 제566조 (비면책채권)",
+    "en": "Debtor Rehabilitation and Bankruptcy Act, art. 566 (non-dischargeable debts)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "slbLiving": {
+   "url": "https://slb.scourt.go.kr/dcboard/new/DcNewsViewAction.work?seqnum=19158&gubun=41",
+   "label": {
+    "ko": "서울회생법원: 2026년 개인회생 생계비 결정",
+    "en": "Seoul Bankruptcy Court: 2026 living-cost decision for rehabilitation"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2025-12-31"
+  },
+  "ccrsFast": {
+   "url": "http://web.archive.org/web/20260206043545/https://www.ccrs.or.kr/cms/com/index.do?MENU_ID=520",
+   "label": {
+    "ko": "신용회복위원회: 신속채무조정 안내 (2026. 2. 보관본)",
+    "en": "Credit Counseling and Recovery Service: fast-track adjustment (Feb 2026 copy)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-06"
+  },
+  "ccrsPre": {
+   "url": "https://www.fsc.go.kr/no010101/85983",
+   "label": {
+    "ko": "금융위원회: 사전채무조정 (2025. 12. 31.)",
+    "en": "Financial Services Commission: pre-workout adjustment"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2025-12-31"
+  },
+  "ccrsWorkout": {
+   "url": "http://web.archive.org/web/20260210211333/https://www.ccrs.or.kr/cms/com/index.do?MENU_ID=1930",
+   "label": {
+    "ko": "신용회복위원회: 개인워크아웃 안내 (2026. 2. 보관본)",
+    "en": "Credit Counseling and Recovery Service: personal workout (Feb 2026 copy)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-10"
+  },
+  "ccrsFee": {
+   "url": "http://web.archive.org/web/20260213032440/https://www.ccrs.or.kr/cms/com/index.do?MENU_ID=1940",
+   "label": {
+    "ko": "신용회복위원회: 신청 비용 안내",
+    "en": "Credit Counseling and Recovery Service: application fee"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-02-13"
+  },
+  "ccrsSpecial": {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958775",
+   "label": {
+    "ko": "정책브리핑: 취약채무자 특별면책 5,000만 원으로 확대",
+    "en": "Korea.kr: special discharge for vulnerable debtors raised"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-01-30"
+  },
+  "fscVulnerable": {
+   "url": "https://www.fsc.go.kr/no010101/83745",
+   "label": {
+    "ko": "금융위원회: 취약채무자 채무조정 특례",
+    "en": "Financial Services Commission: special terms for vulnerable debtors"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2024-12-30"
+  },
+  "newstart": {
+   "url": "https://www.newstartfund.or.kr/Contents/Objc.do",
+   "label": {
+    "ko": "새출발기금 지원 대상 (한국자산관리공사)",
+    "en": "Fresh Start Fund eligibility (KAMCO)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "newstartFsc": {
+   "url": "https://www.fsc.go.kr/no010107/85358",
+   "label": {
+    "ko": "금융위원회: 새출발기금 대상 확대 (2025. 9. 22.)",
+    "en": "Financial Services Commission: Fresh Start Fund widened"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2025-09-22"
+  },
+  "newstartCut": {
+   "url": "https://fsc.go.kr/no010101/87188",
+   "label": {
+    "ko": "금융위원회: 새출발기금 원금감면 개선",
+    "en": "Financial Services Commission: Fresh Start Fund principal reduction"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-06-25"
+  },
+  "jutaek8": {
+   "url": "https://www.law.go.kr/법령/주택임대차보호법/제8조",
+   "label": {
+    "ko": "주택임대차보호법 제8조 (보증금 중 일정액의 보호)",
+    "en": "Housing Lease Protection Act, art. 8 (priority repayment)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "jutaekSi10": {
+   "url": "https://www.law.go.kr/법령/주택임대차보호법시행령/제10조",
+   "label": {
+    "ko": "주택임대차보호법 시행령 제10조 (우선변제 보증금 범위)",
+    "en": "Housing Lease Protection Act Enforcement Decree, art. 10"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2023-02-21"
+  },
+  "jutaekSi11": {
+   "url": "https://www.law.go.kr/법령/주택임대차보호법시행령/제11조",
+   "label": {
+    "ko": "주택임대차보호법 시행령 제11조 (우선변제 임차인 범위)",
+    "en": "Housing Lease Protection Act Enforcement Decree, art. 11"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2023-02-21"
+  },
+  "jutaek3_3": {
+   "url": "https://www.law.go.kr/법령/주택임대차보호법/제3조의3",
+   "label": {
+    "ko": "주택임대차보호법 제3조의3 (임차권등기명령)",
+    "en": "Housing Lease Protection Act, art. 3-3 (lease registration order)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2023-07-19"
+  },
+  "jeonse3": {
+   "url": "https://www.law.go.kr/법령/전세사기피해자지원및주거안정에관한특별법/제3조",
+   "label": {
+    "ko": "전세사기피해자법 제3조 (피해자의 요건)",
+    "en": "Jeonse Fraud Victims Act, art. 3 (who is a victim)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2025-05-20"
+  },
+  "jeonse17": {
+   "url": "https://www.law.go.kr/법령/전세사기피해자지원및주거안정에관한특별법/제17조",
+   "label": {
+    "ko": "전세사기피해자법 제17조 (경매의 유예·정지)",
+    "en": "Jeonse Fraud Victims Act, art. 17 (auction suspension)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "jeonse20": {
+   "url": "https://www.law.go.kr/법령/전세사기피해자지원및주거안정에관한특별법/제20조",
+   "label": {
+    "ko": "전세사기피해자법 제20조 (우선매수권)",
+    "en": "Jeonse Fraud Victims Act, art. 20 (right of first purchase)"
+   },
+   "retrieved": "2026-11-25"
+  },
+  "jeonse25": {
+   "url": "https://www.law.go.kr/법령/전세사기피해자지원및주거안정에관한특별법/제25조",
+   "label": {
+    "ko": "전세사기피해자법 제25조 (공공주택사업자의 매입)",
+    "en": "Jeonse Fraud Victims Act, art. 25 (public purchase)"
+   },
+   "retrieved": "2026-11-25",
+   "published": "2026-05-12"
+  }
+ },
+ "court": {
+  "inji": {
+   "brackets": [
+    {
+     "upTo": 10000000,
+     "rate": 0.005,
+     "add": 0
+    },
+    {
+     "upTo": 100000000,
+     "rate": 0.0045,
+     "add": 5000
+    },
+    {
+     "upTo": 1000000000,
+     "rate": 0.004,
+     "add": 55000
+    },
+    {
+     "upTo": null,
+     "rate": 0.0035,
+     "add": 555000
+    }
+   ],
+   "minimum": 1000,
+   "truncate": 100,
+   "efile": 0.9,
+   "multipliers": {
+    "soaek": 1,
+    "dandok": 1,
+    "hapui": 1,
+    "hangso": 1.5,
+    "sango": 2,
+    "jigeup": 0.1,
+    "jojeong": 0.1
+   },
+   "fixed": {
+    "gaapryu": 10000,
+    "apryu": 4000,
+    "imchagwon": 2000
+   }
+  },
+  "songdal": {
+   "unit": 5640,
+   "since": "2026-07-01",
+   "previous": 5500,
+   "counts": {
+    "soaek": 10,
+    "dandok": 15,
+    "hapui": 15,
+    "hangso": 12,
+    "sango": 8,
+    "jigeup": 6,
+    "jojeong": 5,
+    "gaapryu": 3,
+    "apryu": 2,
+    "imchagwon": 3
+   }
+  },
+  "smallClaimsMax": 30000000,
+  "singleJudgeMax": 500000000,
+  "lawyerFee": [
+   {
+    "upTo": 3000000,
+    "rate": 0.1
+   },
+   {
+    "upTo": 20000000,
+    "rate": 0.1
+   },
+   {
+    "upTo": 50000000,
+    "rate": 0.08
+   },
+   {
+    "upTo": 100000000,
+    "rate": 0.06
+   },
+   {
+    "upTo": 150000000,
+    "rate": 0.04
+   },
+   {
+    "upTo": 200000000,
+    "rate": 0.02
+   },
+   {
+    "upTo": 500000000,
+    "rate": 0.01
+   },
+   {
+    "upTo": null,
+    "rate": 0.005
+   }
+  ],
+  "lawyerFeeMin": 300000,
+  "lawyerFeeHalfCases": 0.5,
+  "interest": {
+   "civil": 0.05,
+   "commercial": 0.06,
+   "litigation": 0.12
+  },
+  "imchagwon": {
+   "inji": 2000,
+   "registrationTax": 6000,
+   "educationTax": 1200
+  },
+  "bankruptcy": {
+   "injiPasan": 1000,
+   "injiMyeonchaek": 1000,
+   "songdalBase": 10,
+   "songdalPerCreditorPasan": 4,
+   "songdalPerCreditorMyeonchaek": 3,
+   "depositMax": 5000000
+  },
+  "rehabFiling": {
+   "inji": 30000,
+   "songdalBase": 10,
+   "songdalPerCreditor": 8
+  },
+  "post": {
+   "letter": 500,
+   "registered": 2400,
+   "certFirstPage": 1300,
+   "certExtraPage": 650,
+   "certExtraRecipient": 1300,
+   "deliveryProof": 1600
+  }
+ },
+ "penal": {
+  "limitation": {
+   "death": 25,
+   "life": 15,
+   "atLeast10": 10,
+   "under10": 7,
+   "under5OrFine": 5
+  },
+  "complaintMonths": 6,
+  "offences": {
+   "defamFact": {
+    "law": "형법 제307조 ①",
+    "prisonMax": 2,
+    "fineMax": 5000000,
+    "victimVeto": true
+   },
+   "defamFalse": {
+    "law": "형법 제307조 ②",
+    "prisonMax": 5,
+    "fineMax": 10000000,
+    "victimVeto": true
+   },
+   "pubFact": {
+    "law": "형법 제309조 ①",
+    "prisonMax": 3,
+    "fineMax": 7000000,
+    "victimVeto": true
+   },
+   "pubFalse": {
+    "law": "형법 제309조 ②",
+    "prisonMax": 7,
+    "fineMax": 15000000,
+    "victimVeto": true
+   },
+   "onlineFact": {
+    "law": "정보통신망법 제70조 ①",
+    "prisonMax": 3,
+    "fineMax": 30000000,
+    "victimVeto": true
+   },
+   "onlineFalse": {
+    "law": "정보통신망법 제70조 ②",
+    "prisonMax": 7,
+    "fineMax": 70000000,
+    "fineMaxBefore": 50000000,
+    "from": "2026-07-07",
+    "victimVeto": true
+   },
+   "insult": {
+    "law": "형법 제311조",
+    "prisonMax": 1,
+    "fineMax": 2000000,
+    "complaintOnly": true
+   },
+   "fraud": {
+    "law": "형법 제347조",
+    "prisonMax": 20,
+    "fineMax": 50000000,
+    "prisonMaxBefore": 10,
+    "fineMaxBefore": 20000000,
+    "from": "2025-12-23"
+   },
+   "fraud5": {
+    "law": "특경법 제3조 ① 2호",
+    "prisonMin": 3,
+    "prisonMax": 30,
+    "fineMax": 0,
+    "gainFrom": 500000000
+   },
+   "fraud50": {
+    "law": "특경법 제3조 ① 1호",
+    "prisonMin": 5,
+    "prisonMax": 30,
+    "life": true,
+    "fineMax": 0,
+    "gainFrom": 5000000000
+   }
+  }
+ },
+ "suspended": {
+  "prisonMax": 3,
+  "fineMax": 5000000,
+  "periodMin": 1,
+  "periodMax": 5,
+  "barYears": 3,
+  "publicOfficeYears": 2
+ },
+ "traffic": {
+  "speedBands": [
+   {
+    "upTo": 20,
+    "key": "speed20"
+   },
+   {
+    "upTo": 40,
+    "key": "speed40"
+   },
+   {
+    "upTo": 60,
+    "key": "speed60"
+   },
+   {
+    "upTo": 80,
+    "key": "speed80"
+   },
+   {
+    "upTo": 100,
+    "key": "speed100"
+   },
+   {
+    "upTo": 9999,
+    "key": "speedMax"
+   }
+  ],
+  "fines": {
+   "speed20": {
+    "normal": [
+     30000,
+     40000,
+     0
+    ],
+    "school": [
+     60000,
+     70000,
+     15
+    ],
+    "senior": [
+     60000,
+     70000,
+     0
+    ],
+    "discount": true
+   },
+   "speed40": {
+    "normal": [
+     60000,
+     70000,
+     15
+    ],
+    "school": [
+     90000,
+     100000,
+     30
+    ],
+    "senior": [
+     90000,
+     100000,
+     30
+    ],
+    "discount": false
+   },
+   "speed60": {
+    "normal": [
+     90000,
+     100000,
+     30
+    ],
+    "school": [
+     120000,
+     130000,
+     60
+    ],
+    "senior": [
+     120000,
+     130000,
+     60
+    ],
+    "discount": false
+   },
+   "speed80": {
+    "normal": [
+     120000,
+     130000,
+     60
+    ],
+    "school": [
+     150000,
+     160000,
+     120
+    ],
+    "senior": [
+     150000,
+     160000,
+     120
+    ],
+    "discount": false
+   },
+   "speed100": {
+    "normal": [
+     120000,
+     130000,
+     80
+    ],
+    "school": [
+     150000,
+     160000,
+     120
+    ],
+    "senior": [
+     150000,
+     160000,
+     120
+    ],
+    "discount": false
+   },
+   "speedMax": {
+    "normal": [
+     120000,
+     130000,
+     100
+    ],
+    "school": [
+     150000,
+     160000,
+     120
+    ],
+    "senior": [
+     150000,
+     160000,
+     120
+    ],
+    "discount": false
+   },
+   "signal": {
+    "normal": [
+     60000,
+     70000,
+     15
+    ],
+    "school": [
+     120000,
+     130000,
+     30
+    ],
+    "senior": [
+     120000,
+     130000,
+     30
+    ],
+    "discount": false
+   },
+   "phone": {
+    "normal": [
+     60000,
+     70000,
+     15
+    ],
+    "discount": false
+   },
+   "parking": {
+    "normal": [
+     40000,
+     40000,
+     0
+    ],
+    "school": [
+     120000,
+     120000,
+     0
+    ],
+    "senior": [
+     80000,
+     80000,
+     0
+    ],
+    "discount": true
+   }
+  },
+  "earlyDiscount": 0.2,
+  "lateFirst": 0.03,
+  "lateMonthly": 0.012,
+  "lateCap": 0.75,
+  "beomchikSecondSurcharge": 0.2,
+  "beomchikSummarySurcharge": 0.5,
+  "gwataeDays": 60,
+  "beomchikDays1": 10,
+  "beomchikDays2": 20,
+  "pointsSuspendFrom": 40,
+  "pointsRevoke": [
+   121,
+   201,
+   271
+  ],
+  "dui": {
+   "threshold": 0.03,
+   "revokeAt": 0.08,
+   "suspensionPoints": 100,
+   "bandsOrder": [
+    "b03",
+    "b08",
+    "b20"
+   ],
+   "bands": {
+    "b03": {
+     "upTo": 0.08,
+     "prisonMin": 0,
+     "prisonMax": 1,
+     "fineMin": 0,
+     "fineMax": 5000000
+    },
+    "b08": {
+     "upTo": 0.2,
+     "prisonMin": 1,
+     "prisonMax": 2,
+     "fineMin": 5000000,
+     "fineMax": 10000000
+    },
+    "b20": {
+     "upTo": 99,
+     "prisonMin": 2,
+     "prisonMax": 5,
+     "fineMin": 10000000,
+     "fineMax": 20000000
+    }
+   },
+   "repeat": {
+    "b03": {
+     "prisonMin": 1,
+     "prisonMax": 5,
+     "fineMin": 5000000,
+     "fineMax": 20000000
+    },
+    "b08": {
+     "prisonMin": 1,
+     "prisonMax": 5,
+     "fineMin": 5000000,
+     "fineMax": 20000000
+    },
+    "b20": {
+     "prisonMin": 2,
+     "prisonMax": 6,
+     "fineMin": 10000000,
+     "fineMax": 30000000
+    }
+   },
+   "refusal": {
+    "prisonMin": 1,
+    "prisonMax": 5,
+    "fineMin": 5000000,
+    "fineMax": 20000000
+   },
+   "refusalRepeat": {
+    "prisonMin": 1,
+    "prisonMax": 6,
+    "fineMin": 5000000,
+    "fineMax": 30000000
+   },
+   "repeatYears": 10,
+   "disqualify": {
+    "revoke": 1,
+    "twiceOrAccident": 2,
+    "death": 5
+   }
+  }
+ },
+ "labor": {
+  "noticeDays": 30,
+  "noticeMinMonths": 3,
+  "weeklyHoursMax": 40,
+  "dailyHours": 8,
+  "workDaysPerWeek": 5,
+  "juhyuMinWeeklyHours": 15,
+  "weeksPerMonth": 4.345238095,
+  "lateInterest": 0.2,
+  "lateInterestFrom": "2025-10-23",
+  "paymentDeadlineDays": 14,
+  "remedyMonths": 3,
+  "minEmployees": 5,
+  "minWage": {
+   "2026": 10320,
+   "2027": 10700
+  },
+  "daejigeup": {
+   "simpleRetired": 10000000,
+   "simpleRetiredWage": 7000000,
+   "simpleEmployed": 7000000,
+   "insolvencyMax": 31500000,
+   "insolvencyMonths": 6,
+   "insolvencyFrom": "2026-08-20",
+   "ageCaps": [
+    {
+     "under": 30,
+     "cap": 2200000
+    },
+    {
+     "under": 40,
+     "cap": 3100000
+    },
+    {
+     "under": 50,
+     "cap": 3500000
+    },
+    {
+     "under": 60,
+     "cap": 3300000
+    },
+    {
+     "under": 999,
+     "cap": 2300000
+    }
+   ],
+   "simpleRetiredSeverance": 7000000
+  }
+ },
+ "accident": {
+  "injuryConsolation": [
+   2000000,
+   1760000,
+   1520000,
+   1280000,
+   750000,
+   500000,
+   400000,
+   300000,
+   250000,
+   200000,
+   200000,
+   150000,
+   150000,
+   150000
+  ],
+  "deathUnder65": 80000000,
+  "death65": 50000000,
+  "funeral": 5000000,
+  "lostIncomeShare": 0.85,
+  "daysPerMonth": 30,
+  "minorGradesFrom": 12,
+  "minorWeeks": 4,
+  "reviewWeeks": 8
+ },
+ "seizure": {
+  "from": "2026-02-01",
+  "wageMin": {
+   "before": 1850000,
+   "after": 2500000
+  },
+  "deposit": {
+   "before": 1850000,
+   "after": 2500000
+  },
+  "wageMaxBase": 3000000,
+  "wageMaxShare": 0.5,
+  "cash": {
+   "before": 1850000,
+   "after": 2500000
+  },
+  "livingAccount": 2500000,
+  "severanceShare": 0.5,
+  "insuranceDeath": {
+   "before": 10000000,
+   "after": 15000000
+  },
+  "insuranceRefund": {
+   "before": 1500000,
+   "after": 2500000
+  }
+ },
+ "housing": {
+  "halfOfSale": 0.5,
+  "regions": [
+   {
+    "id": "seoul",
+    "ko": "서울특별시",
+    "en": "Seoul"
+   },
+   {
+    "id": "gwamil",
+    "ko": "과밀억제권역(서울 제외)·세종·용인·화성·김포",
+    "en": "Overcrowding control zone (not Seoul), Sejong, Yongin, Hwaseong, Gimpo"
+   },
+   {
+    "id": "metro",
+    "ko": "광역시·안산·광주(경기)·파주·이천·평택",
+    "en": "Metropolitan cities, Ansan, Gwangju (Gyeonggi), Paju, Icheon, Pyeongtaek"
+   },
+   {
+    "id": "other",
+    "ko": "그 밖의 지역",
+    "en": "Elsewhere"
+   }
+  ],
+  "tables": [
+   {
+    "from": "2023-02-21",
+    "rows": [
+     {
+      "region": "seoul",
+      "depositMax": 165000000,
+      "priority": 55000000
+     },
+     {
+      "region": "gwamil",
+      "depositMax": 145000000,
+      "priority": 48000000
+     },
+     {
+      "region": "metro",
+      "depositMax": 85000000,
+      "priority": 28000000
+     },
+     {
+      "region": "other",
+      "depositMax": 75000000,
+      "priority": 25000000
+     }
+    ]
+   },
+   {
+    "from": "2021-05-11",
+    "rows": [
+     {
+      "region": "seoul",
+      "depositMax": 150000000,
+      "priority": 50000000
+     },
+     {
+      "region": "gwamil",
+      "depositMax": 130000000,
+      "priority": 43000000
+     },
+     {
+      "region": "metro",
+      "depositMax": 70000000,
+      "priority": 23000000
+     },
+     {
+      "region": "other",
+      "depositMax": 60000000,
+      "priority": 20000000
+     }
+    ]
+   },
+   {
+    "from": "2018-09-18",
+    "rows": [
+     {
+      "region": "seoul",
+      "depositMax": 110000000,
+      "priority": 37000000
+     },
+     {
+      "region": "gwamil",
+      "depositMax": 100000000,
+      "priority": 34000000
+     },
+     {
+      "region": "metro",
+      "depositMax": 60000000,
+      "priority": 20000000
+     },
+     {
+      "region": "other",
+      "depositMax": 50000000,
+      "priority": 17000000
+     }
+    ]
+   },
+   {
+    "from": "2016-03-31",
+    "rows": [
+     {
+      "region": "seoul",
+      "depositMax": 100000000,
+      "priority": 34000000
+     },
+     {
+      "region": "gwamil",
+      "depositMax": 80000000,
+      "priority": 27000000
+     },
+     {
+      "region": "metro",
+      "depositMax": 60000000,
+      "priority": 20000000
+     },
+     {
+      "region": "other",
+      "depositMax": 50000000,
+      "priority": 17000000
+     }
+    ]
+   }
+  ],
+  "jeonse": {
+   "depositMax": 500000000,
+   "depositMaxRaise": 200000000,
+   "lawUntil": "2027-05-31",
+   "auctionDeferMaxYears": 1
+  }
+ },
+ "debt": {
+  "currentYear": "2026",
+  "medianIncome": {
+   "2026": [
+    2564238,
+    4199292,
+    5359036,
+    6494738,
+    7556719,
+    8555952,
+    9515150
+   ],
+   "2027": [
+    2736042,
+    4480645,
+    5718091,
+    6929885,
+    8063019,
+    9129201,
+    10152665
+   ]
+  },
+  "rehab": {
+   "livingShare": 0.6,
+   "months": 36,
+   "monthsMax": 60,
+   "unsecuredMax": 1000000000,
+   "securedMax": 1500000000
+  },
+  "programs": {
+   "fast": {
+    "maxDays": 30,
+    "rateCutMin": 0.3,
+    "rateCutMax": 0.5,
+    "rateMax": 0.15,
+    "rateFloor": 0.0325,
+    "years": 10,
+    "principalCut": 0
+   },
+   "pre": {
+    "maxDays": 89,
+    "rateCutMax": 0.7,
+    "years": 10,
+    "principalCut": 0,
+    "specialPrincipalCut": 0.3
+   },
+   "workout": {
+    "maxDays": 999999,
+    "fromDays": 90,
+    "principalCutUnwritten": 0.3,
+    "principalCutWrittenMin": 0.2,
+    "principalCutWrittenMax": 0.7,
+    "years": 8,
+    "deferYears": 3
+   }
+  },
+  "ccrsDebtMax": 1500000000,
+  "ccrsUnsecuredMax": 500000000,
+  "ccrsSecuredMax": 1000000000,
+  "ccrsNewDebtShare": 0.3,
+  "ccrsFee": 50000,
+  "specialDischargeMax": 50000000,
+  "specialDischargeYears": 3,
+  "newstart": {
+   "debtMax": 1500000000,
+   "unsecuredMax": 500000000,
+   "securedMax": 1000000000,
+   "cutMin": 0.6,
+   "cutMax": 0.8,
+   "cutVulnerableMax": 0.9,
+   "yearsMax": 20,
+   "yearsUnsecured": 10,
+   "deferMaxYears": 3,
+   "deadline": "2026-12-31",
+   "businessFrom": "2020-04",
+   "businessTo": "2025-06"
+  }
+ }
+}

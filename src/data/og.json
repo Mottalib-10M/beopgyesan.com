@@ -1,0 +1,20 @@
+{
+ "accent": "#0047A0",
+ "symbol": "법",
+ "variants": [
+  {
+   "file": "og-ko.png",
+   "title": "법계산 2026\n소송비용·압류·채무조정·벌금 계산기",
+   "subtitle": "인지대 · 송달료 · 압류금지 250만 원 · 과태료 · 해고예고수당",
+   "badge": "법령 원문(law.go.kr)과 법원 기준, 날짜 표시",
+   "brand": "법계산"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Korean legal costs 2026\nlawsuits, seizures, debt relief, fines",
+   "subtitle": "Court fees · Seizure protection · Debt adjustment · Fines · Notice pay",
+   "badge": "Built from law.go.kr statutes and court rules, dated",
+   "brand": "Beopgyesan"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+import * as M from '../engine/index';
+import { P } from '../engine/params';
+import { T, won, man, num, pct, date, U, type L } from './_kit';
+
+/** 임금체불 : 지연이자 (근로기준법 제37조, 시행령 제17조) et 간이대지급금 (임금채권보장법 제7조). */
+export default (l: L) => ({
+  title: T(l, '임금체불 지연이자·간이대지급금 계산', 'Unpaid wages: late interest and state substitute payment'),
+  cta: '',
+  exemple: (v: Record<string, number>) => v.statut === 1
+    ? T(l, `예: 월급 ${man(v.montant, l)}을 ${num(v.jours, l)}일째 못 받은 재직자`, `Example for a current employee owed ${won(v.montant, l)} in wages for ${num(v.jours, l)} days`)
+    : T(l, `예: 퇴직 후 ${num(v.jours, l)}일 동안 임금 ${man(v.montant, l)}을 못 받은 사람`, `Example for a worker who left ${num(v.jours, l)} days ago and is still owed ${won(v.montant, l)} in wages`),
+  inputs: [
+    { id: 'statut', label: T(l, '지금 상황', 'Your situation'), def: 0, options: [
+      { value: '0', label: T(l, '퇴직했습니다', 'I have left the job') },
+      { value: '1', label: T(l, '아직 다니고 있습니다', 'I still work there') }] },
+    { id: 'montant', label: T(l, '못 받은 임금', 'Unpaid wages'), def: 6_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '급여명세서나 통장 입금 내역의 차액', 'The gap between your payslips and what reached your bank account') },
+    { id: 'jours', label: T(l, '퇴직일(재직자는 정기 지급일)부터 지난 날수', 'Days since you left (or since the missed payday)'), def: 120, unit: T(l, '일', 'days'), max: 3_650 },
+    { id: 'severance', label: T(l, '못 받은 퇴직금', 'Unpaid severance pay'), def: 0, unit: U(l), max: 10_000_000_000, avance: true, showIf: (v: Record<string, number>) => v.statut !== 1, help: T(l, '퇴직금 대상이면 못 받은 퇴직금도 넣습니다', 'Add unpaid severance if you were entitled to it') },
+  ],
+  run: ({ statut, montant, jours, severance }: Record<string, number>) => {
+    const enPoste = statut === 1;
+    const sev = enPoste ? 0 : severance;
+    // 재직자 : l'intérêt court dès le jour de paie (제37조 ① 2호) ; le moteur retire les 14 jours de 제36조, on les rajoute.
+    const r = M.interetsRetard(montant + sev, jours + (enPoste ? P.labor.paymentDeadlineDays : 0));
+    const d = M.daejigeupSimple(enPoste, montant, sev);
+    return {
+      head: [T(l, '지금까지 붙은 지연이자', 'Late interest so far'), won(r.interets, l)] as [string, string],
+      rows: [
+        [T(l, '못 받은 금액 합계', 'Total owed'), won(montant + sev, l)],
+        [T(l, `이자 붙는 날수 (${enPoste ? '정기 지급일부터' : `퇴직 ${num(P.labor.paymentDeadlineDays, l)}일 뒤부터`})`, `Days of interest (${enPoste ? 'from the missed payday' : `from day ${num(P.labor.paymentDeadlineDays + 1, l)} after leaving`})`), T(l, `${num(r.jours, l)}일`, `${num(r.jours, l)} days`)],
+        [T(l, `지연이자: 연 ${pct(r.taux, l, 0)} (근로기준법 제37조)`, `Late interest at ${pct(r.taux, l, 0)} a year (LSA art. 37)`), won(r.interets, l)],
+        [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), man(enPoste ? P.labor.daejigeup.simpleEmployed : P.labor.daejigeup.simpleRetired, l)],
+        [T(l, '나라에서 먼저 받을 수 있는 돈 (간이대지급금)', 'What the state can advance (gani daejigeupgeum)'), won(d.total, l)],
+      ] as [string, string][],
+      alert: enPoste
+        ? T(l, `재직자는 ${date(P.labor.lateInterestFrom, l)} 이후 생긴 체불분부터 지연이자가 붙고, 간이대지급금은 저임금 재직자만 받을 수 있습니다.`, `For current employees, interest only runs on arrears arising from ${date(P.labor.lateInterestFrom, l)}, and the substitute payment is limited to low-paid workers.`)
+        : undefined,
+      note: T(l, '지연이자는 사업주가 파산·회생 중이거나 임금 존부를 법원·노동위원회에서 다투는 기간에는 붙지 않을 수 있습니다(근로기준법 시행령 제18조). 간이대지급금은 체불 확인서나 판결이 있어야 하고, 이미 받은 돈은 빼고 지급됩니다(임금채권보장법 제7조).', 'Interest may not run while the employer is in bankruptcy or rehabilitation, or while the wage claim is reasonably disputed before a court or labour commission (LSA Enforcement Decree art. 18). The substitute payment needs a labour-office arrears certificate or a judgment, and anything already paid is deducted (Wage Claim Guarantee Act art. 7).'),
+    };
+  },
+});
