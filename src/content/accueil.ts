@@ -119,7 +119,7 @@ ${h.table(['소가', '산입 한도 (심급마다)'], FEES.map((s) => [h.man(s),
     title: 'Korean court costs 2026: stamp and service fee calculator',
     description: `Korean court costs 2026: enter the amount claimed to get the stamp duty and service fees (₩${P.court.songdal.unit.toLocaleString('en-GB')} a round) as the law sets them, incl. a payment order.`,
     h1: 'Korean court costs 2026: stamp duty and service fees',
-    intro: (h) => `Enter the amount you claim and see what you pay the court before a Korean civil case starts. One service round costs ${h.won(C.songdal.unit)} since ${h.date(C.songdal.since)}.`,
+    intro: () => `Enter the amount you claim and see what you pay the court before a Korean civil case starts.`,
     mini: 'sosongbiyong',
     sources: ['inji2', 'inji3', 'inji7', 'inji16', 'songdal', 'songdalCounts', 'lawyerFee', 'soaek', 'minso98', 'minso128'],
     resume: (h) => {
