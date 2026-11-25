@@ -12,7 +12,7 @@ const ZONES = ['normal', 'school', 'senior'] as const;
 export default (l: L): MiniSpec => ({
   title: T(l, '범칙금·벌점 계산기', 'Korean traffic ticket and points calculator'),
   cta: '',
-  exemple: T(l, '예: 일반 도로에서 시속 30km 초과로 경찰에게 단속된 승용차 운전자', 'Example: a car driver stopped by police for going 30 km/h over the limit on an ordinary road'),
+  exemple: T(l, '예: 일반 도로에서 제한속도보다 시속 20~40km 빨리 달려 경찰에게 단속된 승용차 운전자', 'Example: a car driver stopped by police for going 30 km/h over the limit on an ordinary road'),
   inputs: [
     { id: 'inf', label: T(l, '위반 내용', 'Offence'), def: 1, options: [0, 1, 2, 3, 4].map((i) => speedLabel(i, l)).concat(speedLabel(5, l, true), otherLabels(l)).map((label, i) => ({ value: String(i), label })) },
     { id: 'zone', label: T(l, '장소', 'Where'), def: 0, options: zoneLabels(l).map((label, i) => ({ value: String(i), label })) },
@@ -31,14 +31,14 @@ export default (l: L): MiniSpec => ({
     rows.push([T(l, '면허정지', 'Licence suspension'), a.points >= Tr.pointsSuspendFrom
       ? T(l, `이 위반만으로 정지 (${num(Tr.pointsSuspendFrom, l)}점 이상)`, `Yes, this offence alone (${num(Tr.pointsSuspendFrom, l)}+ points)`)
       : T(l, `벌점이 모여 ${num(Tr.pointsSuspendFrom, l)}점이 되면 정지`, `From ${num(Tr.pointsSuspendFrom, l)} accumulated points`)]);
-    rows.push([T(l, `${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}일을 넘기면 즉결심판. 즉결심판 전에 내면 (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`, `After day ${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}: summary court, unless paid before it (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`), won(M.beomchikTotal(base, 3).total, l)]);
+    rows.push([T(l, `${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}일을 넘기면 즉결심판(법원에 불려 감). 그 전에 내면 (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`, `After day ${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}: summary court, unless paid before it (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`), won(M.beomchikTotal(base, 3).total, l)]);
     if (a.gwatae) rows.push([T(l, '같은 위반이 카메라에 찍혔다면: 과태료', 'Same offence on camera: owner fine'), T(l, `${won(a.gwatae, l)}, 벌점 없음`, `${won(a.gwatae, l)}, no points`)]);
     return {
       head: [T(l, '경찰이 직접 준 딱지(범칙금)', 'Ticket handed over by police'), won(t.total, l)],
       rows,
       alert: key === 'speed100' || key === 'speedMax'
         ? T(l, `시속 ${num(Tr.speedBands[3].upTo, l)}km를 넘는 초과 속도는 범칙금 통고가 아니라 형사 입건으로 처리될 수 있습니다. 벌점은 그대로 부과됩니다.`, `Above ${num(Tr.speedBands[3].upTo, l)} km/h over the limit, police may book you as a criminal case instead of issuing a ticket. The points still apply.`)
-        : zone > 0 && !a.zoneDouble ? T(l, '이 위반은 보호구역 가중 금액표에 없어 일반 도로 금액을 적용했습니다.', 'This offence has no protection-zone rate, so the ordinary-road amount applies.') : T(l, '경찰이 현장에서 준 딱지가 범칙금입니다. 우편으로 온 카메라 단속은 과태료이고 벌점이 없습니다.', 'A ticket handed over by police is a beomchikgeum; a camera notice by post is an owner fine with no points.'),
+        : zone > 0 && !a.zoneDouble ? T(l, '이 위반은 보호구역 가중 금액표에 없어 일반 도로 금액을 적용했습니다.', 'This offence has no protection-zone rate, so the ordinary-road amount applies.') : T(l, '승용차 금액입니다. 오토바이·승합·화물차는 금액이 다릅니다. 경찰이 현장에서 준 딱지가 범칙금이고, 우편으로 온 카메라 단속은 과태료(벌점 없음)입니다.', 'Car amounts: motorcycles, vans and lorries pay different amounts. A ticket handed over by police is a beomchikgeum; a camera notice by post is an owner fine with no points.'),
       note: T(l, '승용자동차 기준. 도로교통법 제164조·제165조, 시행령 별표8·10, 시행규칙 별표28.', 'Passenger cars only. Road Traffic Act arts. 164 and 165, Enforcement Decree annexes 8 and 10, Rule annex 28.'),
     };
   },

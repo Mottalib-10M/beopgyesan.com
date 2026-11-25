@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
     { id: 'apres', label: T(l, '압류명령 신청 접수일', 'Date the seizure order was filed'), def: 1, options: [
       { value: '1', label: T(l, `${date(S.from, l)} 이후`, `On or after ${date(S.from, l)}`) },
       { value: '0', label: T(l, `${date(S.from, l)} 전`, `Before ${date(S.from, l)}`) }],
-      help: T(l, '압류 결정문의 사건번호 옆 접수일, 모르면 기본값', 'Filing date on the court decision; if unsure, keep the default') },
+      help: T(l, '아직 압류가 안 들어왔다면 그대로 두세요', 'Filing date on the court decision; if unsure, keep the default') },
   ],
   run: ({ salaire, solde, apres }) => {
     const iso = apres === 0 ? M.ajouterJours(S.from, -1) : S.from;
@@ -33,10 +33,12 @@ export default (l: L): MiniSpec => ({
       head: [T(l, '매달 월급에서 지켜지는 돈', 'Pay protected each month'), won(s.protege, l)],
       rows: [
         [T(l, '적용된 기준', 'Rule applied'), regle],
-        [T(l, '월급에서 압류될 수 있는 금액, 매달', 'Pay that can be seized each month'), won(s.saisissable, l)],
+        [T(l, '월급에서 압류될 수 있는 금액, 매달 (돈을 받을 사람이라면 매달 가져올 수 있는 돈)', 'Pay that can be seized each month (what a creditor can take)'), won(s.saisissable, l)],
         [T(l, `지금 통장에서 지켜지는 돈 (모든 계좌 합쳐 최대 ${man(c.seuil, l)})`, `Accounts protected (up to ${won(c.seuil, l)} in total)`), won(c.protege, l)],
         [T(l, '통장에서 압류될 수 있는 금액', 'Account money that can be seized'), won(c.saisissable, l)],
-        [T(l, '통장이 막혔다면', 'If your account was frozen'), T(l, `① 은행에 ${man(c.seuil, l)}까지는 압류금지라고 알리기 ② 안 풀리면 압류명령을 보낸 법원에 범위변경 신청 ③ 신청서는 법원 민원실에서 받을 수 있습니다`, `① Tell the bank the first ${won(c.seuil, l)} is protected ② if it stays frozen, apply to the court that issued the order to narrow the seizure ③ forms are at the court's civil service desk`)],
+        [T(l, '월급과 통장은 따로', 'Pay and accounts are separate'), T(l, `월급에서 ${man(s.protege, l)}, 통장 잔액에서 따로 최대 ${man(c.seuil, l)}까지 지켜집니다`, `${won(s.protege, l)} of pay, and separately up to ${won(c.seuil, l)} in accounts`)],
+        [T(l, '가족 빚 때문에도 압류되나요?', 'Can a relative’s debt lead to seizure?'), T(l, '아니요. 내가 보증을 서거나 함께 빌리지 않았고 상속받은 빚도 아니라면, 가족의 빚으로 내 월급이나 통장은 압류되지 않습니다', 'No. Unless you guaranteed it, borrowed jointly or inherited it, a relative’s debt cannot be collected from your pay or accounts')],
+        [T(l, '통장이 막혔다면', 'If your account was frozen'), T(l, `① 은행에 ${man(c.seuil, l)}까지는 압류금지라고 알리기 ② 안 풀리면 압류를 보낸 법원에 '압류를 줄여 달라'는 신청서(압류금지채권 범위변경 신청) 내기 ③ 신청서는 법원 민원실에서 받을 수 있습니다`, `① Tell the bank the first ${won(c.seuil, l)} is protected ② if it stays frozen, apply to the court that issued the order to narrow the seizure ③ forms are at the court's civil service desk`)],
       ],
       alert: apres === 0 ? T(l, `${date(S.from, l)} 전에 접수된 압류명령에는 옛 기준 ${man(min, l)}이 적용됩니다.`, `A seizure order filed before ${date(S.from, l)} keeps the old ${won(min, l)} threshold.`) : undefined,
       note: T(l, `통장이 막혀도 모든 계좌를 합쳐 ${man(c.seuil, l)}까지는 압류할 수 없는 돈입니다. 은행이 풀어 주지 않거나 남은 돈으로 생활하기 어려우면, 압류명령을 보낸 법원에 「압류금지채권 범위변경」을 신청해 압류를 줄여 달라고 할 수 있습니다(민사집행법 제246조). 월급은 세후 금액 기준입니다.`,

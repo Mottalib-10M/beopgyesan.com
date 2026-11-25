@@ -150,3 +150,4 @@ describe('logement et dettes', () => {
   it('programmes 신복위', () => { expect(M.programme(0)).toBe('fast'); expect(M.programme(60)).toBe('pre'); expect(M.programme(120)).toBe('workout'); });
 });
 describe('범칙금 étapes', () => { it('+20 % puis +50 %', () => { expect(M.beomchikTotal(60_000, 2).total).toBe(72_000); expect(M.beomchikTotal(60_000, 3).total).toBe(90_000); }); });
+describe('arrondi flottant du 인지', () => { it('5 000만 → 230 000', () => { expect(M.inji(50_000_000, 'dandok')).toBe(230_000); expect(M.inji(30_000_000, 'soaek')).toBe(140_000); }); });

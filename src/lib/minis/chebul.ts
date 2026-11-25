@@ -28,10 +28,10 @@ export default (l: L) => ({
       rows: [
         [T(l, '못 받은 금액 합계', 'Total owed'), won(montant + sev, l)],
         [T(l, `이자 붙는 날수 (${enPoste ? '정기 지급일부터' : `퇴직 ${num(P.labor.paymentDeadlineDays, l)}일 뒤부터`})`, `Days of interest (${enPoste ? 'from the missed payday' : `from day ${num(P.labor.paymentDeadlineDays + 1, l)} after leaving`})`), T(l, `${num(r.jours, l)}일`, `${num(r.jours, l)} days`)],
-        [T(l, `지연이자: 연 ${pct(r.taux, l, 0)} (근로기준법 제37조)`, `Late interest at ${pct(r.taux, l, 0)} a year (LSA art. 37)`), won(r.interets, l)],
-        [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), man(enPoste ? P.labor.daejigeup.simpleEmployed : P.labor.daejigeup.simpleRetired, l)],
+        [T(l, `사장이 더 줘야 할 이자: 연 ${pct(r.taux, l, 0)} (근로기준법 제37조)`, `Late interest at ${pct(r.taux, l, 0)} a year (LSA art. 37)`), won(r.interets, l)],
+        [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), enPoste ? man(P.labor.daejigeup.simpleEmployed, l) : T(l, `월급 ${man(P.labor.daejigeup.simpleRetiredWage, l)} + 퇴직금 ${man(P.labor.daejigeup.simpleRetiredSeverance, l)}, 합쳐 최대 ${man(P.labor.daejigeup.simpleRetired, l)}`, `wages ${won(P.labor.daejigeup.simpleRetiredWage, l)} + severance ${won(P.labor.daejigeup.simpleRetiredSeverance, l)}, ${won(P.labor.daejigeup.simpleRetired, l)} in total`)],
         [T(l, '작은 가게·아르바이트도 받을 수 있나요?', 'Small shop or part-time job?'), T(l, '예, 직원 5명 미만 사업장도 같습니다', 'Yes, workplaces with under 5 staff too')],
-        [T(l, '받는 순서', 'Next steps'), T(l, '① 고용노동부에 임금체불 진정(온라인 가능) ② 체불 확인서 받기 ③ 근로복지공단에 간이대지급금 신청', '① File a wage complaint with the Ministry of Employment and Labor (online) ② get the unpaid-wage confirmation ③ apply to the Workers’ Compensation and Welfare Service for the substitute payment')],
+        [T(l, '받는 순서', 'Next steps'), T(l, '① 고용노동부에 "월급 못 받았다"고 신고(진정, 온라인 가능) ② 체불 확인서 받기 ③ 근로복지공단에 나라가 먼저 주는 돈(간이대지급금) 신청', '① File a wage complaint with the Ministry of Employment and Labor (online) ② get the unpaid-wage confirmation ③ apply to the Workers’ Compensation and Welfare Service for the substitute payment')],
       ] as [string, string][],
       alert: enPoste
         ? T(l, `재직자는 ${date(P.labor.lateInterestFrom, l)} 이후 생긴 체불분부터 지연이자가 붙고, 간이대지급금은 저임금 재직자만 받을 수 있습니다.`, `For current employees, interest only runs on arrears arising from ${date(P.labor.lateInterestFrom, l)}, and the substitute payment is limited to low-paid workers.`)

@@ -53,7 +53,7 @@ export default defineGuide({
 <h2>범칙금은 운전자에게, 과태료는 차 소유자에게</h2>
 <p>같은 신호위반이라도 경찰관이 현장에서 잡으면 <strong>범칙금</strong>, 무인 카메라에 찍히면 <strong>과태료</strong>가 나옵니다. 범칙금은 운전자 본인에게 발부되므로 벌점이 함께 붙고, 과태료는 운전자를 모르는 상태에서 차 소유자에게 부과하므로 벌점이 없습니다. 그 대신 금액은 과태료가 조금 높습니다. 일반 도로 신호위반은 범칙금 ${h.won(g.beomchik ?? 0)}에 벌점 ${h.num(g.points)}점, 과태료는 ${h.won(g.gwatae ?? 0)}입니다.</p>
 <p>카메라 단속의 사전통지를 받은 뒤 실제 운전자가 경찰서에 나가 위반을 인정하면 과태료 대신 범칙금과 벌점으로 바뀝니다. 돈을 조금 아끼는 대신 벌점을 받는 선택이므로, 이미 벌점이 쌓여 있다면 과태료로 두는 편이 안전합니다. 과태료 감경과 가산금은 ${h.a('gwataeryo', '과태료 계산')}에서 자세히 볼 수 있습니다.</p>
-<!--mini:gwatae-->
+<p>카메라에 찍혀 우편으로 받았나요? ${h.a('gwataeryo', '과태료 계산하기')}</p>
 
 <h2>범칙금과 벌점 표: 위반별, 장소별</h2>
 <p>범칙금은 ${h.src('doroSiheng93', '시행령 별표8')}(일반)과 별표10(어린이·노인·장애인 보호구역)이, 벌점은 ${h.src('doro93', '시행규칙 별표28')}이 정합니다. 보호구역 금액과 가중 벌점은 시행령이 정한 시간대(오전 8시부터 오후 8시까지)에만 적용됩니다. 표는 계산기와 같은 엔진으로 만들었습니다.</p>
@@ -117,7 +117,7 @@ ${h.table(['기간', '취소 기준 누산 벌점'], revoke.map(([y, pts]) => [`
 <h2>Ticket for the driver, camera fine for the owner</h2>
 <p>The same red light can lead to two different penalties in Korea. If a police officer stops you, you get a <strong>ticket</strong> (beomchikgeum, 범칙금). If a camera catches the car, the registered owner gets an <strong>administrative fine</strong> (gwataeryo, 과태료). The ticket is personal to the driver, so it comes with licence points. The camera fine goes to the owner without knowing who drove, so it carries no points, but it costs a little more. For a red light on an ordinary road: ticket ${h.won(g.beomchik ?? 0)} plus ${h.num(g.points)} points, camera fine ${h.won(g.gwatae ?? 0)}.</p>
 <p>After a camera's advance notice, the real driver can go to the police and admit the offence. The camera fine then becomes a ticket with points. You save a little money and take the points, so a driver who already has points is usually better off leaving it as a camera fine. Discounts and surcharges on camera fines are covered on ${h.a('gwataeryo', 'the camera fine page')}.</p>
-<!--mini:gwatae-->
+<p>Caught on camera and notified by post? ${h.a('gwataeryo', 'Work out the camera fine')}</p>
 
 <h2>Korean traffic ticket amounts and points by offence and place</h2>
 <p>Ticket amounts come from ${h.src('doroSiheng93', 'annex 8 of the Enforcement Decree')} (ordinary roads) and annex 10 (child, senior and disability protection zones). Points come from ${h.src('doro93', 'annex 28 of the Enforcement Rule')}. Protection-zone amounts and doubled points apply only during the hours set by the decree, 8 am to 8 pm. The table uses the same engine as the calculator.</p>

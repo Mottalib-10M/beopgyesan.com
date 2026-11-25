@@ -9,7 +9,8 @@
   RE_MAJ n'a aucun mot coréen (확인일/업데이트) → la date « 법령 확인일 » de l'accueil n'est pas vue. Défaut de trame ; modifier le contrôle a été refusé (à juste titre), à corriger dans _trame.
 - Contrôles navigateur : premier écran, contraste, saisie verts ; check-layout 1 défaut (le test tape 99 999 999 dans le 소가 de l'accueil, valeur légitime ; plafond technique 100억 : faux positif pour un montant de procès, non contourné).
 - Tour 1 testeurs (8e2944e) : 6/6/5 · 7/6/5 · 7/7/7 → non validé ; corrections dans test-naif-2026-11-25/synthese.md.
-- Tour 2 (4dd1dc7) lancé : test-naif-2026-11-25-tour2/.
+- Tour 2 (4dd1dc7) : 7/6/6 · 8/6/6 · 8/7/6 → non validé ; corrections dans tour2/synthese.md.
+- Tour 3 (22122c5) lancé : test-naif-2026-11-25-tour3/.
 - Réforme du 2026-10-02 (검찰청 → 공소청) : gosojang renvoie aux voies de recours de l'avis de décision (articles du 형사소송법 possiblement renumérotés : non relus).
 
 Points de droit non tranchés (sources contradictoires) : 등기촉탁 수수료 du 임차권등기명령 (3 000 / 4 000 / 18 000 원, non compté) ;

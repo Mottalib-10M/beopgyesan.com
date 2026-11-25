@@ -14,7 +14,8 @@ export const PROCS = Object.keys(C.songdal.counts) as Proc[];
 export function arrondiInji(x: number): number {
   if (x <= 0) return 0;
   if (x < C.inji.minimum) return C.inji.minimum;
-  return Math.floor(x / C.inji.truncate) * C.inji.truncate;
+  // 50 000 000 × 0,0045 = 224 999,999… en flottant : on arrondit au millième avant de tronquer.
+  return Math.floor(Math.round(x * 1000) / 1000 / C.inji.truncate) * C.inji.truncate;
 }
 
 /** 인지액 du 소장 de 1re instance pour un 소가 donné (인지법 제2조 ①), avant arrondi. */
