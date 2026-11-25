@@ -99,7 +99,7 @@ ${tableauCas(h, true)}
 </ul>
 
 <h2>고소 뒤의 절차</h2>
-<p>경찰은 고소인과 피고소인을 조사한 뒤 혐의가 인정되면 사건을 검사에게 송치하고, 그렇지 않으면 불송치 결정을 합니다. 불송치 결정을 통지받은 고소인은 그 경찰관서의 장에게 이의신청을 할 수 있고, 그러면 사건은 검사에게 넘어갑니다(형사소송법 제245조의7). 검사가 기소하지 않기로 하면 고소인은 검찰항고와 재정신청 같은 불복 절차를 밟을 수 있습니다. 돈을 돌려받는 일은 형사 고소와 별개이므로 ${h.a('sagijoe', '사기 피해')}라면 민사 소송이나 배상명령 신청도 함께 검토해야 합니다.</p>
+<p>경찰은 고소인과 피고소인을 조사한 뒤 혐의가 인정되면 사건을 검사에게 넘기고, 그렇지 않으면 사건을 넘기지 않는 결정을 합니다. 2026년 10월 2일부터는 검찰청이 폐지되고 기소를 공소청이 맡도록 형사소송법과 수사 기관이 바뀌었습니다. 경찰의 불송치나 검사의 불기소에 불복하는 절차도 이 개편에 맞춰 바뀌었으므로, 결정 통지서에 적힌 불복 방법과 기한을 먼저 확인하고 사건을 맡은 경찰서나 공소청에 물어보십시오. 돈을 돌려받는 일은 형사 고소와 별개이므로 ${h.a('sagijoe', '사기 피해')}라면 민사 소송이나 배상명령 신청도 함께 검토해야 합니다.</p>
 
 <h2>이 계산기가 하지 않는 것</h2>
 <ul>
@@ -112,7 +112,7 @@ ${tableauCas(h, true)}
       { q: '고소장, 고소기간이 지나면 아예 고소할 수 없나요?', a: `고소기간은 친고죄에만 있습니다. 모욕죄는 범인을 안 날부터 ${h.num(MOIS)}개월이 지나면 고소해도 효력이 없습니다(형사소송법 제230조). 사기나 명예훼손은 고소기간이 없어 공소시효가 끝나기 전이면 고소할 수 있습니다. 사기의 공소시효는 ${h.num(h.M.prescriptionDe('fraud'))}년, 허위 사실 명예훼손은 ${h.num(h.M.prescriptionDe('defamFalse'))}년이며, 두 기간 모두 범행일부터 셉니다.` },
       { q: '고소장을 낸 뒤에도 공소시효가 계속 흐르나요?', a: `흐릅니다. 형사소송법 제253조는 공소가 제기되거나 범인이 처벌을 피하려고 외국에 있는 동안에만 시효를 멈춥니다. 고소장 접수만으로는 멈추지 않으므로, 시효가 몇 달밖에 남지 않았다면 고소장에 그 날짜를 적고 수사기관에 신속한 처리를 요청하는 것이 좋습니다. 시효는 범죄가 끝난 날부터 셉니다.` },
       { q: '고소장 취소는 언제까지 할 수 있나요?', a: `1심 판결이 선고되기 전까지입니다(형사소송법 제232조 제1항). 취소한 사람은 같은 사건으로 다시 고소할 수 없습니다. 모욕 같은 친고죄나 명예훼손 같은 반의사불벌죄는 취소되면 공소가 기각되지만, 사기 같은 일반 범죄는 취소해도 재판이 계속되고 합의 사실이 형을 정할 때 참작될 뿐입니다.` },
-      { q: '고소장을 냈는데 불송치 결정이 나오면 어떻게 하나요?', a: `경찰의 불송치 결정 통지를 받은 고소인은 해당 경찰관서의 장에게 이의신청을 할 수 있고, 그러면 경찰은 사건을 지체 없이 검사에게 보내야 합니다(형사소송법 제245조의7). 새 증거가 있으면 이의신청서에 함께 붙입니다. 공소시효는 이 기간에도 흐르므로 남은 기간을 확인해야 합니다.` },
+      { q: '고소장을 냈는데 불송치 결정이 나오면 어떻게 하나요?', a: `경찰의 불송치 결정 통지를 받은 고소인은 해당 경찰관서의 장에게 이의신청을 할 수 있고, 그러면 경찰은 사건을 지체 없이 검사에게 보내야 합니다. 2026년 10월 형사소송법 개정 뒤의 구체적 방법과 기한은 결정 통지서에 적힌 대로 따르십시오. 새 증거가 있으면 이의신청서에 함께 붙입니다. 공소시효는 이 기간에도 흐르므로 남은 기간을 확인해야 합니다.` },
     ],
   },
   en: {
@@ -156,7 +156,7 @@ ${tableauCas(h, false)}
 </ul>
 
 <h2>After you file</h2>
-<p>The police question both sides. If they find enough evidence they send the case to a prosecutor; otherwise they decide not to refer it. A complainant notified of a non-referral decision can lodge an objection with the head of that police office, which forces the case to go to a prosecutor (Criminal Procedure Act article 245-7). If the prosecutor declines to charge, further appeals exist. Getting your money back is a separate matter: for ${h.a('sagijoe', 'fraud losses')}, consider a civil claim or a compensation order request alongside the complaint.</p>
+<p>The police question both sides. If they find enough evidence they send the case to a prosecutor; otherwise they decide not to refer it. A complainant notified of a non-referral decision can lodge an objection with the head of that police office, which sends the case on to a prosecutor. Since 2 October 2026 the Supreme Prosecutors' Office system has been replaced: a new Prosecution Service (gongsocheong, 공소청) brings charges, and the Criminal Procedure Act was amended with it. The ways to challenge a decision not to refer or not to charge changed in that reform, so follow the remedy and deadline printed on the decision notice and ask the police station or the Prosecution Service handling the case. Getting your money back is a separate matter: for ${h.a('sagijoe', 'fraud losses')}, consider a civil claim or a compensation order request alongside the complaint.</p>
 
 <h2>What this tool does not do</h2>
 <ul>
@@ -168,7 +168,7 @@ ${tableauCas(h, false)}
       { q: 'Criminal complaint in Korea: does filing cost anything?', a: `No. Unlike a civil lawsuit, a criminal complaint needs no stamp duty or service fee. You can hand it in at a police station, post it, or use the police cybercrime reporting site, and you may also make it orally to an officer (Criminal Procedure Act article 237). A lawyer's drafting fee is a private agreement, not a legal charge.` },
       { q: 'Criminal complaint: can I still file after the complaint period?', a: `Only complaint-only offences have a filing period. For insult, a complaint made more than ${h.num(MOIS)} months after you learned who the offender is has no effect (Criminal Procedure Act article 230). Fraud and defamation have no filing period: you can file until the limitation period ends, ${h.num(h.M.prescriptionDe('fraud'))} years for fraud and ${h.num(h.M.prescriptionDe('defamFalse'))} years for false-fact defamation.` },
       { q: 'Criminal complaint: does the limitation clock stop once I file?', a: `No. Article 253 of the Criminal Procedure Act stops the limitation period only while the case is under indictment or the offender is abroad to evade punishment. Filing a complaint does not stop it. If only a few months remain, state the expiry date in your complaint and ask the police to act quickly. The period runs from the day the offence ended.` },
-      { q: 'Criminal complaint: what if the police decide not to refer my case?', a: `You can object. A complainant notified of a non-referral decision may lodge an objection with the head of that police office, and the police must then send the case to a prosecutor without delay (Criminal Procedure Act article 245-7). Attach any new evidence. The limitation period keeps running while this happens, so check how much time is left.` },
+      { q: 'Criminal complaint: what if the police decide not to refer my case?', a: `You can object. A complainant notified of a non-referral decision may lodge an objection with the head of that police office, and the police must then send the case to a prosecutor without delay; after the October 2026 amendments, follow the method and deadline printed on the notice. Attach any new evidence. The limitation period keeps running while this happens, so check how much time is left.` },
     ],
   },
 });
