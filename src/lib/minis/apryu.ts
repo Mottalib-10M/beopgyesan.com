@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
   cta: '',
   exemple: (v) => T(l, `예: 세후 월급 ${man(v.salaire, l)}, 통장 잔액 합계 ${man(v.solde, l)}인 직장인`, `Example for a worker taking home ${won(v.salaire, l)} a month with ${won(v.solde, l)} across all bank accounts`),
   inputs: [
-    { id: 'salaire', label: T(l, '세후 월급', 'Monthly take-home pay'), def: 3_000_000, unit: U(l), max: 1_000_000_000, help: T(l, '급여명세서의 실수령액 (소득세·4대보험을 뺀 금액)', 'Net pay on your payslip, after income tax and social insurance') },
+    { id: 'salaire', label: T(l, '매달 받는 월급 (세금 뺀 금액)', 'Monthly take-home pay'), def: 3_000_000, unit: U(l), max: 1_000_000_000, help: T(l, '급여명세서의 실수령액. 국민연금·기초연금은 법으로 압류가 금지되므로 월급이 없으면 0을 넣으세요', 'Net pay on your payslip, after income tax and social insurance') },
     { id: 'solde', label: T(l, '모든 통장 잔액 합계', 'Total balance of all your bank accounts'), def: 3_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '은행·저축은행·우체국 등 본인 명의 계좌를 모두 더합니다', 'Add every account in your name: banks, savings banks, post office') },
     { id: 'apres', label: T(l, '압류명령 신청 접수일', 'Date the seizure order was filed'), def: 1, options: [
       { value: '1', label: T(l, `${date(S.from, l)} 이후`, `On or after ${date(S.from, l)}`) },
@@ -36,6 +36,7 @@ export default (l: L): MiniSpec => ({
         [T(l, '월급에서 압류될 수 있는 금액, 매달', 'Pay that can be seized each month'), won(s.saisissable, l)],
         [T(l, `지금 통장에서 지켜지는 돈 (모든 계좌 합쳐 최대 ${man(c.seuil, l)})`, `Accounts protected (up to ${won(c.seuil, l)} in total)`), won(c.protege, l)],
         [T(l, '통장에서 압류될 수 있는 금액', 'Account money that can be seized'), won(c.saisissable, l)],
+        [T(l, '통장이 막혔다면', 'If your account was frozen'), T(l, `① 은행에 ${man(c.seuil, l)}까지는 압류금지라고 알리기 ② 안 풀리면 압류명령을 보낸 법원에 범위변경 신청 ③ 신청서는 법원 민원실에서 받을 수 있습니다`, `① Tell the bank the first ${won(c.seuil, l)} is protected ② if it stays frozen, apply to the court that issued the order to narrow the seizure ③ forms are at the court's civil service desk`)],
       ],
       alert: apres === 0 ? T(l, `${date(S.from, l)} 전에 접수된 압류명령에는 옛 기준 ${man(min, l)}이 적용됩니다.`, `A seizure order filed before ${date(S.from, l)} keeps the old ${won(min, l)} threshold.`) : undefined,
       note: T(l, `통장이 막혀도 모든 계좌를 합쳐 ${man(c.seuil, l)}까지는 압류할 수 없는 돈입니다. 은행이 풀어 주지 않거나 남은 돈으로 생활하기 어려우면, 압류명령을 보낸 법원에 「압류금지채권 범위변경」을 신청해 압류를 줄여 달라고 할 수 있습니다(민사집행법 제246조). 월급은 세후 금액 기준입니다.`,

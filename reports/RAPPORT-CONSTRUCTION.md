@@ -7,7 +7,10 @@
   accueil pilier (`src/content/accueil.ts`, mini `sosongbiyong`), page méthode, pages de service, embeds, charte §10.5, favicon.
 - FAIT (21 h 45) : 25 pages outils (8 sous-agents), build 72 pages, tous les contrôles sans navigateur verts SAUF check-regles « chiffres à revoir » :
   RE_MAJ n'a aucun mot coréen (확인일/업데이트) → la date « 법령 확인일 » de l'accueil n'est pas vue. Défaut de trame ; modifier le contrôle a été refusé (à juste titre), à corriger dans _trame.
-- EN COURS : contrôles navigateur (layout, premier écran, contraste, saisie), puis git init + commit local, captures ko-KR, 3 testeurs.
+- Contrôles navigateur : premier écran, contraste, saisie verts ; check-layout 1 défaut (le test tape 99 999 999 dans le 소가 de l'accueil, valeur légitime ; plafond technique 100억 : faux positif pour un montant de procès, non contourné).
+- Tour 1 testeurs (8e2944e) : 6/6/5 · 7/6/5 · 7/7/7 → non validé ; corrections dans test-naif-2026-11-25/synthese.md.
+- Tour 2 (4dd1dc7) lancé : test-naif-2026-11-25-tour2/.
+- Réforme du 2026-10-02 (검찰청 → 공소청) : gosojang renvoie aux voies de recours de l'avis de décision (articles du 형사소송법 possiblement renumérotés : non relus).
 
 Points de droit non tranchés (sources contradictoires) : 등기촉탁 수수료 du 임차권등기명령 (3 000 / 4 000 / 18 000 원, non compté) ;
 ordre arrondi/9-10 du 전자소송 ; région de l'ex-광주광역시 après la fusion du 2026-07-01 ; chiffres 신복위 issus de copies archivées (site injoignable).

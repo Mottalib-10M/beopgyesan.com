@@ -40,6 +40,7 @@ const methodHref = route('method', lang);
     </header>
     <div id="outil" data-outil class="carte-outil mb-6 scroll-mt-24">
       <MiniSim client:load kind={page.mini} lang={lang} defaults={page.defaults} idPrefix={`p-${page.id}`} />
+      <p class="mt-2 text-sm text-navy-800">{lang === 'ko' ? '무료 · 회원가입 없음 · 이름, 전화번호, 주민번호를 묻지 않습니다' : 'Free · no sign-up · never asks for your name, phone or ID number'}</p>
     </div>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
     <p class="mb-8 text-sm text-navy-700">{ko ? '발행' : 'Published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{ko ? ' (이 사이트를 운영하는 회사), 법률사무소와 관계없는 독립 발행인' : ' (the company that runs this site), an independent publisher with no link to any law firm'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>

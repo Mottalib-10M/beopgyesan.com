@@ -37,6 +37,7 @@ const SITUATIONS: Array<[string, string, string]> = [['apryu', '압류가 들어
   </header>
   <div id="outil" data-outil class="carte-outil mb-6">
     <MiniSim client:load kind={x.mini} lang={lang} idPrefix="accueil" />
+    <p class="mt-2 text-sm text-navy-800">{lang === 'ko' ? '무료 · 회원가입 없음 · 이름, 전화번호, 주민번호를 묻지 않습니다' : 'Free · no sign-up · never asks for your name, phone or ID number'}</p>
   </div>
   <section class="bande mb-6" aria-labelledby="tous-outils">
     <h2 id="tous-outils" class="text-xl font-bold text-navy-900">{ko ? '상황별 계산기 25개' : '25 calculators, by situation'}</h2>
@@ -50,7 +51,7 @@ const SITUATIONS: Array<[string, string, string]> = [['apryu', '압류가 들어
     </div>
   </section>
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-3" />
-  <p class="mt-3 text-sm text-navy-800">{ko ? '이 사이트는 법률사무소가 아닌 회사(' : 'This free site is made by '}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ko ? ')가 만든 무료 계산 사이트입니다. 이름이나 전화번호는 묻지 않습니다.' : ', a company that is not a law firm. It never asks for your name or phone number.'}</p>
+  <p class="mt-3 text-sm text-navy-800">{ko ? '이 사이트는 법률사무소가 아닌 회사 라디프 파트너스(' : 'This free site is made by '}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ko ? ')가 만든 무료 계산 사이트입니다. 이름이나 전화번호는 묻지 않습니다.' : ', a company that is not a law firm. It never asks for your name or phone number.'}</p>
   <div class="prose prose-slate mt-6 max-w-none"><Fragment set:html={body} /></div>
   <p class="mt-6 text-sm text-navy-800">{ko ? '법령 확인일' : 'Statutes checked on'} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, ko ? 'ko-KR' : 'en-GB')}</time> · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
 </PageLayout>
