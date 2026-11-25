@@ -10,7 +10,7 @@ export default (l: L) => ({
   cta: T(l, '변호사 비용까지 계산하기', 'Work out lawyer fees too'),
   exemple: (v: Record<string, number>) => T(l, `예시: 소가 ${num(v.soga / 10000, l)}만 원, 당사자 ${num(v.parties, l)}명, 1심 종이 소장`, `Example for a ₩${num(v.soga, l)} claim, ${num(v.parties, l)} parties, paper filing at first instance`),
   inputs: [
-    { id: 'soga', label: T(l, '청구 금액 (소가)', 'Amount claimed'), def: 20_000_000, unit: U(l), max: 100_000_000_000 },
+    { id: 'soga', label: T(l, '청구 금액 (소가)', 'Amount claimed'), def: 20_000_000, unit: U(l), max: 10_000_000_000 },
     { id: 'etape', label: T(l, '절차', 'Procedure'), def: 0, options: [
       { value: '0', label: T(l, '1심 소송 (소장)', 'First-instance lawsuit') },
       { value: '1', label: T(l, '항소 (2심)', 'Appeal (2nd instance)') },
