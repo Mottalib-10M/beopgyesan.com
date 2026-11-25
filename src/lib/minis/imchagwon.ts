@@ -46,7 +46,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, '최우선변제로 먼저 받는 금액', 'Repaid ahead of the mortgage lenders'), man(p.montant, l)],
       rows,
-      alert: p.eligible ? undefined : T(l, `보증금이 ${man(p.plafondDepot, l)}를 넘어 최우선변제 대상이 아닙니다. 확정일자 순위에 따라서만 배당받습니다.`, `Your deposit is above ${won(p.plafondDepot, l)}, so no priority repayment applies; you are paid only by rank.`),
+      alert: p.eligible ? undefined : T(l, `보증금이 ${man(p.plafondDepot, l)}을 넘어 최우선변제 대상이 아닙니다. 확정일자 순위에 따라서만 배당받습니다.`, `Your deposit is above ${won(p.plafondDepot, l)}, so no priority repayment applies; you are paid only by rank.`),
       note: T(l, `경매개시결정 등기 전에 전입신고와 입주(대항력)를 마쳤어야 합니다. 임차인이 여럿이면 나누어 받고, ${debut(l)} 전 근저당은 다루지 않습니다(주택임대차보호법 제8조, 시행령 제10·11조).`,
         `You must have registered your address and moved in before the auction was registered. Several tenants share the amount; mortgages before ${debut(l)} are not covered (Housing Lease Protection Act art. 8; Decree arts. 10, 11).`),
     };

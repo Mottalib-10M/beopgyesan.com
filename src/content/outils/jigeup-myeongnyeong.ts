@@ -29,7 +29,7 @@ export default defineGuide({
   sources: ['minso462', 'inji7', 'inji16', 'jigeupGuide', 'songdal', 'sochok3'],
   ko: {
     slug: 'jigeup-myeongnyeong',
-    nav: '지급명령 비용',
+    nav: '빌려준 돈: 지급명령',
     card: '지급명령 신청 비용과, 채무자가 이의했을 때 더 내야 하는 인지대·송달료를 계산합니다.',
     title: `지급명령 비용 2026: 인지대 ${PART}분의 1, 송달료 ${R}회분 계산`,
     description: `지급명령 비용 2026: 인지대는 같은 금액 소장의 ${PART}분의 1, 송달료는 당사자마다 ${R}회분입니다. 채무자가 이의해 소송이 되면 더 낼 차액도 계산합니다.`,

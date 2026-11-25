@@ -46,7 +46,7 @@ export default (l: L): MiniSpec => ({
     const rows: Array<[string, string]> = [[T(l, '과태료 (차 소유자에게 부과)', 'Fine (charged to the vehicle owner)'), won(base, l)]];
     if (tot) rows.push(a.reductible
       ? [T(l, `자진납부 감경 ${pct(Tr.earlyDiscount, l, 0)} (시행규칙 별표39)`, `Early-payment cut of ${pct(Tr.earlyDiscount, l, 0)} (Rule annex 39)`), won(t.reduction, l)]
-      : [T(l, '자진납부 감경', 'Early-payment cut'), T(l, '해당 없음: 별표39에 없는 위반', 'None: offence not listed in annex 39')]);
+      : [T(l, '자진납부 감경', 'Early-payment cut'), T(l, '이 위반은 미리 내도 할인이 없습니다', 'No discount for this offence, even if paid early')]);
     if (retard > 0) rows.push([T(l, `가산금 ${pct(Tr.lateFirst, l, 0)} + 월 ${pct(Tr.lateMonthly, l)} (최대 ${pct(Tr.lateCap, l, 0)})`, `Surcharge ${pct(Tr.lateFirst, l, 0)} + ${pct(Tr.lateMonthly, l)} a month (cap ${pct(Tr.lateCap, l, 0)})`), won(t.majoration, l)]);
     rows.push([T(l, '벌점', 'Licence points'), T(l, '없음', 'None')]);
     if (a.beomchik && a.points) rows.push([T(l, '운전자를 밝히면: 범칙금과 벌점', 'If the driver is named: ticket and points'), T(l, `${won(a.beomchik, l)} + 벌점 ${num(a.points, l)}점`, `${won(a.beomchik, l)} + ${num(a.points, l)} points`)]);

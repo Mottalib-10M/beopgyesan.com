@@ -23,7 +23,7 @@ const ui = t(lang);
 const ko = lang === 'ko';
 const path = route(page.id, lang);
 const H = helpers(lang);
-const resume = x.resume(H);
+const resume = x.resume(H).replace(/<[^>]+>/g, "");  // le bloc citable est du texte brut : un lien h.src y perd ses balises
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_-]+)-->/);
 const faqs = x.faqs(H);
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];

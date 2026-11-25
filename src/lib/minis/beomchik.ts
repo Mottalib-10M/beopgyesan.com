@@ -30,8 +30,8 @@ export default (l: L): MiniSpec => ({
     rows.push([T(l, '벌점', 'Licence points'), T(l, `${num(a.points, l)}점`, `${num(a.points, l)} points`)]);
     rows.push([T(l, '면허정지', 'Licence suspension'), a.points >= Tr.pointsSuspendFrom
       ? T(l, `이 위반만으로 정지 (${num(Tr.pointsSuspendFrom, l)}점 이상)`, `Yes, this offence alone (${num(Tr.pointsSuspendFrom, l)}+ points)`)
-      : T(l, `누산 ${num(Tr.pointsSuspendFrom, l)}점부터`, `From ${num(Tr.pointsSuspendFrom, l)} accumulated points`)]);
-    rows.push([T(l, `두 기한을 넘기면: 즉결심판 전 납부 +${pct(Tr.beomchikSummarySurcharge, l, 0)}`, `After both windows: pay +${pct(Tr.beomchikSummarySurcharge, l, 0)} before summary trial`), T(l, '즉결심판 청구', 'Case sent to a summary court')]);
+      : T(l, `벌점이 모여 ${num(Tr.pointsSuspendFrom, l)}점이 되면 정지`, `From ${num(Tr.pointsSuspendFrom, l)} accumulated points`)]);
+    rows.push([T(l, `두 기한을 다 넘기면 즉결심판으로 넘어갑니다. 그 전에 내면 (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`, `Miss both windows and the case goes to a summary court; paying before the ruling costs (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`), won(M.beomchikTotal(base, 3).total, l)]);
     if (a.gwatae) rows.push([T(l, '같은 위반이 카메라에 찍혔다면: 과태료', 'Same offence on camera: owner fine'), T(l, `${won(a.gwatae, l)}, 벌점 없음`, `${won(a.gwatae, l)}, no points`)]);
     return {
       head: [T(l, '낼 범칙금', 'Ticket to pay'), won(t.total, l)],

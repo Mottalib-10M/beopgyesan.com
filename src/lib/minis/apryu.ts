@@ -30,15 +30,15 @@ export default (l: L): MiniSpec => ({
       maximum: T(l, `최고액 적용: ${man(maxBase, l)} + 초과분의 일부`, `ceiling applies: ${won(maxBase, l)} plus part of the excess`),
     }[s.regle];
     return {
-      head: [T(l, '압류해도 남는 돈 (매달 월급 + 통장)', 'Protected from seizure (monthly pay + accounts)'), won(s.protege + c.protege, l)],
+      head: [T(l, '매달 월급에서 지켜지는 돈', 'Pay protected each month'), won(s.protege, l)],
       rows: [
-        [T(l, `월급 보호액, 매달 (${regle})`, `Pay protected each month (${regle})`), won(s.protege, l)],
+        [T(l, '적용된 기준', 'Rule applied'), regle],
         [T(l, '월급에서 압류될 수 있는 금액, 매달', 'Pay that can be seized each month'), won(s.saisissable, l)],
-        [T(l, `통장 보호액 (모든 계좌 합계 최대 ${man(c.seuil, l)})`, `Accounts protected (up to ${won(c.seuil, l)} in total)`), won(c.protege, l)],
+        [T(l, `지금 통장에서 지켜지는 돈 (모든 계좌 합쳐 최대 ${man(c.seuil, l)})`, `Accounts protected (up to ${won(c.seuil, l)} in total)`), won(c.protege, l)],
         [T(l, '통장에서 압류될 수 있는 금액', 'Account money that can be seized'), won(c.saisissable, l)],
       ],
       alert: apres === 0 ? T(l, `${date(S.from, l)} 전에 접수된 압류명령에는 옛 기준 ${man(min, l)}이 적용됩니다.`, `A seizure order filed before ${date(S.from, l)} keeps the old ${won(min, l)} threshold.`) : undefined,
-      note: T(l, '세후 월급 기준입니다. 보유 현금과 생계비계좌 잔액은 통장 보호 한도 안에서 함께 셉니다. 생활이 어려우면 법원에 범위변경을 신청할 수 있습니다(민사집행법 제246조, 시행령 제3·4·7조).',
+      note: T(l, `통장이 막혀도 모든 계좌를 합쳐 ${man(c.seuil, l)}까지는 압류할 수 없는 돈입니다. 은행이 풀어 주지 않거나 남은 돈으로 생활하기 어려우면, 압류명령을 보낸 법원에 「압류금지채권 범위변경」을 신청해 압류를 줄여 달라고 할 수 있습니다(민사집행법 제246조). 월급은 세후 금액 기준입니다.`,
         'Based on take-home pay. Cash on hand and the living-expenses account share the same account ceiling. If you still cannot live on what is left, you can ask the court to widen the protection (Civil Execution Act art. 246; Enforcement Decree arts. 3, 4, 7).'),
     };
   },

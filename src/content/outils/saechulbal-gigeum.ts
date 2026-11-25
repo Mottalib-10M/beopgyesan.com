@@ -35,7 +35,7 @@ export default defineGuide({
 <p>새출발기금은 코로나19 이후 영업이 어려워진 자영업자와 소상공인의 빚을 정리하기 위해 만든 채무조정 프로그램입니다. 운영은 한국자산관리공사(캠코)가 맡고, 조건은 금융위원회 발표와 ${h.src('newstart', '새출발기금 지원 대상 안내')}에 따릅니다. 신용회복위원회의 ${h.a('wokeuaut', '개인워크아웃')}이 모든 개인 채무자를 위한 제도라면, 새출발기금은 사업자 빚에 맞춰 한도와 상환 기간을 더 넉넉하게 정한 것이 특징입니다.</p>
 <ul>
 <li><strong>사업 기간:</strong> ${ym(N.businessFrom, 'ko')}부터 ${ym(N.businessTo, 'ko')} 사이에 사업을 영위한 개인사업자 또는 소상공인 법인. 지금은 휴업·폐업한 개인사업자도 포함되지만 폐업한 법인은 제외됩니다. 이 기간은 ${h.src('newstartFsc', '2025년 9월 대상 확대')}로 늘어난 것입니다.</li>
-<li><strong>빚 한도:</strong> 총 ${h.man(N.debtMax)}까지, 담보 빚 ${h.man(N.securedMax)}와 무담보 빚 ${h.man(N.unsecuredMax)} 한도가 따로 적용됩니다. 사업자 대출뿐 아니라 가계 대출도 함께 조정할 수 있습니다.</li>
+<li><strong>빚 한도:</strong> 총 ${h.man(N.debtMax)}까지, 담보 빚 ${h.man(N.securedMax)}과 무담보 빚 ${h.man(N.unsecuredMax)} 한도가 따로 적용됩니다. 사업자 대출뿐 아니라 가계 대출도 함께 조정할 수 있습니다.</li>
 <li><strong>연체 상태:</strong> ${h.num(J)}일 이상 연체한 부실차주와, 아직 그 정도는 아니지만 휴·폐업이나 장기 연체로 부실이 우려되는 부실우려차주로 나뉩니다.</li>
 </ul>
 

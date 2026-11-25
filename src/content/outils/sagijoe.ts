@@ -35,7 +35,7 @@ export default defineGuide({
 <h2>${h.date(F.fraud.from)} 개정: 상한이 올랐습니다</h2>
 <p>형법 개정으로 사기죄의 법정형은 ${peine('fraud', 'ko')}이 되었습니다. 개정 전에는 ${peine('fraud', 'ko', true)}이었습니다. 다만 범죄의 성립과 처벌은 행위 당시의 법률을 따르므로(형법 제1조 제1항), 개정일 전에 끝난 범행에는 옛 상한이 그대로 적용됩니다. 여러 번에 걸친 범행이 하나의 범죄(포괄일죄)로 묶이고 그 기간이 개정일 앞뒤에 걸쳐 있으면, 판례는 전체에 새 법을 적용합니다. 범행이 언제 끝났는지가 형의 상한을 바꾸는 셈입니다.</p>
 
-<h2>이득액이 크면 특경법: ${h.man(F.fraud5.gainFrom)}와 ${h.man(F.fraud50.gainFrom)}</h2>
+<h2>이득액이 크면 특경법: ${h.man(F.fraud5.gainFrom)}과 ${h.man(F.fraud50.gainFrom)}</h2>
 <p>속여서 얻은 재물이나 이익의 가액(이득액)이 일정 금액을 넘으면 ${h.src('teukgyeong3', '특경법 제3조')}가 형법보다 먼저 적용됩니다. 특경법은 상한이 아니라 하한을 정하는 것이 특징입니다. 형법상 사기는 벌금형도 가능하지만, 특경법 사기는 징역형만 정해져 있어 벌금만으로 끝날 수 없습니다.</p>
 ${h.table(['이득액', '적용 법조', '법이 허용하는 형', '공소시효'], (['fraud', 'fraud5', 'fraud50'] as FraudId[]).map((id) => [
   id === 'fraud' ? `${h.man(F.fraud5.gainFrom)} 미만` : id === 'fraud5' ? `${h.man(F.fraud5.gainFrom)} 이상 ${h.man(F.fraud50.gainFrom)} 미만` : `${h.man(F.fraud50.gainFrom)} 이상`,

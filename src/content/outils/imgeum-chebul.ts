@@ -23,7 +23,7 @@ export default defineGuide({
   sources: ['geungi36', 'geungi37', 'geungiSi17', 'daejigeup', 'daejigeupMoel', 'minWage2027'],
   ko: {
     slug: 'imgeum-chebul',
-    nav: '임금체불 지연이자',
+    nav: '못 받은 월급 (임금체불)',
     card: '퇴직 후 못 받은 임금에 붙는 연 20% 지연이자와 나라가 먼저 주는 간이대지급금을 계산합니다.',
     title: `임금체불 2026: 지연이자 연 ${RATE_KO}·간이대지급금 계산`,
     description: `임금체불 2026: 퇴직 후 ${W.paymentDeadlineDays}일이 지나면 연 ${RATE_KO} 지연이자가 붙습니다. 체불액과 날수만 넣으면 이자와 간이대지급금(최대 ${formatMan(D.simpleRetired, 'ko')})을 계산합니다.`,

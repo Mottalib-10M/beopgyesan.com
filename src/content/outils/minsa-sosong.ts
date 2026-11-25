@@ -29,7 +29,7 @@ export default defineGuide({
   sources: ['minso98', 'minso109', 'minso110', 'lawyerFee', 'sochok3', 'minbeop379'],
   ko: {
     slug: 'minsa-sosong',
-    nav: '민사소송 총비용',
+    nav: '소송 총비용 (변호사비 포함)',
     card: `이겼을 때 돌려받는 돈과 졌을 때 물어줄 돈, 연 ${TAUX_KO} 지연이자까지 한 번에 계산합니다.`,
     title: '민사소송 비용 2026: 이기면 받고 지면 내는 돈 계산',
     description: `민사소송 비용 2026: 이기면 인지대·송달료와 변호사비 한도까지 돌려받고, 지면 상대방 변호사비까지 부담합니다. 소송촉진법 지연이자 연 ${TAUX_KO}도 계산합니다.`,

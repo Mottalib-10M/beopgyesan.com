@@ -14,7 +14,7 @@ export default (l: L) => ({
       { value: '0', label: T(l, '퇴직했습니다', 'I have left the job') },
       { value: '1', label: T(l, '아직 다니고 있습니다', 'I still work there') }] },
     { id: 'montant', label: T(l, '못 받은 임금', 'Unpaid wages'), def: 6_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '급여명세서나 통장 입금 내역의 차액', 'The gap between your payslips and what reached your bank account') },
-    { id: 'jours', label: T(l, '퇴직일(재직자는 정기 지급일)부터 지난 날수', 'Days since you left (or since the missed payday)'), def: 120, unit: T(l, '일', 'days'), max: 3_650 },
+    { id: 'jours', label: T(l, '퇴직한 날(재직 중이면 월급날)부터 지난 날수', 'Days since you left (or since the missed payday)'), def: 120, unit: T(l, '일', 'days'), max: 3_650 },
     { id: 'severance', label: T(l, '못 받은 퇴직금', 'Unpaid severance pay'), def: 0, unit: U(l), max: 10_000_000_000, avance: true, showIf: (v: Record<string, number>) => v.statut !== 1, help: T(l, '퇴직금 대상이면 못 받은 퇴직금도 넣습니다', 'Add unpaid severance if you were entitled to it') },
   ],
   run: ({ statut, montant, jours, severance }: Record<string, number>) => {
@@ -31,10 +31,12 @@ export default (l: L) => ({
         [T(l, `지연이자: 연 ${pct(r.taux, l, 0)} (근로기준법 제37조)`, `Late interest at ${pct(r.taux, l, 0)} a year (LSA art. 37)`), won(r.interets, l)],
         [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), man(enPoste ? P.labor.daejigeup.simpleEmployed : P.labor.daejigeup.simpleRetired, l)],
         [T(l, '나라에서 먼저 받을 수 있는 돈 (간이대지급금)', 'What the state can advance (gani daejigeupgeum)'), won(d.total, l)],
+        [T(l, '받는 순서', 'Next steps'), T(l, '① 고용노동부에 임금체불 진정(온라인 가능) ② 체불 확인서 받기 ③ 근로복지공단에 간이대지급금 신청', '① File a wage complaint with the Ministry of Employment and Labor (online) ② get the unpaid-wage confirmation ③ apply to the Workers’ Compensation and Welfare Service for the substitute payment')],
       ] as [string, string][],
       alert: enPoste
         ? T(l, `재직자는 ${date(P.labor.lateInterestFrom, l)} 이후 생긴 체불분부터 지연이자가 붙고, 간이대지급금은 저임금 재직자만 받을 수 있습니다.`, `For current employees, interest only runs on arrears arising from ${date(P.labor.lateInterestFrom, l)}, and the substitute payment is limited to low-paid workers.`)
         : undefined,
+      go: [T(l, '그래도 안 주면: 지급명령 비용 계산', 'Still unpaid? Work out a payment order'), T(l, '/ko/jigeup-myeongnyeong/', '/en/payment-order/')] as [string, string],
       note: T(l, '지연이자는 사업주가 파산·회생 중이거나 임금 존부를 법원·노동위원회에서 다투는 기간에는 붙지 않을 수 있습니다(근로기준법 시행령 제18조). 간이대지급금은 체불 확인서나 판결이 있어야 하고, 이미 받은 돈은 빼고 지급됩니다(임금채권보장법 제7조).', 'Interest may not run while the employer is in bankruptcy or rehabilitation, or while the wage claim is reasonably disputed before a court or labour commission (LSA Enforcement Decree art. 18). The substitute payment needs a labour-office arrears certificate or a judgment, and anything already paid is deducted (Wage Claim Guarantee Act art. 7).'),
     };
   },

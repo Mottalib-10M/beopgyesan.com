@@ -49,7 +49,7 @@ export default defineGuide({
 <p>기본은 월급의 절반입니다. 여기서 월급은 회사가 주는 총액이 아니라 소득세, 지방소득세, 국민연금·건강보험·고용보험 같은 4대보험을 뺀 세후 금액으로 보는 것이 법원 실무입니다. 이 절반에 두 가지 한도가 붙습니다.</p>
 <ul>
 <li><strong>최저금액</strong>(${h.src('minjipSi3', '시행령 제3조')}): 절반이 ${h.man(S.wageMin.after)}보다 적으면 ${h.man(S.wageMin.after)}까지 보호합니다. 월급 자체가 그보다 적으면 전액이 보호됩니다.</li>
-<li><strong>최고금액</strong>(${h.src('minjipSi4', '시행령 제4조')}): 절반이 ${h.man(S.wageMaxBase)}를 넘으면, 보호액은 ${h.man(S.wageMaxBase)}에 (절반 − ${h.man(S.wageMaxBase)})의 ${h.pct(S.wageMaxShare, 0)}를 더한 금액에 그칩니다. 세후 월급이 ${h.man(S.wageMaxBase * 2)}를 넘을 때만 문제가 됩니다.</li>
+<li><strong>최고금액</strong>(${h.src('minjipSi4', '시행령 제4조')}): 절반이 ${h.man(S.wageMaxBase)}을 넘으면, 보호액은 ${h.man(S.wageMaxBase)}에 (절반 − ${h.man(S.wageMaxBase)})의 ${h.pct(S.wageMaxShare, 0)}를 더한 금액에 그칩니다. 세후 월급이 ${h.man(S.wageMaxBase * 2)}을 넘을 때만 문제가 됩니다.</li>
 </ul>
 <p>회사가 두 곳 이상이거나 월급과 상여금처럼 급여가 여러 종류이면 모두 더한 다음 한 번에 계산합니다(시행령 제5조).</p>
 ${h.table(['세후 월급', '보호되는 금액', '압류 가능한 금액', `${h.date(old)}까지 접수 시 보호액`], SAL.map((m) => {
