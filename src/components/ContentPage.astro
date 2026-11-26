@@ -45,7 +45,7 @@ const methodHref = route('method', lang);
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
     <p class="mb-8 text-sm text-navy-700">{ko ? '발행' : 'Published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{ko ? ' (이 사이트를 운영하는 회사), 법률사무소와 관계없는 독립 발행인' : ' (the company that runs this site), an independent publisher with no link to any law firm'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
     <div class="prose prose-slate max-w-none">
-      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc" data-simulateur-secondaire><MiniSim client:visible kind={p} lang={lang} idPrefix={`s${i}`} /></div>)}
+      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc" data-simulateur-secondaire><MiniSim client:load kind={p} lang={lang} idPrefix={`s${i}`} /></div>)}
     </div>
   </article>
 </PageLayout>
