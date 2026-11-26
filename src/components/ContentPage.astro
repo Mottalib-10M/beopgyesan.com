@@ -44,8 +44,13 @@ const methodHref = route('method', lang);
     </div>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
     <p class="mb-8 text-sm text-navy-700">{ko ? '발행' : 'Published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{ko ? ' (이 사이트를 운영하는 회사), 법률사무소와 관계없는 독립 발행인' : ' (the company that runs this site), an independent publisher with no link to any law firm'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
-    <div class="prose prose-slate max-w-none">
-      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc" data-simulateur-secondaire><MiniSim client:load kind={p} lang={lang} idPrefix={`s${i}`} /></div>)}
-    </div>
+    {/* Recette de portage §3 (trame 2026-11-25) : le texte de fond (étapes, tableaux, articles de loi) passe sous
+        le résultat, replié ; l'outil et la réponse d'abord. Fermé par défaut, présent dans le HTML (indexé). */}
+    <details data-fond class="group mb-6 rounded-xl border border-navy-200 bg-white px-4 py-3">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden"><span>{ko ? '자세히 · 근거 법령 (설명, 표, 법 조문)' : 'More detail · legal basis (steps, tables, statutes)'}</span><svg class="h-5 w-5 shrink-0 text-navy-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" /></svg></summary>
+      <div class="prose prose-slate mt-3 max-w-none">
+        {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc" data-simulateur-secondaire><MiniSim client:load kind={p} lang={lang} idPrefix={`s${i}`} /></div>)}
+      </div>
+    </details>
   </article>
 </PageLayout>

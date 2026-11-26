@@ -7,12 +7,12 @@ const CORE: Record<Locale, Record<string, string>> = {
   en: { home: 'Court cost calculator', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
 };
 const GROUP_LABEL: Record<Locale, Record<Group, string>> = {
-  ko: { dette: '빚을 갚기 어려워요', proces: '돈을 받거나 지켜야 해요', penal: '고소하거나 고소당했어요', route: '교통 벌금·사고', travail: '해고됐거나 월급을 못 받았어요' },
+  ko: { dette: '빚을 갚기 어려워요', proces: '법원 서류·소송·압류', penal: '고소하거나 고소당했어요', route: '교통 벌금·사고', travail: '해고됐거나 월급을 못 받았어요' },
   en: { dette: 'I can’t pay my debts', proces: 'Getting or keeping my money', penal: 'A criminal complaint', route: 'Traffic fines and accidents', travail: 'Fired or not paid' },
 };
 // Menu par situation (trame 2026-11-25) : une ligne sous chaque rubrique dit ce qu'on y trouve.
 const GROUP_SUB: Record<Locale, Record<Group, string>> = {
-  ko: { dette: '파산, 채무조정, 신용회복', proces: '지급명령, 소송비용, 압류, 전세보증금', penal: '명예훼손, 모욕, 사기, 고소 절차', route: '과태료, 범칙금, 음주운전, 합의금', travail: '부당해고, 임금체불, 해고예고수당' },
+  ko: { dette: '파산, 채무조정, 신용회복', proces: '서류를 받았을 때, 지급명령, 소송비용, 통장 압류, 전세보증금', penal: '명예훼손, 모욕, 사기, 고소 절차', route: '과태료, 범칙금, 음주운전, 합의금', travail: '부당해고, 임금체불, 해고예고수당' },
   en: { dette: 'Bankruptcy, debt adjustment, credit recovery', proces: 'Payment orders, court fees, seizure, deposits', penal: 'Defamation, insults, fraud, filing a complaint', route: 'Camera fines, police tickets, drink-driving, settlements', travail: 'Unfair dismissal, unpaid wages, notice pay' },
 };
 export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? id;

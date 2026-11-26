@@ -13,7 +13,7 @@ import { label, navCategories } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { AUTHOR_NAME, LAST_UPDATED } from '../data/site-config';
-import { displayDate } from '../lib/format';
+import { displayDate, formatMan } from '../lib/format';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -27,20 +27,44 @@ const sources = x.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.s
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 const ko = lang === 'ko';
 const cats = navCategories(lang);
-const DESC: Record<string, string> = { pasan: '빚을 갚을 수 없을 때, 면책까지', 'chaemu-jojeong': '어떤 빚 정리 방법이 맞는지', 'sinyong-hoebok': '카드값·대출이 밀릴 때 어디로 가야 하나', wokeuaut: '3개월 넘게 밀렸을 때 신복위 채무조정', 'saechulbal-gigeum': '자영업자·소상공인 빚 정리', 'sinsok-chaemu-jojeong': '카드값이 막 밀리기 시작했을 때', apryu: '월급·통장에서 지켜지는 돈', 'jigeup-myeongnyeong': '빌려준 돈, 소송보다 싸게 받기', 'minsa-sosong': '소송 낼 때 법원에 내는 돈', 'byeonhosa-biyong': '지면 상대 변호사비 얼마까지', 'naeyong-jeungmyeong': '돈 갚으라는 공식 편지 보내기', 'jeonse-sagi': '보증금 중 먼저 돌려받는 돈', 'imchagwon-deunggi': '이사 가도 보증금 지키기', 'myeongye-hweson': '인터넷 글·말로 고소당하거나 고소할 때', moyokjoe: '욕을 들었을 때·했을 때', gosojang: '고소한 뒤 기한과 절차', sagijoe: '사기당했을 때 처벌과 돌려받기', 'jiphaeng-yuye': '집행유예 기간 계산', gwataeryo: '우편으로 온 카메라 단속 고지서', beomchikgeum: '경찰이 직접 준 딱지', 'eumju-unjeon-beolgeum': '음주운전 벌금과 면허', 'gyotong-sago-hapuigeum': '교통사고 합의금 기준', 'budang-haego': '부당하게 잘렸을 때', 'imgeum-chebul': '못 받은 월급·퇴직금과 이자', 'haego-yego-sudang': '30일 전에 말 안 하고 잘랐을 때' };
-const SITUATIONS: Array<[string, string, string]> = [['apryu', '법원 서류를 받았어요', 'I got court papers'], ['apryu', '내 월급·통장 압류 걱정', 'Worried about seizure'], ['jigeup-myeongnyeong', '빌려준 돈 받기', 'Getting money back'], ['imgeum-chebul', '월급을 못 받았어요', 'Unpaid wages'], ['sinyong-hoebok', '빚을 정리하고 싶어요', 'Too much debt'], ['beomchikgeum', '교통 벌금', 'Traffic fine']];
+const DESC: Record<string, string> = { pasan: '빚을 갚을 수 없을 때, 면책까지', 'chaemu-jojeong': '어떤 빚 정리 방법이 맞는지', 'sinyong-hoebok': '카드값·대출이 밀릴 때 어디로 가야 하나', wokeuaut: '3개월 넘게 밀렸을 때 신복위 채무조정', 'saechulbal-gigeum': '자영업자·소상공인 빚 정리', 'sinsok-chaemu-jojeong': '카드값이 막 밀리기 시작했을 때', apryu: '월급·통장에서 지켜지는 돈', 'jigeup-myeongnyeong': '빌려준 돈, 소송보다 싸게 받기', 'minsa-sosong': '이기면·지면 총 얼마인지 자세히 (변호사비·이자)', 'byeonhosa-biyong': '지면 상대 변호사비 얼마까지', 'naeyong-jeungmyeong': '돈 갚으라는 공식 편지 보내기', 'jeonse-sagi': '보증금 중 먼저 돌려받는 돈', 'imchagwon-deunggi': '이사 가도 보증금 지키기', 'myeongye-hweson': '인터넷 글·말로 고소당하거나 고소할 때', moyokjoe: '욕을 들었을 때·했을 때', gosojang: '고소한 뒤 기한과 절차', sagijoe: '사기당했을 때 처벌과 돌려받기', 'jiphaeng-yuye': '집행유예 기간 계산', gwataeryo: '우편으로 온 카메라 단속 고지서', beomchikgeum: '경찰이 직접 준 딱지', 'eumju-unjeon-beolgeum': '음주운전 벌금과 면허', 'gyotong-sago-hapuigeum': '교통사고 합의금 기준', 'budang-haego': '부당하게 잘렸을 때', 'imgeum-chebul': '못 받은 월급·퇴직금과 이자', 'haego-yego-sudang': '30일 전에 말 안 하고 잘랐을 때' };
+// Deux chemins dès l'accueil (tour 8 : le senior débiteur se croyait au mauvais endroit) : celui qui doit l'argent d'abord.
+const SITUATIONS: Array<[string, Array<[string, string, string]>]> = [
+  [ko ? '갚아야 하는 쪽' : 'I owe money', [['#debtor', '법원 서류를 받았어요', 'I got court papers'], ['apryu', '통장·월급 압류 걱정', 'Worried about seizure'], ['chaemu-jojeong', '빚을 정리하고 싶어요', 'Too much debt']]],
+  [ko ? '받아야 하는 쪽 · 그 밖의 일' : 'I am owed money · other', [['jigeup-myeongnyeong', '빌려준 돈 받기', 'Getting money back'], ['imgeum-chebul', '월급을 못 받았어요', 'Unpaid wages'], ['beomchikgeum', '교통 벌금', 'Traffic fine']]],
+];
+const href = (id: string) => (id.startsWith('#') ? id : route(id, lang));
+/** Papier reçu → délai → page. Délais : 민사소송법 제470조 (지급명령, 2주), 소액사건심판법 제5조의4 (이행권고결정, 2주),
+ *  민사소송법 제256조 (소장 : 답변서 30일), 민사집행법 제246조 (압류금지). */
+const PAPIERS: Array<[string, string, string, string]> = ko ? [
+  ['「지급명령」 또는 「이행권고결정」', '받은 날부터 2주 안에 그 법원에 이의신청서를 내세요. 이유는 안 써도 됩니다. 안 내면 판결과 같은 힘이 생겨 통장·월급이 압류될 수 있습니다.', 'jigeup-myeongnyeong', '지급명령 알아보기'],
+  ['「소장」 (소송이 걸렸다는 서류)', '받은 날부터 30일 안에 답변서를 내세요. 안 내면 상대 말대로 판결이 날 수 있습니다.', 'minsa-sosong', '지면 원금 말고 더 낼 돈 계산'],
+  ['「압류 및 추심명령」, 「채권압류」', `이미 압류가 들어왔습니다. 2026년 2월 1일부터 접수된 압류라면 모든 통장을 합쳐 ${formatMan(P.seizure.deposit.after, 'ko')}까지 지켜집니다.`, 'apryu', '내 통장·월급에서 지켜지는 돈'],
+  ['서류는 없지만 빚이 너무 많아요', '법원(회생·파산)과 신용회복위원회 가운데 맞는 길을 고르세요. 가게를 하셨다면 새출발기금도 있습니다.', 'chaemu-jojeong', '나에게 맞는 빚 정리 방법'],
+] : [
+  ['A “payment order” (jigeup myeongnyeong) or “performance recommendation”', 'File an objection with that court within 2 weeks of receiving it. No reasons needed. If you do nothing it becomes as binding as a judgment and your account or wages can be seized.', 'jigeup-myeongnyeong', 'About payment orders'],
+  ['A “complaint” (sojang): you are being sued', 'File a written answer within 30 days of receiving it, or the court may rule as the claimant asks.', 'minsa-sosong', 'What you would pay on top of the debt'],
+  ['A “seizure and collection order”', `A seizure has started. For orders filed from 1 February 2026, ${formatMan(P.seizure.deposit.after, 'en')} across all your bank accounts is protected.`, 'apryu', 'What is protected in my account and wages'],
+  ['No papers, but too much debt', 'Choose between the court (rehabilitation, bankruptcy) and the Credit Counseling and Recovery Service.', 'chaemu-jojeong', 'Which debt relief route fits me'],
+];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
   <header class="heros">
     <h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base sm:text-lg">{typeof x.intro === 'function' ? x.intro(H) : x.intro}</p>
     <p class="mt-2 font-semibold">{ko ? '어떤 일이세요? 눌러서 바로 계산하세요' : 'What happened? Tap to work it out'}</p>
-    <p class="mt-1 flex flex-wrap gap-2 text-base" aria-label={ko ? '상황별 바로가기' : 'Go straight to your situation'}>{SITUATIONS.map(([id, k, e]) => <a href={route(id, lang)} class="rounded-full border border-white/70 px-3 py-1 font-semibold text-white no-underline">{ko ? k : e}</a>)}</p>
+    {SITUATIONS.map(([titre, liens]) => <p class="mt-1 flex flex-wrap items-center gap-2 text-base" aria-label={titre}><span class="text-sm font-semibold">{titre}:</span>{liens.map(([id, k, e]) => <a href={href(id)} class="rounded-full border border-white/70 px-3 py-1 font-semibold text-white no-underline">{ko ? k : e}</a>)}</p>)}
   </header>
   <div id="outil" data-outil class="carte-outil mb-6">
+    <p class="text-sm text-navy-800">{ko ? '이 계산기는 돈을 받으려는 쪽이 어떤 방법이 싼지 고르는 곳입니다. 빚 때문에 서류를 받았다면 ' : 'This calculator is for the side claiming money. Got court papers about a debt? '}<a href="#debtor" class="font-semibold underline">{ko ? '갚아야 하는 쪽 안내 ↓' : 'Help for the side that owes ↓'}</a></p>
     <MiniSim client:load kind={x.mini} lang={lang} idPrefix="accueil" />
     <p class="mt-2 text-sm text-navy-800">{lang === 'ko' ? '무료 · 회원가입 없음 · 이름, 전화번호, 주민번호를 묻지 않습니다' : 'Free · no sign-up · never asks for your name, phone or ID number'}</p>
   </div>
+  <section id="debtor" class="mb-6 scroll-mt-24 rounded-xl border-2 border-taeguk-red bg-white p-4" aria-labelledby="debtor-titre">
+    <h2 id="debtor-titre" class="text-xl font-bold text-navy-900">{ko ? '돈을 갚아야 하는 쪽이세요? 법원 종이 맨 위 제목을 보세요' : 'Do you owe the money? Look at the title at the top of the court paper'}</h2>
+    <ol class="mt-3 space-y-3">{PAPIERS.map(([titre, quoi, id, lien]) => <li class="rounded-lg bg-accent-50 p-3"><p class="font-semibold text-navy-900">{titre}</p><p class="mt-1 text-navy-800">{quoi}</p><a href={route(id, lang)} class="mt-1 inline-block font-semibold text-accent-700 underline underline-offset-2">{lien} →</a></li>)}</ol>
+    <p class="mt-3 text-sm text-navy-800">{ko ? '기한이 지나기 전에 법원 민원실이나 대한법률구조공단(국번 없이 132)에 무료로 물어볼 수 있습니다.' : 'Before the deadline you can ask the court help desk or the Korea Legal Aid Corporation (dial 132) for free.'}</p>
+  </section>
   <section class="bande mb-6" aria-labelledby="tous-outils">
     <h2 id="tous-outils" class="text-xl font-bold text-navy-900">{ko ? '상황별 계산기 25개' : '25 calculators, by situation'}</h2>
     <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,6 +78,9 @@ const SITUATIONS: Array<[string, string, string]> = [['apryu', '법원 서류를
   </section>
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-3" />
   <p class="mt-3 text-sm text-navy-800">{ko ? '이 사이트는 법률사무소가 아닌 회사 라디프 파트너스(' : 'This free site is made by '}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ko ? ')가 만든 무료 계산 사이트입니다. 이름이나 전화번호는 묻지 않습니다.' : ', a company that is not a law firm. It never asks for your name or phone number.'}</p>
-  <div class="prose prose-slate mt-6 max-w-none"><Fragment set:html={body} /></div>
+  <details data-fond class="group mt-6 rounded-xl border border-navy-200 bg-white px-4 py-3">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden"><span>{ko ? '자세히 · 근거 법령 (인지대·송달료 표, 법 조문)' : 'More detail · legal basis (fee tables, statutes)'}</span><svg class="h-5 w-5 shrink-0 text-navy-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" /></svg></summary>
+    <div class="prose prose-slate mt-3 max-w-none"><Fragment set:html={body} /></div>
+  </details>
   <p class="mt-6 text-sm text-navy-800">{ko ? '법령 확인일' : 'Statutes checked on'} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, ko ? 'ko-KR' : 'en-GB')}</time> · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
 </PageLayout>

@@ -9,7 +9,7 @@ const C = P.court;
 export default (l: L): MiniSpec => {
   const taux = pct(C.interest.litigation, l, 0);
   return {
-  title: T(l, '민사소송 총비용 계산기', 'Civil lawsuit total cost calculator'),
+  title: T(l, '소송 총비용 상세 계산기: 이기면 받을 돈 · 지면 낼 돈 (변호사비·이자 포함)', 'Detailed lawsuit cost: what you get back if you win, what you pay if you lose'),
   cta: '',
   exemple: (v) => T(l,
     `예: ${man(v.soga, l)}을 청구하는 첫 재판(1심), 내 변호사 수임료 ${man(v.fee, l)}`,
