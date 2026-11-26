@@ -19,10 +19,10 @@ export default (l: L): MiniSpec => {
     { id: 'fee', label: T(l, '내가 낸 변호사 수임료', 'Your own lawyer fee'), def: 5_000_000, unit: U(l), max: 10_000_000_000,
       help: T(l, '계약서의 착수금과 성공보수 합계. 혼자 하면 0', 'Retainer plus success fee from your contract; 0 if you act alone') },
     { id: 'issue', label: T(l, '판결 결과', 'Outcome'), def: 0, options: [
-      { value: '0', label: T(l, '원고로 이김', 'I sued and won') },
-      { value: '1', label: T(l, '원고로 짐', 'I sued and lost') },
-      { value: '2', label: T(l, '피고로 짐', 'I was sued and lost') }] },
-    { id: 'mois', label: T(l, '소장 송달부터 갚을 때까지', 'From service of the complaint to payment'), def: 12, unit: T(l, '개월', 'months'), max: 120,
+      { value: '0', label: T(l, '내가 소송을 걸어 이김', 'I sued and won') },
+      { value: '1', label: T(l, '내가 소송을 걸어 짐', 'I sued and lost') },
+      { value: '2', label: T(l, '소송을 당해 짐', 'I was sued and lost') }] },
+    { id: 'mois', label: T(l, '상대가 소송 서류를 받은 뒤 실제로 갚기까지', 'From service of the complaint to payment'), def: 12, unit: T(l, '개월', 'months'), max: 120,
       avance: true, showIf: (v) => v.issue !== 1, help: T(l, `연 ${taux} 이자가 붙는 기간`, `Period that carries the ${taux} rate`) },
   ],
   run: ({ soga, fee, issue, mois }) => {
@@ -34,7 +34,7 @@ export default (l: L): MiniSpec => {
     if (issue === 0) {
       const back = Math.min(own, cap);
       return {
-        head: [T(l, '이겼을 때 끝내 내 몫으로 남는 비용', 'What stays with you after winning'), won(own - back, l)],
+        head: [T(l, '이겨도 돌려받지 못하는 내 변호사비 (손해)', 'Your own lawyer fee you do not get back, even after winning'), won(own - back, l)],
         rows: [
           [T(l, '먼저 낸 인지대·송달료 (패소자에게서 회수)', 'Stamp and service fees advanced (recovered)'), won(c.total, l)],
           [T(l, '내 변호사 수임료', 'Your lawyer fee'), won(own, l)],
@@ -47,7 +47,7 @@ export default (l: L): MiniSpec => {
     }
     if (issue === 1) {
       return {
-        head: [T(l, '원고로 졌을 때 총부담 (최대)', 'Total if you sued and lost (maximum)'), won(c.total + own + cap, l)],
+        head: [T(l, '소송을 걸었다가 졌을 때 내가 낼 돈 (최대)', 'Total if you sued and lost (maximum)'), won(c.total + own + cap, l)],
         rows: [
           [T(l, '내가 낸 인지대·송달료', 'Your stamp and service fees'), won(c.total, l)],
           [T(l, '내 변호사 수임료', 'Your lawyer fee'), won(own, l)],
@@ -58,7 +58,7 @@ export default (l: L): MiniSpec => {
       };
     }
     return {
-      head: [T(l, '피고로 졌을 때 원금 외 총부담 (최대)', 'Total on top of the debt if sued and lost (maximum)'), won(own + c.total + cap + it, l)],
+      head: [T(l, '소송을 당해 졌을 때 원금 말고 더 낼 돈 (최대)', 'Total on top of the debt if sued and lost (maximum)'), won(own + c.total + cap + it, l)],
       rows: [
         [T(l, '내 변호사 수임료', 'Your lawyer fee'), won(own, l)],
         [T(l, '원고가 낸 인지대·송달료', 'Claimant’s stamp and service fees'), won(c.total, l)],

@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'inf', label: T(l, '위반 내용', 'Offence'), def: 1, options: [0, 1, 2, 3, 4].map((i) => speedLabel(i, l)).concat(speedLabel(5, l, true), otherLabels(l)).map((label, i) => ({ value: String(i), label })) },
     { id: 'zone', label: T(l, '장소', 'Where'), def: 0, options: zoneLabels(l).map((label, i) => ({ value: String(i), label })) },
-    { id: 'etape', label: T(l, '언제 내나요?', 'When will you pay?'), def: 1, options: [
+    { id: 'etape', label: T(l, '언제 내나요?', 'When will you pay?'), def: 1, showIf: (v: Record<string, number>) => v.inf !== 4 && v.inf !== 5, options: [
       { value: '1', label: T(l, `1차 납부기한 (${num(Tr.beomchikDays1, l)}일) 안`, `Within the first ${num(Tr.beomchikDays1, l)} days`) },
       { value: '2', label: T(l, `2차 납부기한 (그 뒤 ${num(Tr.beomchikDays2, l)}일) 안`, `Within the next ${num(Tr.beomchikDays2, l)} days`) }] },
   ],
@@ -31,9 +31,10 @@ export default (l: L): MiniSpec => ({
       const C = Tr.criminalSpeed;
       return {
         head: [T(l, '범칙금 딱지로 끝나지 않습니다: 형사 처벌 대상', 'No ticket: this is a criminal offence'), T(l, `벌금 최대 ${man(crim, l)}`, `Fine up to ${won(crim, l)}`)],
-        alert: T(l, `시속 ${num(Tr.speedBands[3].upTo, l)}km를 넘게 초과하면 경찰이 범칙금을 줄 수 없고, 법원 재판으로 벌금이나 구류가 정해집니다.`, `More than ${num(Tr.speedBands[3].upTo, l)} km/h over the limit, police cannot issue a ticket: a court sets a fine or short detention.`),
+        alert: T(l, `제한속도보다 시속 ${num(Tr.speedBands[3].upTo, l)}km 넘게 빨리 달리면(지금 고른 경우 포함) 경찰 딱지(범칙금)로 끝나지 않고, 법원이 벌금이나 구류를 정합니다. ${man(crim, l)}은 최대 한도이고, 실제 금액은 법원이 그 안에서 정합니다.`, `More than ${num(Tr.speedBands[3].upTo, l)} km/h over the limit, police cannot issue a ticket: a court sets a fine or short detention.`),
         rows: [
           [T(l, '처벌', 'Penalty'), T(l, `${man(crim, l)} 이하 벌금 또는 구류 (1일 이상 30일 미만 가두는 형)`, `Fine up to ${won(crim, l)} or detention of 1 to 29 days`)],
+          [T(l, '앞으로의 절차', 'What happens next'), T(l, '① 경찰 조사(진술) ② 수사기관이 사건을 법원에 넘김 ③ 법원이 벌금 등을 정해 알림(약식명령 등). 이 금액은 10일 안에 내는 딱지가 아닙니다', '① police interview ② the case goes to court ③ the court sets the fine and notifies you by post. This is not a ticket paid within 10 days')],
           [T(l, '벌점', 'Licence points'), T(l, `${num(a.points, l)}점: 이 위반만으로 면허정지`, `${num(a.points, l)} points: licence suspended for this offence alone`)],
           ...(key === 'speedMax' ? [[T(l, `${num(C.repeatTimes, l)}번 이상 걸리면`, `Caught ${num(C.repeatTimes, l)} times or more`), T(l, `${num(C.repeatPrisonYears, l)}년 이하 징역 또는 ${man(C.repeatFineMax, l)} 이하 벌금, 면허 취소`, `Up to ${num(C.repeatPrisonYears, l)} year in prison or a fine up to ${won(C.repeatFineMax, l)}, licence revoked`)] as [string, string]] : []),
         ],

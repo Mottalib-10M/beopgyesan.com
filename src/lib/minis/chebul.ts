@@ -16,11 +16,11 @@ export default (l: L) => ({
   inputs: [
     { id: 'statut', label: T(l, '지금 상황', 'Your situation'), def: 0, options: [
       { value: '0', label: T(l, '퇴직했습니다', 'I have left the job') },
-      { value: '1', label: T(l, '아직 다니고 있습니다', 'I still work there') }] },
-    { id: 'montant', label: T(l, '못 받은 임금', 'Unpaid wages'), def: 6_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '급여명세서나 통장 입금 내역의 차액', 'The gap between your payslips and what reached your bank account') },
+      { value: '1', label: T(l, '아직 다니는데 월급이 밀렸습니다 (재직자도 이자를 받습니다)', 'I still work there and my pay is late (interest applies too)') }] },
+    { id: 'montant', label: T(l, '못 받은 임금', 'Unpaid wages'), def: 6_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '급여명세서와 통장 입금액의 차이. 월급은 다 받고 퇴직금만 못 받았다면 0', 'The gap between your payslips and what reached your bank account; 0 if only severance is unpaid') },
     // Date en trois champs, comme sur la page 부당해고 (testeurs du tour 4 : compter les jours à la main rebutait).
     ...champsDate(l, T(l, '퇴직한 날 (재직 중이면 못 받은 월급날)', 'Date you left (or the missed payday)'), [2026, 7, 29], T(l, '날짜만 넣으면 지난 날수는 자동으로 셉니다.', 'Enter the date; the days are counted for you.')),
-    { id: 'severance', label: T(l, '못 받은 퇴직금 (없으면 0)', 'Unpaid severance pay (0 if none)'), def: 0, unit: U(l), max: 10_000_000_000, showIf: (v: Record<string, number>) => v.statut !== 1, help: T(l, '퇴직금 대상이면 못 받은 퇴직금도 넣습니다', 'Add unpaid severance if you were entitled to it') },
+    { id: 'severance', label: T(l, '못 받은 퇴직금 (없으면 0)', 'Unpaid severance pay (0 if none)'), def: 0, unit: U(l), max: 10_000_000_000, showIf: (v: Record<string, number>) => v.statut !== 1, help: T(l, '1년 이상, 주 15시간 이상 일했다면 퇴직금 대상입니다 (아르바이트 포함)', 'You are entitled after a year or more at 15+ hours a week, part-timers included') },
   ],
   run: (v: Record<string, number>) => {
     const { statut, montant, severance } = v;

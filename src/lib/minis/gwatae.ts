@@ -11,8 +11,8 @@ const ZONES = ['normal', 'school', 'senior'] as const;
 const sb = Tr.speedBands;
 /** Libellé de la tranche de vitesse i de `P.traffic.speedBands` ; `open` : tranche ouverte vers le haut. */
 export const speedLabel = (i: number, l: L, open = false) => i === 0
-  ? T(l, `속도위반 시속 ${num(sb[0].upTo, l)}km 이하`, `Speeding, up to ${num(sb[0].upTo, l)} km/h over`)
-  : open ? T(l, `속도위반 시속 ${num(sb[i - 1].upTo, l)}km 초과`, `Speeding, more than ${num(sb[i - 1].upTo, l)} km/h over`)
+  ? T(l, `속도위반 (제한속도보다) 시속 ${num(sb[0].upTo, l)}km 이하 초과`, `Speeding, up to ${num(sb[0].upTo, l)} km/h over`)
+  : open ? T(l, `속도위반 (제한속도보다) 시속 ${num(sb[i - 1].upTo, l)}km 넘게 초과`, `Speeding, more than ${num(sb[i - 1].upTo, l)} km/h over`)
     : T(l, `속도위반 시속 ${num(sb[i - 1].upTo, l)}km 초과 ${num(sb[i].upTo, l)}km 이하`, `Speeding, ${num(sb[i - 1].upTo, l)} to ${num(sb[i].upTo, l)} km/h over`);
 export const otherLabels = (l: L) => [
   T(l, '신호·지시 위반', 'Red light or traffic sign'),
