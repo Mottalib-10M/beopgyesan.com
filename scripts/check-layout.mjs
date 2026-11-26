@@ -462,6 +462,23 @@ for (const [vw, vh, label] of LARGEURS) {
       }
       const over = document.documentElement.scrollWidth - innerWidth;
       if (over > 1) out.push(`débordement horizontal de ${over} px (sous-menu de droite à ouvrir vers la gauche : right-0)`);
+      // 2026-11-26 (menu allemand à 1 440 px, 7 entrées ou moins) : le menu peut déborder DANS l'en-tête sans faire
+      // défiler la page (intitulés en nowrap qui sortent de la barre ou passent sur le logo). On mesure la barre et
+      // les recouvrements entre éléments visibles de la première ligne.
+      if (nav) {
+        for (const bar of nav.querySelectorAll(':scope > div, :scope > div > div')) {
+          if (getComputedStyle(bar).display === 'none') continue;
+          const trop = bar.scrollWidth - bar.clientWidth;
+          if (trop > 1) out.push(`en-tête trop plein : ${trop} px de trop dans la barre du menu — intitulés plus courts, moins d'entrées, ou menu ☰ jusqu'à 1 280 px (xl)`);
+        }
+        const vis = [...nav.querySelectorAll('a, button, select')].map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height && r.top < 120);
+        for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+          const [a, ra] = vis[i], [b, rb] = vis[j];
+          if (a.contains(b) || b.contains(a)) continue;
+          const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+          if (x > 2 && y > 2) out.push(`« ${(a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 20)} » et « ${(b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 20)} » se recouvrent dans l'en-tête`);
+        }
+      }
       return out;
     });
     for (const i of issues) faults.push(`[menu ${w}] ${i}`);

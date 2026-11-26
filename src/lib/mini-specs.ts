@@ -4,6 +4,7 @@
  * moteur du site (lib/engine), jamais un second calcul.
  */
 import type { MiniSpec } from './mini-types';
+import { citationsHorsResultat } from './minis/_loi';
 export type Lang = 'ko' | 'en';
 type Factory = (l: Lang) => MiniSpec;
 const mods = import.meta.glob<{ default: Factory }>(['./minis/*.ts', '!./minis/_*.ts'], { eager: true });
@@ -13,5 +14,6 @@ export const MINIS: Record<string, Factory> = Object.fromEntries(
 export function getSpec(kind: string, lang: string): MiniSpec {
   const f = MINIS[kind];
   if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
-  return f(lang === 'en' ? 'en' : 'ko');
+  const spec = f(lang === 'en' ? 'en' : 'ko');
+  return { ...spec, run: (v) => citationsHorsResultat(spec.run(v)) };
 }

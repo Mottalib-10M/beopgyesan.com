@@ -12,15 +12,18 @@
  * lecteur voit) : listes seules → « Example answers. Pick your own answers above to see your result. » ; chiffres →
  * « Example figures. Type your own figures above… » ; les deux → « Change the answers above… ». Plus de « change any
  * figure » sur un outil sans chiffre ni de « Zahl » pour une question Oui/Non. Une ligne grise, plus un encadré jaune.
+ * 2026-11-26 (audit de la factory) : libellés sans position (« Example figures. Change them to see your own result. ») ;
+ * un champ parti vide (`choisir`, le pays) ne compte pas. Posée par le composant (MiniSim, Shell avec sa prop
+ * `exemple`), toujours en tête de la carte du résultat : le site ne la place plus lui-même.
  */
-import { libellesTrame, mentionExemple, resultatExemple } from '../../lib/libelles-trame';
+import { champsExemple, libellesTrame, mentionExemple, resultatExemple } from '../../lib/libelles-trame';
 
 interface Props { lang?: string; touched?: Record<string, boolean>; className?: string; suppose?: string; modifiables?: number;
   /** Champs que le lecteur peut changer ; sans eux, la mention suppose des chiffres. */
-  champs?: Array<{ options?: unknown }>; style?: Record<string, string> }
+  champs?: Array<{ options?: unknown; choisir?: string }>; style?: Record<string, string> }
 
 export default function MentionExemple({ lang, touched, className = '', suppose, modifiables, champs, style }: Props) {
-  const n = champs ? champs.length : modifiables;
+  const n = champs ? champsExemple(champs).length : modifiables;
   if (n === 0 || !resultatExemple(touched)) return null;
   const { titre, aide } = champs ? mentionExemple(lang, champs, suppose) : { titre: suppose?.trim() || libellesTrame(lang).exemple, aide: libellesTrame(lang).exempleAide };
   return (

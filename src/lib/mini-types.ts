@@ -8,10 +8,14 @@ export interface MiniInput { id: string; label: string; def: number; unit?: stri
   showIf?: (v: Record<string, number>) => boolean;
   /** 2026-11-25 (demande de l'éditeur : corrige la trame) — choix vide par défaut : libellé de l'option vide
    *  (« Choose your state »), valeur 0 (mettre `def: 0`). Tant qu'il est vide, pas de résultat : une invite, et les
-   *  `rapides` (valeurs d'options, 3 ou 4 au plus) en boutons. Jamais un pays ou un État imposé. */
+   *  `rapides` (valeurs d'options, une par pays du site jusqu'à 6) en boutons. Jamais un pays ou un État imposé.
+   *  2026-11-26 : 5 options au plus → des boutons à la place de la liste (choix décisif : métier, statut) ; choisir ce
+   *  champ ne compte pas comme une saisie (`touched`) : il n'avait pas de valeur d'exemple. */
   choisir?: string; rapides?: string[];
   /** Clé localStorage : le choix du lecteur est retenu d'une page à l'autre (même clé pour tous les outils du site,
-   *  ex. « monsite-etat »). Relu après le premier rendu, sauf si la page donne ce champ (`defaults`). */
+   *  ex. « monsite-etat »). Relu après le premier rendu, sauf si la page donne ce champ (`defaults`).
+   *  2026-11-26 : vaut aussi pour un montant (clé commune au site, « monsite-revenu ») : le montant du lecteur
+   *  l'emporte sur l'exemple de la page ; seul `locked` (valeur donnée par la page) l'emporte sur lui. */
   remember?: string }
 export interface MiniOut { head: [string, string]; rows: Array<[string, string]>; note?: string;
   /** Ligne d'alerte en gras juste sous le gros chiffre : ce que le chiffre laisse de côté, ou ce qui le rend
@@ -23,6 +27,9 @@ export interface MiniOut { head: [string, string]; rows: Array<[string, string]>
   /** 2026-11-25 — repli sous le résultat : le texte de fond (étapes détaillées, lignes secondaires) va dans « Details »,
    *  les références de loi et sources datées dans « Sources » ; fermés par défaut, présents dans le HTML (indexés). */
   details?: Array<[string, string]> | string; sources?: string;
+  /** 2026-11-26 — le gros chiffre est un verdict (oui/non, éligible, la procédure à suivre) : tant que les valeurs sont
+   *  celles de l'exemple, il est remplacé par « Enter your own details to see the answer. » (§17.1). */
+  verdict?: boolean;
   /** Pas encore de réponse (calcul impossible) : ni mention d'exemple ni résultat chiffré. */
   vide?: boolean }
 export interface MiniSpec {

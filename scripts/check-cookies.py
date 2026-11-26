@@ -84,8 +84,9 @@ NEGATION = re.compile(
     r"|tidak|tanpa|bukan|belum|hiçbir|hiç|yok|değil|olmadan"
     r"|(?-i:[a-zçğıöşü]\w*(?<!\bna)m[ae]z|[a-zçğıöşü]\w*m[ıiuü]yor\w*|[a-zçğıöşü]\w*m[ae]m[ae]kt[ae]d[ıi]r))\b"
     # Le chinois n'a pas d'espaces : \b ne s'y applique pas (sg-car-cost, 2026-10-24 : « 本网站不设置 Cookie » non lu).
-    r"|(不|没有|沒有|无|無|未)", re.I)
-COOKIE_MOT = re.compile(r'(cookie|t[ée]moin|evästeit|evästet|eväste|kakor|kaka|informasjonskapsl|ciasteczk|cookies|çerez)', re.I)
+    # Coréen et japonais (beopgyesan.com, 2026-11-26) : « 쿠키를 사용하지 않습니다 », « 쿠키가 없습니다 », « 使用しません ».
+    r"|(不|没有|沒有|无|無|未|않|없|아니|ません)", re.I)
+COOKIE_MOT = re.compile(r'(cookie|t[ée]moin|evästeit|evästet|eväste|kakor|kaka|informasjonskapsl|ciasteczk|cookies|çerez|쿠키|クッキー)', re.I)
 BANDEAU_MOT = re.compile(r'(bandeau|banni[eè]re|banner|baner|banier|bannière|pop-?up|μπάνερ|banderol|aviso de cookies'
                          r'|cookie[- ]?(settings|einstellungen|instellingen|preferences|inställningar|innstillinger'
                          r'|asetukset|ustawienia)|gérer les cookies|paramètres des cookies|gestione dei cookie|çerez (?:ayarları|bildirimi)|pengaturan cookie'

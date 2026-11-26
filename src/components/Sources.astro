@@ -18,46 +18,28 @@
 import P from '../data/params-2026.json';
 import { displayDate } from '../lib/format';
 import { LANG_TAGS } from '../data/site-config';
+import { libellesTrame } from '../lib/libelles-trame';
 // `intro` : phrase propre au site (check-portefeuille refuse la phrase commune recopiée d'un site à l'autre).
 interface Props { lang: string; intro?: string; ouvert?: boolean }
 const { lang, intro, ouvert = false } = Astro.props;
 
-const INTRO: Record<string, string> = {
-  fr: 'Chaque chiffre de cette page provient d’une de ces sources officielles, consultées le',
-  de: 'Jede Zahl auf dieser Seite stammt aus einer dieser amtlichen Quellen, abgerufen am',
-  en: 'Every figure on this page comes from one of these official sources, read on',
-  es: 'Cada cifra de esta página procede de una de estas fuentes oficiales, consultadas el',
-  nl: 'Elk bedrag op deze pagina komt uit een van deze officiële bronnen, geraadpleegd op',
-  it: 'Ogni cifra di questa pagina proviene da una di queste fonti ufficiali, consultate il',
-  pt: 'Cada valor desta página provém de uma destas fontes oficiais, consultadas em',
-  nb: 'Hvert tall på denne siden kommer fra en av disse offisielle kildene, lest',
-  da: 'Hvert tal på denne side kommer fra en af disse officielle kilder, læst',
-};
-const H2: Record<string, string> = {
-  fr: 'Sources', de: 'Quellen', en: 'Sources', es: 'Fuentes',
-  nl: 'Bronnen', it: 'Fonti', pt: 'Fontes', nb: 'Kilder', da: 'Kilder',
-};
-// Mots de la ligne de date d'une source : publiée le …, lue le … / sans date de publication.
-const DATES: Record<string, [string, string, string]> = {
-  fr: ['publiée le', 'lue le', 'sans date de publication'], en: ['published', 'read on', 'no publication date'],
-  de: ['veröffentlicht am', 'abgerufen am', 'ohne Veröffentlichungsdatum'], es: ['publicada el', 'consultada el', 'sin fecha de publicación'],
-  nl: ['gepubliceerd op', 'geraadpleegd op', 'zonder publicatiedatum'], it: ['pubblicata il', 'letta il', 'senza data di pubblicazione'],
-  pt: ['publicada em', 'consultada em', 'sem data de publicação'], nb: ['publisert', 'lest', 'uten publiseringsdato'], da: ['offentliggjort', 'læst', 'uden udgivelsesdato'],
-};
+// 2026-11-26 (audit, point 14) : textes pris dans libelles-trame (19 langues, coréen compris), plus des dictionnaires
+// à 9 langues qui retombaient sur l'anglais. Contrôle : tests/trame-2026-11-26.test.ts (couverture des langues).
+const L = libellesTrame(lang);
 type Src = { url: string; label: Record<string, string>; published?: string; retrieved?: string };
 const tag = LANG_TAGS[lang] ?? lang;
 const jour = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? displayDate(d, tag) : d);
-const [motPub, motLu, sansDate] = DATES[lang] ?? DATES.en;
+const [motPub, motLu, sansDate] = L.sourcesDates;
 const quand = (s: Src) => `${s.published ? `${motPub} ${jour(s.published)}` : sansDate}, ${motLu} ${jour(s.retrieved ?? P.retrieved_at)}`;
 const sources: Src[] = Object.values((P as { sources?: Record<string, Src> }).sources ?? {});
 ---
 {sources.length > 0 && (
   <details id="sources" data-sources open={ouvert} class="group not-prose my-8 rounded-xl border border-navy-200 bg-white px-4 py-3">
-    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-3 [&::-webkit-details-marker]:hidden"><h2 class="m-0 text-lg font-semibold text-navy-900">{H2[lang] ?? H2.en}</h2><span class="text-sm text-navy-600">{/^\d{4}-\d{2}-\d{2}$/.test(P.retrieved_at) ? displayDate(P.retrieved_at, tag) : P.retrieved_at}</span></summary>
+    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-3 [&::-webkit-details-marker]:hidden"><h2 class="m-0 text-lg font-semibold text-navy-900">{L.sources}</h2><span class="text-sm text-navy-600">{/^\d{4}-\d{2}-\d{2}$/.test(P.retrieved_at) ? displayDate(P.retrieved_at, tag) : P.retrieved_at}</span></summary>
     <div class="prose mt-3 max-w-none">
     {/* Gabarit littéral : « {A} {B} » perdait l'espace au rendu (« read on2026-11-07 ») et la date restait
          au format machine (financecertcost.com, dumpfeesbystate.com, testeurs naïfs du 2026-11-08). */}
-    <p>{`${intro ?? INTRO[lang] ?? INTRO.en} ${/^\d{4}-\d{2}-\d{2}$/.test(P.retrieved_at) ? displayDate(P.retrieved_at, LANG_TAGS[lang] ?? lang) : P.retrieved_at}.`}</p>
+    <p>{`${intro ?? L.sourcesIntro} ${/^\d{4}-\d{2}-\d{2}$/.test(P.retrieved_at) ? displayDate(P.retrieved_at, LANG_TAGS[lang] ?? lang) : P.retrieved_at}.`}</p>
     <ul>
       {sources.map((s) => (
         <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label[lang] ?? s.label.en}</a> <span class="text-sm text-navy-600">({quand(s)})</span></li>

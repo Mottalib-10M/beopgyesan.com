@@ -1,0 +1,8 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/beopgyesan.com/reports/logs/beopgyesan.com-statique-2026-11-26T14-46-15.log
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/beopgyesan.com/reports/logs/beopgyesan.com-navigateur-2026-11-26T15-17-54.log
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/beopgyesan.com/reports/logs/beopgyesan.com-captures-2026-11-26T15-17-54.log
+captures : /ko/ → /ko/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-ko-apryu-replis, 04-ko-beomchikgeum-replis, 05-ko-imgeum-chebul-replis, 06-ko-minsa-sosong-replis, 07-ko-jigeup-myeongnyeong-replis, 08-en, 08-en-replis, 09-ko-15000000, 09-ko-15000000-replis, 10-ko-jigeup-myeongnyeong-15000000-replis, 11-ko-beomchikgeum-7-replis, 12-ko-apryu-1600000-2500000-replis
+découpe : 120 image(s), 0 vide(s) retirée(s)
+captures : 26 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/beopgyesan.com/reports/test-naif-2026-11-26-tour09/captures · ko-KR Asia/Seoul · erreurs JS : 0
+rc=0

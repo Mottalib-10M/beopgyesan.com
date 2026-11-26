@@ -7,8 +7,8 @@ const CORE: Record<Locale, Record<string, string>> = {
   en: { home: 'Court cost calculator', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
 };
 const GROUP_LABEL: Record<Locale, Record<Group, string>> = {
-  ko: { dette: '빚을 갚기 어려워요', proces: '법원 서류·소송·압류', penal: '고소하거나 고소당했어요', route: '교통 벌금·사고', travail: '해고됐거나 월급을 못 받았어요' },
-  en: { dette: 'I can’t pay my debts', proces: 'Getting or keeping my money', penal: 'A criminal complaint', route: 'Traffic fines and accidents', travail: 'Fired or not paid' },
+  ko: { dette: '빚 문제', proces: '법원 서류·압류', penal: '고소·형사', route: '교통 벌금·사고', travail: '해고·월급' },
+  en: { dette: 'Debt trouble', proces: 'Court papers, seizure', penal: 'Criminal cases', route: 'Traffic', travail: 'Fired or unpaid' },
 };
 // Menu par situation (trame 2026-11-25) : une ligne sous chaque rubrique dit ce qu'on y trouve.
 const GROUP_SUB: Record<Locale, Record<Group, string>> = {

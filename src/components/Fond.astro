@@ -1,0 +1,20 @@
+---
+/**
+ * Texte de fond d'une page (2026-11-26, demande de l'éditeur : corriger la factory à la source, audit point 2 ; §5).
+ * À l'écran : titre, réponse en 1 à 3 lignes, outil, étape suivante. Tout le reste (explication, règles, tableaux,
+ * cas détaillés, citations de loi) va ICI : un <details> fermé par défaut, posé par GuideLayout et PageLayout
+ * (slot « fond »), au lieu d'un geste manuel page par page. Le texte reste unique, indexable et présent dans le HTML :
+ * seul l'affichage par défaut change (les moteurs lisent le contenu d'un <details> fermé ; check-seo et check-unique
+ * lisent dist/). `ouvert` : l'ouvrir d'emblée (page de lecture pure, sans outil).
+ */
+import { libellesTrame } from '../lib/libelles-trame';
+interface Props { lang: string; ouvert?: boolean; titre?: string }
+const { lang, ouvert = false, titre } = Astro.props;
+---
+<details data-fond open={ouvert} class="group not-prose my-8 rounded-xl border border-navy-200 bg-white px-4 py-3">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
+    <span>{titre ?? libellesTrame(lang).fond}</span>
+    <svg class="h-5 w-5 shrink-0 text-navy-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </summary>
+  <div class="prose prose-slate mt-4 max-w-none"><slot /></div>
+</details>

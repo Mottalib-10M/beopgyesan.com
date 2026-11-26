@@ -39,7 +39,7 @@ export default (l: L): MiniSpec => {
       const fine = avant === 1 && o.fineMaxBefore ? o.fineMaxBefore : o.fineMax;
       const pres = M.prescriptionDe(id);
       const forme = GEUMGO.includes(id) ? T(l, '징역이나 금고', 'prison (jingyeok or geumgo)') : JAGYEOK.includes(id) ? T(l, '징역, 자격정지', 'prison, disqualification') : T(l, '징역', 'prison');
-      const purpose = medium > 0 ? T(l, '「사람을 비방할 목적」이 있어야 이 조항이 적용됩니다. 목적이 없으면 형법 제307조로 처벌합니다.', 'This article needs an intent to disparage (bibang mokjeok, 비방할 목적); without it, Criminal Act art. 307 applies instead.') : '';
+      const purpose = medium > 0 ? T(l, '「사람을 비방할 목적」이 있어야 이 조항이 적용됩니다. 목적이 없으면 형법의 명예훼손죄(제307조)로 처벌합니다.', 'This article needs an intent to disparage (bibang mokjeok, 비방할 목적); without it, the Criminal Act defamation offence (art. 307) applies instead.') : '';
       return {
         head: [T(l, '법이 정한 최고형', 'Maximum penalty set by law'), T(l, `징역 ${num(o.prisonMax, l)}년 또는 벌금 ${man(fine, l)}`, `${ans(o.prisonMax, l)} or ${man(fine, l)}`)],
         rows: [

@@ -52,6 +52,8 @@ FLAGS = {
     # serait le dessin de l'Indonésie (et de Monaco), le pays ne se lirait plus (2026-10-28).
     'tr': ('h', ['#E30A17']),
     'id': ('h', ['#E70011', '#FFFFFF']),                   # rouge sur blanc (Sang Saka Merah-Putih)
+    # Corée du Sud (beopgyesan.com, 2026-11-26) : fond blanc et disque rouge sur bleu, sans les quatre trigrammes.
+    'kr': ('kr', ['#FFFFFF', '#CD2E3A', '#0047A0']),
 }
 
 HOUSE = '<path d="M16 7.5 7 15h2.6v8.5h4.7v-5.2h3.4v5.2h4.7V15H25z" fill="#fff" stroke="#0B1F33" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/>'
@@ -98,6 +100,10 @@ def bands(code):
     if kind == 'br':
         g, y, b = cols
         return f'<rect width="32" height="32" fill="{g}"/><path d="M16 4 30 16 16 28 2 16z" fill="{y}"/><circle cx="16" cy="16" r="6.5" fill="{b}"/>'
+    if kind == 'kr':
+        w, r, b = cols
+        return (f'<rect width="32" height="32" fill="{w}"/><path d="M6 16a10 10 0 0 1 20 0z" fill="{r}"/>'
+                f'<path d="M6 16a10 10 0 0 0 20 0z" fill="{b}"/>')
     raise SystemExit(f'drapeau inconnu : {code}')
 
 

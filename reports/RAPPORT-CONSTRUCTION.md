@@ -1,5 +1,34 @@
 # beopgyesan.com — rapport de construction
 
+## 2026-11-26 (après-midi) : factory 2026-11-26 portée, tour 09 en cours
+
+Portage (REPORT-SITES.md §2026-11-26), fusion trois voies (base banc-A c78775f) :
+- copiés tels quels (site = base) : mini-etat, mini-types, MiniSimAutonome, MentionExemple, NumberField, Clamp, Sources,
+  LegalIdentity, GuideLayout, Fond (nouveau), tests 11-25 et 11-26 (nouveau), check-trame, check-simulateurs,
+  check-cookies, gen-flag-icon, check-layout ;
+- fusionnés : libelles-trame (ligne ko de la trame + « 현재 입력값 », « 더 입력하기 (선택) », sans « ▸ » : le bouton a
+  déjà un chevron), MiniSim (verdict de la trame, gros chiffre accent du site), kit (rappel masqué en exemple),
+  PageLayout (sources en <details> de la trame, date en navy-700 pour le contraste), BaseLayout (charte du site gardée ;
+  `data-nav-liens text-white`, boutons de rubrique sans couleur en dur), tests testeurs-naifs et 11-14 (signe selon la locale).
+- params-2026.json : `exemple` (2 000만 원 à récupérer, 300만 원 par mois) ; lu par sosongbiyong (soga) et apryu (salaire).
+- package.json : `check` = `check:statique` + `check:navigateur` (sous verrou) ; `preview --host 127.0.0.1`.
+- check-simulateurs (règles nouvelles) : 2 minis en doublon remplacés par un lien `data-lien-outil` (beomchik sur
+  과태료 → /ko/beomchikgeum/, hoesaeng sur 파산 → /ko/chaemu-jojeong/) ; 23 citations « 제N조 » dans les résultats :
+  sorties une fois pour toutes par `src/lib/minis/_loi.ts` (appliqué dans getSpec) vers `out.sources` (replié
+  « 출처 »), test `tests/citations-hors-resultat.test.ts`. Aucun fait de droit changé (seule la place des articles).
+- `--fuseau` : plus passé ; captures.mjs le déduit de `--langue=ko-KR` (KR → Asia/Seoul).
+- Le texte de fond restait déjà replié par le `<details data-fond>` du site (ContentPage, HomePage) : gardé.
+
+Pré-contrôle navigateur sous verrou (avant la chaîne) : premier-écran /en/ bon, /ko/ à 465 px pour 461 sur ordinateur
+→ rangées du héros `lg:mt-1` ; check-layout (règle nouvelle) « en-tête trop plein » de 61 à 261 px → rubriques du menu
+raccourcies (ko : 빚 문제 · 법원 서류·압류 · 고소·형사 · 교통 벌금·사고 · 해고·월급 ; en : Debt trouble · Court papers,
+seizure · Criminal cases · Traffic · Fired or unpaid), la ligne d'explication sous chaque rubrique reste. Contraste,
+nombres, saisie, url-propre : 0.
+
+Contrôles hors navigateur avant la chaîne : build 0, vitest 131/131, check-simulateurs 0 défaut, check-trame,
+check-seo, check-unique, check-regles et les autres scripts Python à 0. check-premier-ecran /ko/ et /en/ : vérifié par
+la chaîne `check-puis-captures.sh` (tour 09).
+
 ## État au 2026-11-26, après le tour 8 (ARRÊT demandé par l'éditeur ; tour 9 NON lancé ; NON VALIDÉ)
 
 Stop de l'éditeur : la factory sera corrigée à la source (résultat d'exemple, libellés « au-dessus », pages longues, captures du menu). Aucun tour n'est en cours. Le dossier `reports/test-naif-2026-11-26-tour09` n'existe pas : les captures faites ont été effacées, car elles portaient sur un commit déjà dépassé. Aucun serveur ne tourne. Dernier commit : 8e6e0ac.

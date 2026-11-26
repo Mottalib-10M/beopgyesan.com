@@ -31,15 +31,22 @@
  * - mention d'exemple selon les champs (listes / chiffres / les deux), en ligne grise ;
  * - `out.details` et `out.sources` : repliés sous le résultat (« Details », « Sources »), fermés, présents dans le HTML ;
  * - nombres au format de la langue de la PAGE (`lang`), pas d'une langue unique du site.
+ *
+ * 2026-11-26 (demande de l'éditeur : corriger la factory à la source, audit) :
+ * - `out.verdict` : tant que les valeurs sont celles de l'exemple, le gros chiffre (un verdict : oui/non, éligible, la
+ *   procédure) laisse place à « Enter your own details to see the answer. » (§17.1) ;
+ * - choix décisif (`choisir`) de 5 options au plus : des boutons, aucun réglé d'avance (pas une liste) ;
+ * - bouton rapide retenu sans créer de « Show your choice » sur la page d'un autre État (lib/mini-etat.ts) ;
+ * - repli des réglages : un titre qui a l'air d'un bouton (bordure, chevron, verbe « Change »).
  */
 import { localeDe } from '../../lib/format';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { getSpec } from '../../lib/mini-specs';
 import MentionExemple from './MentionExemple';
-import { avecValeur, deuxPoints, exempleSuppose, libellesTrame } from '../../lib/libelles-trame';
+import { avecValeur, champsExemple, deuxPoints, exempleSuppose, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
 import { formatNumber } from '../../lib/format';
-import { optionsDe, useMiniEtat } from '../../lib/mini-etat';
+import { enBoutons, optionsDe, useMiniEtat } from '../../lib/mini-etat';
 import type { MiniInput } from '../../lib/mini-types';
 
 interface Props { kind: string; lang?: string; href?: string; title?: string; idPrefix?: string; defaults?: Record<string, number>; saisiParLeLecteur?: boolean;
@@ -53,14 +60,20 @@ export const valeurEnMots = (x: string) => x.length > 12 && /\p{L}{3}/u.test(x);
 
 export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
   const spec = getSpec(kind, lang);
-  const { v, touched, set, out, visibles, fixes, avances, attente, retenu, debloquer, oublier, memoire } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
+  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
-  const champ = (i: MiniInput) => (i.options
+  const champ = (i: MiniInput) => (enBoutons(i)
+    ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium text-navy-700">{i.label}</legend>
+        <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = String(v[i.id]) === o.value; return (
+          <button key={o.value} type="button" aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))}
+            className={`rounded-lg border px-3 py-2 text-sm font-medium ${oui ? 'border-accent-600 bg-accent-600 text-white' : 'border-navy-300 bg-white text-navy-800 hover:border-accent-500'}`}>{o.label}</button>); })}</div></fieldset>
+    : i.options
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={optionsDe(i)!} help={i.help} />
     : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} lang={lang} />);
   const lien: [string, string] | undefined = out?.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
+  const enExemple = champsExemple(visibles).length > 0 && resultatExemple(touched);
   const bouton = 'font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800';
   return (
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-4 rounded-xl bg-white p-3 sm:p-4">
@@ -71,13 +84,14 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>
               {<button type="button" data-changer className={bouton} onClick={() => debloquer(i.id)}>{lib.changer}</button>}
-              {retenu[i.id] !== undefined && retenu[i.id] !== v[i.id] && <button type="button" data-retour className={bouton} onClick={() => { set(i.id)(retenu[i.id]); debloquer(i.id); }}>{avecValeur(lib.retourA, valeurAffichee(i, retenu[i.id], lang))}</button>}
+              {retour(i.id) !== undefined && <button type="button" data-retour className={bouton} onClick={() => { set(i.id)(retour(i.id)!); debloquer(i.id); }}>{avecValeur(lib.retourA, valeurAffichee(i, retour(i.id)!, lang))}</button>}
             </p>
           ))}
           {visibles.filter((i) => !i.avance).map(champ)}
           {avances.length > 0 && (
-            <details data-repli className="rounded-lg border border-navy-200 px-3 py-2">
-              <summary className="cursor-pointer text-sm font-medium text-navy-700">{lib.plusDeReglages}
+            <details data-repli className="group rounded-lg border border-navy-200 px-3 py-2">
+              <summary className="flex cursor-pointer list-none flex-col text-sm [&::-webkit-details-marker]:hidden">
+                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border border-accent-300 bg-white px-3 py-1.5 font-medium text-accent-700 hover:border-accent-500">{lib.plusDeReglages}<Chevron /></span>
                 <span data-actuellement className="mt-1 block text-xs font-normal text-navy-600">
                   <span className="block">{lib.actuellement}{dp}</span>
                   {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{i.label}{dp} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}
@@ -92,13 +106,15 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
               <p className="mt-1">{lib.invite}</p>
-              {attente?.rapides?.length ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.map((r) => (
-                <button key={r} type="button" data-rapide className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => set(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
+              {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.map((r) => (
+                <button key={r} type="button" data-rapide className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
             </div>
           ) : (<>
             {!out.vide && <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />}
             <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>
-            <p className="tabular-nums mt-1 text-[2.1rem] font-bold leading-tight text-accent-600 [overflow-wrap:anywhere]">{out.head[1]}</p>
+            {out.verdict && enExemple
+              ? <p data-verdict-attente className="mt-1 text-base font-semibold text-navy-900">{lib.verdictAttente}</p>
+              : <p className="tabular-nums mt-1 text-[2.1rem] font-bold leading-tight text-accent-600 [overflow-wrap:anywhere]">{out.head[1]}</p>}
             {out.alert && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             <Lignes rows={out.rows} />
             {out.note && <p className="mt-2 text-xs text-navy-700">{out.note}</p>}
@@ -121,6 +137,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     </div>
   );
 }
+
+export const Chevron = () => <svg className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 function Lignes({ rows }: { rows: Array<[string, string]> }) {
   if (!rows.length) return null;

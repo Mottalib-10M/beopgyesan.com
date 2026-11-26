@@ -61,8 +61,8 @@ ${h.table(['채권자 수', '파산 송달료', '면책 송달료', '인지대',
 <p>파산선고를 받으면 변호사, 공무원처럼 개별 법률이 결격 사유로 정한 직업이나 자격에 제한이 생깁니다. 면책이 확정되면 복권되어 이 제한이 풀립니다(제574조). 파산했다는 사실이 가족관계등록부나 주민등록에 적히지는 않습니다. 면책신청을 한 뒤 파산절차가 끝나면 면책 재판이 확정될 때까지 채권자는 강제집행이나 가압류를 할 수 없고, 이미 한 것은 중지됩니다(제557조). 월급이나 통장이 이미 압류되었다면 ${h.a('apryu', '압류금지 금액 계산')}도 함께 확인하십시오.</p>
 
 <h2>파산과 회생, 신용회복위원회 중 어디로 갈까</h2>
-<p>꾸준한 소득이 있어 생계비를 빼고도 매달 갚을 돈이 남는다면 법원은 파산보다 ${h.a('chaemu-jojeong', '개인회생 변제금')}을 먼저 검토하라고 볼 수 있습니다. 금융회사 빚만 있고 연체가 길지 않다면 법원 밖의 ${h.a('sinyong-hoebok', '신용회복위원회 채무조정')}이나 ${h.a('wokeuaut', '개인워크아웃')}이 더 빠를 수 있습니다. 아래 계산기로 생계비를 빼고 남는 돈이 있는지 먼저 확인해 보십시오.</p>
-<!--mini:hoesaeng-->
+<p>꾸준한 소득이 있어 생계비를 빼고도 매달 갚을 돈이 남는다면 법원은 파산보다 ${h.a('chaemu-jojeong', '개인회생 변제금')}을 먼저 검토하라고 볼 수 있습니다. 금융회사 빚만 있고 연체가 길지 않다면 법원 밖의 ${h.a('sinyong-hoebok', '신용회복위원회 채무조정')}이나 ${h.a('wokeuaut', '개인워크아웃')}이 더 빠를 수 있습니다. 생계비를 빼고 남는 돈이 있는지 먼저 확인해 보십시오.</p>
+<p><a data-lien-outil href="/ko/chaemu-jojeong/" class="font-semibold text-accent-700 underline">생계비를 빼고 남는 돈 계산하기 (개인회생 변제금 계산기) →</a></p>
 
 <h2>신청 방법</h2>
 <ol>
@@ -128,8 +128,8 @@ ${h.table(['Creditors', 'Bankruptcy service fee', 'Discharge service fee', 'Stam
 <p>A bankruptcy declaration bars you from jobs and licences whose own statutes list it as a disqualification, such as lawyer or public official. Final discharge restores your status and lifts those bars (art. 574). Bankruptcy is not written in your family register or resident registration. After a discharge petition, once the bankruptcy case ends, creditors cannot start new enforcement or provisional seizure until the discharge ruling is final, and existing seizures are suspended (art. 557). If your salary or bank account is already seized, see ${h.a('apryu', 'how much of it is protected from seizure')}.</p>
 
 <h2>Bankruptcy, rehabilitation or the credit recovery service?</h2>
-<p>If you have a steady income that leaves something after living costs, the court may expect you to try ${h.a('chaemu-jojeong', 'individual rehabilitation repayments')} rather than bankruptcy. If your debts are all owed to financial companies and are not long overdue, an out-of-court route such as ${h.a('sinyong-hoebok', 'a Credit Counseling and Recovery Service programme')} or a ${h.a('wokeuaut', 'personal workout')} can be faster. The calculator below shows whether anything is left after the court's living allowance.</p>
-<!--mini:hoesaeng-->
+<p>If you have a steady income that leaves something after living costs, the court may expect you to try ${h.a('chaemu-jojeong', 'individual rehabilitation repayments')} rather than bankruptcy. If your debts are all owed to financial companies and are not long overdue, an out-of-court route such as ${h.a('sinyong-hoebok', 'a Credit Counseling and Recovery Service programme')} or a ${h.a('wokeuaut', 'personal workout')} can be faster.</p>
+<p><a data-lien-outil href="/en/debt-adjustment/" class="font-semibold text-accent-700 underline">Check what is left after living costs (rehabilitation calculator) →</a></p>
 
 <h2>How to file for personal bankruptcy in Korea</h2>
 <ol>

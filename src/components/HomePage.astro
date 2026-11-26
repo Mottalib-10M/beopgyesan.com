@@ -52,7 +52,7 @@ const PAPIERS: Array<[string, string, string, string]> = ko ? [
   <header class="heros">
     <h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base sm:text-lg">{typeof x.intro === 'function' ? x.intro(H) : x.intro}</p>
-    {SITUATIONS.map(([titre, liens]) => <p class="mt-2 flex flex-wrap items-center gap-2 text-base" aria-label={titre}><span class="text-sm font-semibold">{titre}:</span>{liens.map(([id, k, e]) => <a href={href(id)} class="rounded-full border border-white/70 px-3 py-1 font-semibold text-white no-underline">{ko ? k : e}</a>)}</p>)}
+    {SITUATIONS.map(([titre, liens]) => <p class="mt-2 lg:mt-1 flex flex-wrap items-center gap-2 text-base" aria-label={titre}><span class="text-sm font-semibold">{titre}:</span>{liens.map(([id, k, e]) => <a href={href(id)} class="rounded-full border border-white/70 px-3 py-1 font-semibold text-white no-underline">{ko ? k : e}</a>)}</p>)}
   </header>
   <div id="outil" data-outil class="carte-outil mb-6">
     <MiniSim client:load kind={x.mini} lang={lang} idPrefix="accueil" />

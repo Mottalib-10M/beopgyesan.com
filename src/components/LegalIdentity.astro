@@ -19,6 +19,17 @@ const LABELS: Record<string, { entity: string; address: string; city: string; ho
   nb: { entity: 'Navn mangler', address: 'Adresse mangler', city: 'Sted mangler', hosting: 'Nettvert mangler' },
   da: { entity: 'Navn mangler', address: 'Adresse mangler', city: 'By mangler', hosting: 'Webhotel mangler' },
   sv: { entity: 'Namn saknas', address: 'Adress saknas', city: 'Ort saknas', hosting: 'Webbvärd saknas' },
+  // 2026-11-26 (audit, point 14) : les 19 langues de libelles-trame (tests/trame-2026-11-26.test.ts).
+  it: { entity: 'Ragione sociale da completare', address: 'Indirizzo da completare', city: 'Città da completare', hosting: 'Hosting da completare' },
+  pl: { entity: 'Brak nazwy firmy', address: 'Brak adresu', city: 'Brak miejscowości', hosting: 'Brak dostawcy hostingu' },
+  fi: { entity: 'Nimi puuttuu', address: 'Osoite puuttuu', city: 'Paikkakunta puuttuu', hosting: 'Palveluntarjoaja puuttuu' },
+  tr: { entity: 'Ticari unvan eksik', address: 'Adres eksik', city: 'Şehir eksik', hosting: 'Barındırma sağlayıcısı eksik' },
+  id: { entity: 'Nama badan usaha belum diisi', address: 'Alamat belum diisi', city: 'Kota belum diisi', hosting: 'Penyedia hosting belum diisi' },
+  el: { entity: 'Λείπει η επωνυμία', address: 'Λείπει η διεύθυνση', city: 'Λείπει η πόλη', hosting: 'Λείπει ο πάροχος φιλοξενίας' },
+  zh: { entity: '待补充：公司名称', address: '待补充：地址', city: '待补充：城市', hosting: '待补充：托管服务商' },
+  ja: { entity: '要記入：法人名', address: '要記入：住所', city: '要記入：市区町村', hosting: '要記入：ホスティング事業者' },
+  ar: { entity: 'الاسم القانوني غير مكتمل', address: 'العنوان غير مكتمل', city: 'المدينة غير مكتملة', hosting: 'مزود الاستضافة غير مكتمل' },
+  ko: { entity: '상호 입력 필요', address: '주소 입력 필요', city: '도시 입력 필요', hosting: '호스팅 업체 입력 필요' },
 };
 const L = LABELS[lang] ?? LABELS.fr;
 const MARK = 'rounded bg-amber-100 px-1 font-semibold text-amber-900';

@@ -1654,5 +1654,16 @@
    "businessFrom": "2020-04",
    "businessTo": "2025-06"
   }
+ },
+ "exemple": {
+  "_regle": "Personnage d'exemple du site (2026-11-26, MASTERFACTORY §9.3) : une personne à qui l'on doit 2 000만 원 et qui touche 300만 원 par mois. Les outils dont le sujet est autre (amende, 전세, 사기…) gardent un exemple propre au sujet, et la mention d'exemple le dit.",
+  "description": {
+   "ko": "예: 받을 돈 2,000만 원, 월급 300만 원인 사람",
+   "en": "Example for a person owed ₩20 million who earns ₩3 million a month"
+  },
+  "valeurs": {
+   "soga": 20000000,
+   "salaire": 3000000
+  }
  }
 }

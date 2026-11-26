@@ -58,10 +58,12 @@ describe('2. Quiz : premier passage lisible', () => {
 
 describe('3. un écart garde son signe', () => {
   it('formatEcart : + pour une hausse, signe moins pour une baisse, rien pour zéro', () => {
-    expect(formatEcart(120)).toMatch(/^\+/);
-    expect(formatEcart(-35)).toMatch(/^[-−]/);
+    // 2026-11-26 : le signe est là, à la place que lui donne la locale (« +$120 » en anglais, « € +120 » en
+    // néerlandais) ; une seule règle, celle de la locale (plus de « signe en tête » contre « € +120 »).
+    expect(formatEcart(120)).toMatch(/\+/);
+    expect(formatEcart(-35)).toMatch(/[-−]/);
     expect(formatEcart(0)).not.toMatch(/[+\-−]/);
-    expect(formatEcart(-1.5, 1, false)).toMatch(/^[-−]1/);
+    expect(formatEcart(-1.5, 1, false)).toMatch(/[-−]\s?1/);
   });
   it('formatMoney garde aussi le signe d’un montant négatif', () => {
     expect(formatMoney(-35)).toMatch(/[-−]/);

@@ -3,9 +3,11 @@ import { formatNumber, nombreBrut, parseLocaleNumber } from '../../lib/format';
 
 interface Props { id: string; label: string; value: number; onChange: (v: number) => void; unit?: string; min?: number; max?: number; help?: string; className?: string; decimals?: number;
   /** Langue de la page (2026-11-25) : « 2,430 » en anglais, « 2.430 » en néerlandais, à l'affichage comme à la lecture. */
-  lang?: string }
+  lang?: string;
+  /** 2026-11-26 : `groupe={false}` pour une année ou un code (« 2026 », pas « 2,026 »). */
+  groupe?: boolean }
 
-export default function NumberField({ id, label, value, onChange, unit = '', min = 0, max = 10_000_000, help, className = '', decimals = 0, lang }: Props) {
+export default function NumberField({ id, label, value, onChange, unit = '', min = 0, max = 10_000_000, help, className = '', decimals = 0, lang, groupe = true }: Props) {
   const [focused, setFocused] = useState(false);
   const [raw, setRaw] = useState('');
   const [over, setOver] = useState(false);
@@ -15,7 +17,7 @@ export default function NumberField({ id, label, value, onChange, unit = '', min
   const selectPending = useRef(false);
   const guardMouseUp = useRef(false);
   useLayoutEffect(() => { if (selectPending.current) { selectPending.current = false; input.current?.select(); } });
-  const display = focused ? raw : (value === 0 ? '' : formatNumber(value, Number.isInteger(value) ? 0 : decimals, lang)); // « 6 semaines », pas « 6.0 » (travel-vaccines, 2026-10-24)
+  const display = focused ? raw : (value === 0 ? '' : groupe ? formatNumber(value, Number.isInteger(value) ? 0 : decimals, lang) : nombreBrut(value, lang)); // « 6 semaines », pas « 6.0 » (travel-vaccines, 2026-10-24)
   const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     const filtered = e.target.value.replace(/[^0-9.,\s-]/g, '');
     setRaw(filtered);

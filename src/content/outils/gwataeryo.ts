@@ -75,7 +75,7 @@ ${h.table(['위반', '장소', '과태료', '기한 안 자진납부', `체납 $
 
 <h2>운전자를 밝히면 범칙금으로 바뀐다</h2>
 <p>도로교통법 제160조 제3항의 과태료는 운전자가 확인되지 않은 경우에 차 소유자에게 부과하는 것입니다. 사전통지서를 받은 뒤 실제 운전자가 경찰서에 출석해 위반을 인정하면 그 운전자에게 범칙금과 벌점이 부과되고 과태료는 나오지 않습니다. 돈은 조금 덜 내지만 벌점이 쌓여 면허정지로 이어질 수 있으므로, 벌점이 이미 많은 운전자라면 과태료가 나을 수 있습니다.</p>
-<!--mini:beomchik-->
+<p><a data-lien-outil href="/ko/beomchikgeum/" class="font-semibold text-accent-700 underline">운전자가 범칙금으로 낼 때의 금액과 벌점 계산하기 →</a></p>
 
 <h2>이의제기와 납부 방법</h2>
 <p>위반 사실이 없거나 차를 도난당한 경우처럼 부과가 부당하다면 의견제출 기한 안에 사진 등 자료를 붙여 의견을 낼 수 있습니다. 정식 부과 뒤에는 질서위반행위규제법 제20조가 정한 기간(고지서에 적혀 있습니다) 안에 이의제기를 할 수 있고, 이의제기가 들어가면 부과 처분은 효력을 잃고 법원의 과태료 재판으로 넘어갑니다. 재판 결과에 따라 금액이 같거나 달라질 수 있으며 감경 혜택은 받을 수 없습니다.</p>
@@ -137,7 +137,7 @@ ${h.table(['Offence', 'Place', 'Fine', 'Paid early', `Month ${MONTHS} overdue`, 
 
 <h2>Naming the driver turns the fine into a ticket</h2>
 <p>The owner is charged under article 160(3) of the Road Traffic Act only when the driver is not identified. If the real driver goes to the police station after the advance notice and admits the offence, that driver receives a ticket and points instead, and the owner's fine is dropped. The ticket is cheaper, but points add up towards a suspension, so a driver who already has points may prefer to leave it as a camera fine.</p>
-<!--mini:beomchik-->
+<p><a data-lien-outil href="/en/traffic-ticket/" class="font-semibold text-accent-700 underline">Work out the ticket and points if the driver is named →</a></p>
 
 <h2>Objecting and paying</h2>
 <p>If you did not commit the offence, or the car had been stolen, send your comments with evidence before the advance-notice deadline. After the fine is formally imposed, you can file a written objection within the period set by article 20 of the Act, which is printed on the notice. An objection cancels the fine and sends the case to a court, which sets the amount again; the early-payment discount is then lost.</p>

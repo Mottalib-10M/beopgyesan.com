@@ -1,0 +1,24 @@
+=== check-premier-ecran
+✗ /ko/
+   - ordinateur : premier champ à 465 px (limite 461)
+check-premier-ecran : 1 page(s) fautive(s) sur 52 page(s) à simulateur (56 pages lues)
+rc=0
+=== check-layout
+check-layout: 56 pages × 4 largeurs, 4 défaut(s)
+  [menu 1024] en-tête trop plein : 261 px de trop dans la barre du menu — intitulés plus courts, moins d'entrées, ou menu ☰ jusqu'à 1 280 px (xl)
+  [menu 1100] en-tête trop plein : 185 px de trop dans la barre du menu — intitulés plus courts, moins d'entrées, ou menu ☰ jusqu'à 1 280 px (xl)
+  [menu 1280] en-tête trop plein : 61 px de trop dans la barre du menu — intitulés plus courts, moins d'entrées, ou menu ☰ jusqu'à 1 280 px (xl)
+  [menu 1440] en-tête trop plein : 61 px de trop dans la barre du menu — intitulés plus courts, moins d'entrées, ou menu ☰ jusqu'à 1 280 px (xl)
+rc=0
+=== check-url-propre
+check-url-propre: 56 page(s) du sitemap, 0 défaut(s)
+rc=0
+=== check-nombres
+  40 page(s), 0 champ(s) mal formaté(s)
+rc=0
+=== check-contraste
+check-contraste: 56 page(s), 0 texte(s) sous le seuil
+rc=0
+=== check-saisie
+check-saisie: 20 page(s) à calculateur, 0 défaut(s)
+rc=0

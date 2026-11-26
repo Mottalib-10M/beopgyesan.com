@@ -3,6 +3,7 @@ import { meneParSimu } from '../lib/mene-par-simu';
 import { LANG_TAGS as __LT } from '../data/site-config';
 import { displayDate } from '../lib/format';
 import PageLayout from '../layouts/PageLayout.astro';
+import Fond from './Fond.astro';
 import { route, type Locale } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, type FAQItem } from '../lib/seo';
@@ -26,5 +27,8 @@ const dateEnHaut = !meneParSimu(`${intro ?? ''} ${resume ?? ''}`, corpsRendu);
         que les moteurs traitent comme un ornement et que check-seo retire. */}
     {resume && <p class="mb-6 text-navy-700">{resume}</p>}
     <div class="prose prose-slate max-w-none"><slot /></div>
+    {/* 2026-11-26 (§5) : à l'écran le titre, la réponse (`resume`), l'outil et l'étape suivante (slot par défaut) ;
+         le texte de fond (slot « fond ») est replié par défaut, unique et indexé. */}
+    {Astro.slots.has('fond') && <Fond lang={lang}><slot name="fond" /></Fond>}
   </article>
 </PageLayout>

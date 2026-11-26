@@ -6,15 +6,25 @@
  * doit trouver le bloc de 120 mots dans les premiers 30 % de la page (§21). Le lien dit ce qu'il fait,
  * dans la langue de la page (« Lire tout le paragraphe », « Show the whole paragraph ») : « Read more »
  * faisait croire à une autre page. Styles .clamp-* dans global.css (contrôlés par check-premier-ecran).
+ * 2026-11-26 (audit de la factory) : `text` peut porter du HTML (liens, <strong>, plusieurs <p>) : il était échappé et les
+ * balises s'affichaient (« <p> » visibles sur steuernselbststaendige.de). Les <p> deviennent des espaces, le reste est
+ * rendu tel quel ; un texte sans balise est échappé. Lien « Read the rest of this answer » : « Show the whole
+ * paragraph » était lu comme du texte caché « pour Google ».
  */
 import { replier } from '../lib/clamp';
 import { libellesTrame } from '../lib/libelles-trame';
 interface Props { text: string; id: string; lang?: string; sentences?: number; label?: string; class?: string }
 const { text, id, lang = 'en', sentences = 2, label, class: cls = '' } = Astro.props;
-const { tete, suite } = replier(text, { phrases: sentences });
+// Texte brut : échappé ; HTML : les <p> deviennent des espaces (un seul <p> à la sortie), le reste est gardé.
+const html = /<[a-z/][^>]*>/i.test(text);
+const brut = html ? text.replace(/<\/?p\b[^>]*>/gi, ' ').replace(/\s+/g, ' ').trim() : text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const coupe = replier(brut, { phrases: sentences });
+// Coupure au milieu d'une balise (« <a …>Art. 5. Voir</a> ») : rien n'est replié plutôt qu'un HTML cassé.
+const ouvert = (t: string) => (t.match(/<(a|strong|em|b|i|span|abbr)\b/gi) ?? []).length !== (t.match(/<\/(a|strong|em|b|i|span|abbr)>/gi) ?? []).length;
+const { tete, suite } = html && ouvert(coupe.tete) ? { tete: brut, suite: '' } : coupe;
 ---
 <div class={`clamp ${cls}`}>
   {suite && <input type="checkbox" id={id} class="clamp-toggle" />}
-  <p class="text-navy-800">{tete}{suite && <span class="clamp-rest"> {suite}</span>}</p>
+  <p class="text-navy-800"><Fragment set:html={tete} />{suite && <span class="clamp-rest"> <Fragment set:html={suite} /></span>}</p>
   {suite && <label for={id} class="clamp-more">{label ?? libellesTrame(lang).lireTout} ▾</label>}
 </div>

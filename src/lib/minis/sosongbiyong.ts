@@ -10,7 +10,7 @@ export default (l: L) => ({
   cta: '',
   exemple: (v: Record<string, number>) => T(l, `예시: 받을 돈 ${num(v.soga / 10000, l)}만 원, 당사자 ${num(v.parties, l)}명, 종이 서류`, `Example for a ₩${num(v.soga, l)} claim, ${num(v.parties, l)} parties, paper filing`),
   inputs: [
-    { id: 'soga', label: T(l, '받을 돈 (빌려준 돈·못 받은 돈 = 소가)', 'Amount claimed'), def: 20_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '2,000만 원은 예시입니다. 내 금액으로 바꾸세요', 'The figure shown is an example: enter your own') },
+    { id: 'soga', label: T(l, '받을 돈 (빌려준 돈·못 받은 돈 = 소가)', 'Amount claimed'), def: P.exemple.valeurs.soga, unit: U(l), max: 10_000_000_000, help: T(l, '2,000만 원은 예시입니다. 내 금액으로 바꾸세요', 'The figure shown is an example: enter your own') },
     { id: 'etape', label: T(l, '지금 상황은?', 'Where are you?'), def: 0, options: [
       { value: '0', label: T(l, '상대가 빚을 인정할 것 같다 (차용증·이체 내역·카톡 있음)', 'Debtor will not dispute it') },
       { value: '1', label: T(l, '상대가 "안 빌렸다"고 다툴 것 같다', 'Debtor will dispute it') },
