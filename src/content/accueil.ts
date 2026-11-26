@@ -71,7 +71,7 @@ ${h.table(['절차', '회분 (당사자 1명당)', '2명일 때 송달료'], ([
 <p>소가가 ${h.man(C.smallClaimsMax)} 이하인 돈 청구는 소액사건입니다(${h.src('soaek', '소액사건심판규칙 제1조의2')}). 소액사건은 첫 변론기일에 끝나는 경우가 많고, 판결 이유를 생략할 수 있으며, 송달료 회분도 적습니다. 소가가 ${h.man(C.singleJudgeMax)}을 넘으면 판사 세 명이 심리하는 합의부 사건이 됩니다(${h.src('samul2', '사물관할 규칙 제2조')}). 그 사이는 판사 한 명이 맡는 단독 사건입니다. 계산기는 소가를 보고 이 구분을 스스로 고릅니다.</p>
 
 <h2>소송, 지급명령, 조정: 같은 ${h.man(v.soga)}을 받는 세 가지 길</h2>
-<p>상대방이 돈을 갚을 의무를 다투지 않을 것 같다면 지급명령이 가장 싸고 빠릅니다. 법원은 변론 없이 서류만 보고 명령을 내리고(${h.src('minso462', '민사소송법 제462조')}), 채무자가 정본을 받고 2주 안에 이의하지 않으면 확정판결과 같은 효력이 생깁니다. 이의가 들어오면 소송으로 넘어가고, 그때 소장 인지액과의 차액을 더 냅니다.</p>
+<p>상대방이 돈을 갚을 의무를 다투지 않을 것 같다면 지급명령이 소송보다 싸고 빠릅니다. 법원은 변론 없이 서류만 보고 명령을 내리고(${h.src('minso462', '민사소송법 제462조')}), 채무자가 정본을 받고 2주 안에 이의하지 않으면 확정판결과 같은 효력이 생깁니다. 이의가 들어오면 소송으로 넘어가고, 그때 소장 인지액과의 차액을 더 냅니다.</p>
 ${h.table(['절차', '인지대', '송달료 (2명)', '합계'], [
   ['소송 (1심)', h.won(v.s.inji), h.won(v.s.songdal), h.won(v.s.total)],
   ['지급명령', h.won(v.j.inji), h.won(v.j.songdal), h.won(v.j.total)],
@@ -160,7 +160,7 @@ ${h.table(['Procedure', 'Rounds per party', 'Fee for 2 parties'], ([
 <p>A money claim of ${h.won(C.smallClaimsMax)} or less is a small claim (${h.src('soaek', 'Small Claims Rules, art. 1-2')}). Small claims often end at the first hearing, the judgment may omit its reasons, and fewer service rounds are charged. Above ${h.won(C.singleJudgeMax)}, a panel of three judges hears the case (${h.src('samul2', 'subject-matter jurisdiction rules, art. 2')}). Between the two, one judge sits alone. The calculator picks the right category from the amount you enter.</p>
 
 <h2>Lawsuit, payment order or conciliation for the same ${h.won(v.soga)}</h2>
-<p>If the other side is unlikely to dispute that it owes the money, a payment order is the cheapest and fastest route. The court decides on the papers, without a hearing (${h.src('minso462', 'Civil Procedure Act, art. 462')}). If the debtor does not object within two weeks of receiving it, the order has the same force as a final judgment. If the debtor objects, the case becomes an ordinary lawsuit and you top up the stamp to the full complaint rate.</p>
+<p>If the other side is unlikely to dispute that it owes the money, a payment order is cheaper and faster than a lawsuit. The court decides on the papers, without a hearing (${h.src('minso462', 'Civil Procedure Act, art. 462')}). If the debtor does not object within two weeks of receiving it, the order has the same force as a final judgment. If the debtor objects, the case becomes an ordinary lawsuit and you top up the stamp to the full complaint rate.</p>
 ${h.table(['Route', 'Stamp duty', 'Service fees (2 parties)', 'Total'], [
   ['Lawsuit (first instance)', h.won(v.s.inji), h.won(v.s.songdal), h.won(v.s.total)],
   ['Payment order', h.won(v.j.inji), h.won(v.j.songdal), h.won(v.j.total)],

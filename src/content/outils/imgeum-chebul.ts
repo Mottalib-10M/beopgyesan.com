@@ -161,7 +161,7 @@ ${h.table(['Age when leaving', 'Monthly cap (wages and severance)'], D.ageCaps.m
 <li><strong>Keep evidence:</strong> contract, payslips, bank statements, clock-in records and work chats. A missing contract is not fatal if other records show you worked there.</li>
 <li><strong>File a complaint:</strong> online on the ministry's labour portal or at the local labour office for your workplace. It is free, and the inspector summons the employer and orders payment.</li>
 <li><strong>Get the certificate:</strong> if the employer still refuses, ask for the arrears certificate. It opens the simplified substitute payment and free legal representation from the Korea Legal Aid Corporation (대한법률구조공단).</li>
-<li><strong>Go to court:</strong> if the employer does not deny the debt, a ${h.a('jigeup-myeongnyeong', 'payment order')} is the cheapest route; if it does, a ${h.a('minsa-sosong', 'civil lawsuit')}. With a judgment you can garnish the employer's bank accounts or receivables.</li>
+<li><strong>Go to court:</strong> if the employer does not deny the debt, a ${h.a('jigeup-myeongnyeong', 'payment order')} is cheaper than a lawsuit; if it does, a ${h.a('minsa-sosong', 'civil lawsuit')}. With a judgment you can garnish the employer's bank accounts or receivables.</li>
 </ol>
 <p>Failing to pay wages is also a criminal offence (article 109), but a conviction does not put money in your account, so run the payment order or substitute payment claim alongside any criminal case. Wage claims are subject to a limitation period (article 49), so do not wait long after leaving.</p>
 
