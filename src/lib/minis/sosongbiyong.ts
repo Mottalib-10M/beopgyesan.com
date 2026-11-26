@@ -12,11 +12,11 @@ export default (l: L) => ({
   inputs: [
     { id: 'soga', label: T(l, '받을 돈 (빌려준 돈·못 받은 돈 = 소가)', 'Amount claimed'), def: 20_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '2,000만 원은 예시입니다. 내 금액으로 바꾸세요', 'The figure shown is an example: enter your own') },
     { id: 'etape', label: T(l, '지금 상황은?', 'Where are you?'), def: 0, options: [
-      { value: '0', label: T(l, '상대가 빚을 인정할 것 같다 (차용증·이체 내역·카톡 있음)', 'The debtor will not dispute it (IOU, transfers, messages)') },
-      { value: '1', label: T(l, '상대가 "안 빌렸다"고 다툴 것 같다', 'The debtor will dispute it') },
-      { value: '2', label: T(l, '법원에서 만나 대화로 풀고 싶다', 'I want to settle it through the court') },
-      { value: '3', label: T(l, '첫 재판(1심)에서 져서 항소하려 한다', 'I lost at first instance and want to appeal') },
-      { value: '4', label: T(l, '항소심(2심)에서 져서 대법원에 상고하려 한다', 'I lost on appeal and want to go to the Supreme Court') }] },
+      { value: '0', label: T(l, '상대가 빚을 인정할 것 같다 (차용증·이체 내역·카톡 있음)', 'Debtor will not dispute it') },
+      { value: '1', label: T(l, '상대가 "안 빌렸다"고 다툴 것 같다', 'Debtor will dispute it') },
+      { value: '2', label: T(l, '법원에서 만나 대화로 풀고 싶다', 'Settle it through the court') },
+      { value: '3', label: T(l, '첫 재판(1심)에서 져서 항소하려 한다', 'Appeal a first ruling') },
+      { value: '4', label: T(l, '항소심(2심)에서 져서 대법원에 상고하려 한다', 'Supreme Court appeal') }] },
     { id: 'parties', label: T(l, '사람 수 (나 + 상대방)', 'Number of parties (both sides)'), def: 2, max: 50, avance: true },
     { id: 'efile', label: T(l, '인터넷(전자소송)으로 내나요? 공동인증서로 집에서 내면 인지대 10% 할인', 'Filing online (e-court)? 10% off the stamp'), def: 0, options: yesNo(l), avance: true, help: T(l, "잘 모르면 '아니요' 그대로 두세요", 'If unsure, leave it on no') },
   ],
