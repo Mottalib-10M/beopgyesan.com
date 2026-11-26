@@ -1,7 +1,7 @@
 import { P } from '../engine/params';
 import * as M from '../engine/index';
 import { BUILD_TODAY } from '../today';
-import { T, won, num, date, U, type L } from './_kit';
+import { T, won, num, date, U, type L, champsDate } from './_kit';
 import type { MiniSpec } from '../mini-types';
 
 /** 부당해고 구제신청 : date limite (근로기준법 제28조 ②), recevabilité (5인 이상, 제11조), et salaire perdu
@@ -14,9 +14,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `예: 직원 ${num(v.n, l)}명 회사에서 월급 ${won(v.salaire, l)}을 받다 ${date(M.isoDe(v.a, v.m, v.j), l)} 해고된 사람`,
     `Example for a worker on ${won(v.salaire, l)} a month, dismissed on ${date(M.isoDe(v.a, v.m, v.j), l)} by a firm of ${num(v.n, l)}`),
   inputs: [
-    { id: 'a', label: T(l, '해고일: 연', 'Dismissal date: year'), def: 2026, max: 2100, help: T(l, '해고 통지서에 적힌 해고 날짜입니다.', 'The date written on the dismissal notice.') },
-    { id: 'm', label: T(l, '월', 'Month'), def: 10, max: 12 },
-    { id: 'j', label: T(l, '일', 'Day'), def: 15, max: 31 },
+    ...champsDate(l, T(l, '해고일', 'Dismissal date'), [2026, 10, 15], T(l, '해고 통지서에 적힌 해고 날짜입니다.', 'The date written on the dismissal notice.')),
     { id: 'n', label: T(l, '상시 근로자 수', 'Regular employees at the workplace'), def: 12, max: 1_000_000, unit: T(l, '명', 'people'),
       help: T(l, '아르바이트·단시간 근로자도 포함한 평균 인원입니다.', 'Average headcount, part-timers included.') },
     { id: 'salaire', label: T(l, '세전 월급', 'Gross monthly pay'), def: 3_000_000, unit: U(l), max: 1_000_000_000 },

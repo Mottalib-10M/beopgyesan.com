@@ -1,4 +1,15 @@
-# beopgyesan.com — rapport de construction (EN PAUSE, non validé)
+# beopgyesan.com — rapport de construction
+
+## État au 2026-11-26 (portage de la trame 2026-11-25, tour 6 en cours)
+- Trame portée (commits c13337f et 9419d25) : mini-etat, MentionExemple, NumberField, Toggle, Sources, scripts de contrôle, tests trame copiés ; libelles-trame, mini-types, format (formatWon/formatMan gardés), MiniSim (couleurs du site gardées), MiniSimAutonome, BaseLayout (charte gardée, `sub`, `navChoix`, `details name="menu"`) fusionnés. Libellés ko du repli gardés (« ▸ 더 입력하기 », « 현재 입력값 »).
+- Menu par situation : 5 rubriques (« 빚을 갚기 어려워요 », « 돈을 받거나 지켜야 해요 », « 고소하거나 고소당했어요 », « 교통 벌금·사고 », « 해고됐거나 월급을 못 받았어요 »), chacune avec une ligne `sub`. Pas de choix de pays/État (site d'un seul pays).
+- 임금체불 : la date (연/월/일) remplace le nombre de jours ; jours comptés jusqu'à aujourd'hui (Séoul). Lignes secondaires en « 자세히 ».
+- 1심 : glosé « 첫 재판(1심) » dans les calculateurs et à la première occurrence des pages.
+- 범칙금 au-delà de 80 km/h : ce n'est pas un 범칙행위. 80-100 km/h : 30만 원 이하 벌금 ou 구류 (도로교통법 제154조 제9호) ; > 100 km/h : 100만 원 이하 (제153조 제2항 제2호) ; 3 fois > 100 km/h : 1 an de prison ou 500만 원 (제151조의2). Montant de 범칙금 retiré du tableau et du calculateur (params `traffic.criminalSpeed`, source `doro154`). Sources : texte des articles (korea.legal, à jour au 2025-04-01) et korea.kr (정책브리핑, 2020-12-10) ; law.go.kr indisponible pendant la vérification : à relire sur law.go.kr.
+- Calculateurs secondaires des pages : `client:load` au lieu de `client:visible` (check-saisie : une saisie avant hydratation était écrasée).
+- Non vérifié : points (벌점) en zone école au-delà de 80 km/h (params : 120, peut-être 160/200 si le doublement du 별표28 s'applique).
+
+## Historique (2026-11-25, pause)
 
 État au 2026-11-25, fin de session. Pause demandée par le coordinateur : une refonte de la trame doit être portée dans ce site avant tout nouveau tour.
 

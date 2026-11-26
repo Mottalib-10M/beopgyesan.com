@@ -1,6 +1,6 @@
 import { P } from '../engine/params';
 import * as M from '../engine/index';
-import { T, man, num, date, type L } from './_kit';
+import { T, man, num, date, type L, champsDate } from './_kit';
 import type { MiniSpec } from '../mini-types';
 
 /** 고소장 : selon l'infraction et la date des faits, fin du 공소시효 (형사소송법 제249조), délai de plainte
@@ -32,9 +32,7 @@ export default (l: L): MiniSpec => {
   inputs: [
     { id: 'inf', label: T(l, '범죄 종류', 'Offence'), def: M.OFFENCES.indexOf('fraud'),
       options: M.OFFENCES.map((id, i) => ({ value: String(i), label: N[id] })) },
-    { id: 'a', label: T(l, '범죄가 있었던 날: 연도', 'Date of the offence: year'), def: 2026, max: 2100 },
-    { id: 'm', label: T(l, '월', 'Month'), def: 6, max: 12 },
-    { id: 'j', label: T(l, '일', 'Day'), def: 15, max: 31 },
+    ...champsDate(l, T(l, '범죄가 있었던 날', 'Date of the offence'), [2026, 6, 15]),
     { id: 'delai', label: T(l, '범인을 알게 된 날까지 걸린 기간', 'Days until you knew who did it'), def: 0, unit: T(l, '일', 'days'), max: 3650,
       help: T(l, '친고죄(모욕)만 이 날부터 고소기간을 셉니다', 'Only for complaint-only offences (insult)'),
       showIf: (v) => !!M.offence(M.OFFENCES[v.inf] ?? 'fraud').complaintOnly },

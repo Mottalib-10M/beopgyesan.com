@@ -1,6 +1,6 @@
 import { P } from '../engine/params';
 import * as M from '../engine/index';
-import { T, num, date, type L } from './_kit';
+import { T, num, date, type L, champsDate } from './_kit';
 import type { MiniSpec } from '../mini-types';
 
 /** 모욕죄 (친고죄) : dernier jour pour porter plainte (형사소송법 제230조) et fin du 공소시효 (제249조). */
@@ -9,9 +9,7 @@ export default (l: L): MiniSpec => ({
   cta: '',
   exemple: T(l, '예: 2026년 9월 10일 게임 채팅에서 욕설을 듣고 그날 상대 아이디를 확인한 경우', 'Example for abuse in a game chat on 10 September 2026, with the user ID known the same day'),
   inputs: [
-    { id: 'a', label: T(l, '모욕을 당한 날: 연도', 'Date of the insult: year'), def: 2026, max: 2100 },
-    { id: 'm', label: T(l, '월', 'Month'), def: 9, max: 12 },
-    { id: 'j', label: T(l, '일', 'Day'), def: 10, max: 31 },
+    ...champsDate(l, T(l, '모욕을 당한 날', 'Date of the insult'), [2026, 9, 10]),
     { id: 'delai', label: T(l, '가해자가 누구인지 안 날까지 걸린 기간', 'Days until you knew who did it'), def: 0, unit: T(l, '일', 'days'), max: 3650,
       help: T(l, '닉네임만 알고 실제 사람을 모르면, 신원을 알게 된 날까지의 일수', 'If you only had a nickname, count the days until you learned who the person is'), avance: true },
   ],

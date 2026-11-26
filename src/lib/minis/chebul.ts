@@ -1,6 +1,6 @@
 import * as M from '../engine/index';
 import { P } from '../engine/params';
-import { T, won, man, num, pct, date, U, type L } from './_kit';
+import { T, won, man, num, pct, date, U, type L, champsDate } from './_kit';
 import { BUILD_TODAY } from '../today';
 
 /** Jours écoulés depuis la date saisie jusqu'à aujourd'hui (Séoul), jamais négatifs. */
@@ -19,9 +19,7 @@ export default (l: L) => ({
       { value: '1', label: T(l, '아직 다니고 있습니다', 'I still work there') }] },
     { id: 'montant', label: T(l, '못 받은 임금', 'Unpaid wages'), def: 6_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '급여명세서나 통장 입금 내역의 차액', 'The gap between your payslips and what reached your bank account') },
     // Date en trois champs, comme sur la page 부당해고 (testeurs du tour 4 : compter les jours à la main rebutait).
-    { id: 'a', label: T(l, '퇴직한 날 (재직 중이면 못 받은 월급날): 연', 'Date you left (or the missed payday): year'), def: 2026, max: 2100, help: T(l, '날짜만 넣으면 지난 날수는 자동으로 셉니다.', 'Enter the date; the days are counted for you.') },
-    { id: 'm', label: T(l, '월', 'Month'), def: 7, max: 12 },
-    { id: 'j', label: T(l, '일', 'Day'), def: 29, max: 31 },
+    ...champsDate(l, T(l, '퇴직한 날 (재직 중이면 못 받은 월급날)', 'Date you left (or the missed payday)'), [2026, 7, 29], T(l, '날짜만 넣으면 지난 날수는 자동으로 셉니다.', 'Enter the date; the days are counted for you.')),
     { id: 'severance', label: T(l, '못 받은 퇴직금 (없으면 0)', 'Unpaid severance pay (0 if none)'), def: 0, unit: U(l), max: 10_000_000_000, showIf: (v: Record<string, number>) => v.statut !== 1, help: T(l, '퇴직금 대상이면 못 받은 퇴직금도 넣습니다', 'Add unpaid severance if you were entitled to it') },
   ],
   run: (v: Record<string, number>) => {

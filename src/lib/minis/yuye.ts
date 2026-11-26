@@ -1,6 +1,6 @@
 import { P } from '../engine/params';
 import * as M from '../engine/index';
-import { T, num, date, type L } from './_kit';
+import { T, num, date, type L, champsDate } from './_kit';
 import type { MiniSpec } from '../mini-types';
 
 /** 집행유예 (형법 제62조) : la peine prononcée permet-elle le sursis, fin du délai d'épreuve,
@@ -18,9 +18,7 @@ export default (l: L): MiniSpec => ({
       help: T(l, '1년 6개월이면 1.5로 적습니다.', 'Write 1.5 for one year and six months.') },
     { id: 'periode', label: T(l, '유예기간', 'Suspension period'), def: 2,
       options: Array.from({ length: S.periodMax - S.periodMin + 1 }, (_, i) => ({ value: String(S.periodMin + i), label: ans(S.periodMin + i, l) })) },
-    { id: 'a', label: T(l, '판결 확정일: 연', 'Judgment final: year'), def: 2026, max: 2100, help: T(l, '선고일이 아니라 상소 기간이 지나 확정된 날입니다.', 'Not the day of sentencing: the day it became final, after the appeal window.') },
-    { id: 'm', label: T(l, '월', 'Month'), def: 3, max: 12 },
-    { id: 'j', label: T(l, '일', 'Day'), def: 10, max: 31 },
+    ...champsDate(l, T(l, '판결 확정일', 'Judgment final'), [2026, 3, 10], T(l, '선고일이 아니라 상소 기간이 지나 확정된 날입니다.', 'Not the day of sentencing: the day it became final, after the appeal window.')),
   ],
   run: ({ peine, periode, a, m, j }) => {
     const s = M.sursis(peine, M.isoDe(a, m, j), periode);
