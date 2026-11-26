@@ -34,8 +34,9 @@ export default (l: L): MiniSpec => {
     if (issue === 0) {
       const back = Math.min(own, cap);
       return {
-        head: [T(l, '이겨도 돌려받지 못하는 내 변호사비 (손해)', 'Your own lawyer fee you do not get back, even after winning'), won(own - back, l)],
+        head: [T(l, '이기면 상대에게서 돌려받는 돈 (법원비용 + 변호사비 한도 + 이자)', 'What the loser repays you (court fees + capped lawyer fee + interest)'), won(c.total + back + it, l)],
         rows: [
+          [T(l, '그래도 내가 떠안는 변호사비 (한도를 넘는 부분)', 'Lawyer fee you still bear (above the cap)'), won(own - back, l)],
           [T(l, '먼저 낸 인지대·송달료 (패소자에게서 회수)', 'Stamp and service fees advanced (recovered)'), won(c.total, l)],
           [T(l, '내 변호사 수임료', 'Your lawyer fee'), won(own, l)],
           [T(l, `돌려받는 변호사비 (한도 ${won(cap, l)}, 낸 금액까지)`, `Lawyer fee recovered (cap ${won(cap, l)}, up to what you paid)`), won(back, l)],

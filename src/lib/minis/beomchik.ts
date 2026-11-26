@@ -31,12 +31,12 @@ export default (l: L): MiniSpec => ({
       const C = Tr.criminalSpeed;
       return {
         head: [T(l, '범칙금 딱지로 끝나지 않습니다: 형사 처벌 대상', 'No ticket: this is a criminal offence'), T(l, `벌금 최대 ${man(crim, l)}`, `Fine up to ${won(crim, l)}`)],
-        alert: T(l, `제한속도보다 시속 ${num(Tr.speedBands[3].upTo, l)}km 넘게 빨리 달리면(지금 고른 경우 포함) 경찰 딱지(범칙금)로 끝나지 않고, 법원이 벌금이나 구류를 정합니다. ${man(crim, l)}은 최대 한도이고, 실제 금액은 법원이 그 안에서 정합니다.`, `More than ${num(Tr.speedBands[3].upTo, l)} km/h over the limit, police cannot issue a ticket: a court sets a fine or short detention.`),
+        alert: T(l, `제한속도보다 시속 ${num(key === 'speedMax' ? Tr.speedBands[4].upTo : Tr.speedBands[3].upTo, l)}km 넘게 빨리 달리면 경찰 딱지(범칙금)로 끝나지 않고, 법원이 벌금이나 구류를 정합니다. ${man(crim, l)}은 최대 한도이고, 실제 금액은 법원이 그 안에서 정합니다.`, `More than ${num(Tr.speedBands[3].upTo, l)} km/h over the limit, police cannot issue a ticket: a court sets a fine or short detention.`),
         rows: [
           [T(l, '처벌', 'Penalty'), T(l, `${man(crim, l)} 이하 벌금 또는 구류 (1일 이상 30일 미만 가두는 형)`, `Fine up to ${won(crim, l)} or detention of 1 to 29 days`)],
           [T(l, '앞으로의 절차', 'What happens next'), T(l, '① 경찰 조사(진술) ② 수사기관이 사건을 법원에 넘김 ③ 법원이 벌금 등을 정해 알림(약식명령 등). 이 금액은 10일 안에 내는 딱지가 아닙니다', '① police interview ② the case goes to court ③ the court sets the fine and notifies you by post. This is not a ticket paid within 10 days')],
           [T(l, '벌점', 'Licence points'), T(l, `${num(a.points, l)}점: 이 위반만으로 면허정지`, `${num(a.points, l)} points: licence suspended for this offence alone`)],
-          ...(key === 'speedMax' ? [[T(l, `${num(C.repeatTimes, l)}번 이상 걸리면`, `Caught ${num(C.repeatTimes, l)} times or more`), T(l, `${num(C.repeatPrisonYears, l)}년 이하 징역 또는 ${man(C.repeatFineMax, l)} 이하 벌금, 면허 취소`, `Up to ${num(C.repeatPrisonYears, l)} year in prison or a fine up to ${won(C.repeatFineMax, l)}, licence revoked`)] as [string, string]] : []),
+          ...(key === 'speedMax' ? [[T(l, `시속 ${num(Tr.speedBands[4].upTo, l)}km 넘게 과속해 ${num(C.repeatTimes, l)}번 이상 걸리면`, `Caught ${num(C.repeatTimes, l)} times or more`), T(l, `${num(C.repeatPrisonYears, l)}년 이하 징역 또는 ${man(C.repeatFineMax, l)} 이하 벌금, 면허 취소`, `Up to ${num(C.repeatPrisonYears, l)} year in prison or a fine up to ${won(C.repeatFineMax, l)}, licence revoked`)] as [string, string]] : []),
         ],
         sources: T(l, '도로교통법 제151조의2, 제153조 제2항 제2호, 제154조 제9호, 제162조, 시행규칙 별표28 (2026. 11. 26. 확인).', 'Road Traffic Act arts. 151-2, 153(2)(2), 154(9) and 162; Enforcement Rule annex 28 (checked 26 November 2026).'),
       };
