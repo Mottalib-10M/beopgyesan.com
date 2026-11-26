@@ -6,7 +6,7 @@ import { T, won, num, yesNo, U, type L } from './_kit';
  *  au tribunal (인지대 + 송달료) pour chacune. Le coût total selon l'issue (honoraires, intérêts) est sur 민사소송. */
 const ETAPES = ['jigeup', 'first', 'jojeong', 'hangso', 'sango'] as const;
 export default (l: L) => ({
-  title: T(l, '돈 받는 방법 고르기: 지급명령·소송·조정 중 가장 싼 길 (소송비용 계산기)', 'Which way to claim: payment order, lawsuit or conciliation (court cost calculator)'),
+  title: T(l, '돈 받는 방법 고르기: 지급명령·소송·조정 비용 비교 (소송비용 계산기)', 'Which way to claim: payment order, lawsuit or conciliation compared (court cost calculator)'),
   cta: '',
   exemple: (v: Record<string, number>) => T(l, `예시: 받을 돈 ${num(v.soga / 10000, l)}만 원, 당사자 ${num(v.parties, l)}명, 종이 서류`, `Example for a ₩${num(v.soga, l)} claim, ${num(v.parties, l)} parties, paper filing`),
   inputs: [
@@ -27,7 +27,7 @@ export default (l: L) => ({
     const c = cout(e === 'first' ? inst : e);
     const nom = { jigeup: T(l, '지급명령', 'Payment order'), first: T(l, '소송 (첫 재판·1심)', 'Lawsuit (first instance)'), jojeong: T(l, '민사조정', 'Civil conciliation'), hangso: T(l, '항소 (2심)', 'Appeal'), sango: T(l, '상고 (대법원)', 'Supreme Court appeal') }[e];
     const instLabel = { soaek: T(l, '소액사건 (3,000만 원 이하)', 'Small claim (up to ₩30 million)'), dandok: T(l, '단독 사건', 'Single-judge case'), hapui: T(l, '합의 사건 (5억 원 초과)', 'Three-judge panel (over ₩500 million)') }[inst];
-    const pourquoi = { jigeup: T(l, '재판 없이 서류로 끝나 가장 쌉니다. 상대가 2주 안에 이의하면 소송으로 넘어갑니다', 'No hearing, cheapest; if the debtor objects within 2 weeks it becomes a lawsuit'), first: T(l, '상대가 다투면 판사가 판결로 정합니다', 'A judge decides if the debtor disputes the claim'), jojeong: T(l, '소송보다 싸고 빠를 수 있지만, 합의가 안 되면 소송으로 넘어갑니다', 'Cheaper and faster than a lawsuit, but goes to court if no agreement'), hangso: T(l, '인지대가 첫 재판의 1.5배입니다', 'The stamp is 1.5 times the first-instance stamp'), sango: T(l, '인지대가 첫 재판의 2배입니다', 'The stamp is twice the first-instance stamp') }[e];
+    const pourquoi = { jigeup: T(l, '법원에 가지 않고 서류만으로 끝나 빠르고, 소송보다 쌉니다. 상대가 2주 안에 이의하면 소송으로 넘어갑니다', 'No hearing, fast and cheaper than a lawsuit; if the debtor objects within 2 weeks it becomes a lawsuit'), first: T(l, '상대가 다투면 판사가 판결로 정합니다', 'A judge decides if the debtor disputes the claim'), jojeong: T(l, '법원에서 상대와 만나 합의합니다. 소송보다 싸지만, 합의가 안 되면 소송으로 넘어갑니다', 'Cheaper and faster than a lawsuit, but goes to court if no agreement'), hangso: T(l, '인지대가 첫 재판의 1.5배입니다', 'The stamp is 1.5 times the first-instance stamp'), sango: T(l, '인지대가 첫 재판의 2배입니다', 'The stamp is twice the first-instance stamp') }[e];
     const premier = etape <= 2;
     return {
       head: [T(l, `${nom}: 법원에 먼저 내는 돈`, `${nom}: paid to the court up front`), won(c.total, l)] as [string, string],
