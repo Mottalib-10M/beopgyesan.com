@@ -52,11 +52,9 @@ const PAPIERS: Array<[string, string, string, string]> = ko ? [
   <header class="heros">
     <h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base sm:text-lg">{typeof x.intro === 'function' ? x.intro(H) : x.intro}</p>
-    <p class="mt-2 font-semibold">{ko ? '어떤 일이세요? 눌러서 바로 계산하세요' : 'What happened? Tap to work it out'}</p>
-    {SITUATIONS.map(([titre, liens]) => <p class="mt-1 flex flex-wrap items-center gap-2 text-base" aria-label={titre}><span class="text-sm font-semibold">{titre}:</span>{liens.map(([id, k, e]) => <a href={href(id)} class="rounded-full border border-white/70 px-3 py-1 font-semibold text-white no-underline">{ko ? k : e}</a>)}</p>)}
+    {SITUATIONS.map(([titre, liens]) => <p class="mt-2 flex flex-wrap items-center gap-2 text-base" aria-label={titre}><span class="text-sm font-semibold">{titre}:</span>{liens.map(([id, k, e]) => <a href={href(id)} class="rounded-full border border-white/70 px-3 py-1 font-semibold text-white no-underline">{ko ? k : e}</a>)}</p>)}
   </header>
   <div id="outil" data-outil class="carte-outil mb-6">
-    <p class="text-sm text-navy-800">{ko ? '이 계산기는 돈을 받으려는 쪽이 어떤 방법이 싼지 고르는 곳입니다. 빚 때문에 서류를 받았다면 ' : 'This calculator is for the side claiming money. Got court papers about a debt? '}<a href="#debtor" class="font-semibold underline">{ko ? '갚아야 하는 쪽 안내 ↓' : 'Help for the side that owes ↓'}</a></p>
     <MiniSim client:load kind={x.mini} lang={lang} idPrefix="accueil" />
     <p class="mt-2 text-sm text-navy-800">{lang === 'ko' ? '무료 · 회원가입 없음 · 이름, 전화번호, 주민번호를 묻지 않습니다' : 'Free · no sign-up · never asks for your name, phone or ID number'}</p>
   </div>
