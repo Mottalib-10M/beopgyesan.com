@@ -29,7 +29,7 @@ export const HOME: Record<'ko' | 'en', Home> = {
   ko: {
     title: '소송비용 계산기 2026: 인지대·송달료 바로 계산',
     description: `소송비용 2026: 소가만 넣으면 인지대와 송달료(1회분 ${P.court.songdal.unit.toLocaleString('ko-KR')}원)를 법 조문대로 계산합니다. 지급명령·항소·전자소송까지.`,
-    h1: '소송비용 계산기 2026: 인지대와 송달료',
+    h1: '소송비용 계산기 2026: 압류·벌금·체불 월급까지',
     intro: () => `이 소송비용 계산기로 소송 걸 때 법원에 낼 돈을 바로 계산하세요. 못 받은 월급, 벌금, 압류(월급·통장이 다 압류되진 않습니다), 빚 문제는 아래 상황을 누르세요.`,
     mini: 'sosongbiyong',
     sources: ['inji2', 'inji3', 'inji7', 'inji16', 'songdal', 'songdalCounts', 'lawyerFee', 'soaek', 'minso98', 'minso128'],
@@ -118,7 +118,7 @@ ${h.table(['소가', '산입 한도 (심급마다)'], FEES.map((s) => [h.man(s),
   en: {
     title: 'Korean court costs 2026: stamp and service fee calculator',
     description: `Korean court costs 2026: enter the amount claimed to get the stamp duty and service fees (₩${P.court.songdal.unit.toLocaleString('en-GB')} a round) as the law sets them, incl. a payment order.`,
-    h1: 'Korean court costs 2026: stamp duty and service fees',
+    h1: 'Korean court costs 2026: lawsuits, seizure, fines, wages',
     intro: () => `Enter your claim to see Korean court costs.`,
     mini: 'sosongbiyong',
     sources: ['inji2', 'inji3', 'inji7', 'inji16', 'songdal', 'songdalCounts', 'lawyerFee', 'soaek', 'minso98', 'minso128'],

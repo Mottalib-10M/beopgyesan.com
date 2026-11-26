@@ -35,8 +35,8 @@ export default defineGuide({
     description: `지급명령 비용 2026: 인지대는 같은 금액 소장의 ${PART}분의 1, 송달료는 당사자마다 ${R}회분입니다. 채무자가 이의해 소송이 되면 더 낼 차액도 계산합니다.`,
     h1: '지급명령 비용 2026: 신청 비용과 이의 뒤 추가 비용',
     intro: (h) => {
-      const c = cas(h, 10_000_000, true);
-      return `${h.man(10_000_000)}을 받을 채권자가 채무자 1명을 상대로 전자소송으로 지급명령을 신청하면 법원에 ${h.won(c.j.total)}을 냅니다. 채무자가 이의하면 소송으로 바뀌고 인지대 차액 ${h.won(c.plusInji)}을 더 냅니다.`;
+      const c = cas(h, 10_000_000, false), e = cas(h, 10_000_000, true);
+      return `${h.man(10_000_000)}을 받을 채권자가 채무자 1명을 상대로 지급명령을 신청하면 법원에 ${h.won(c.j.total)}을 냅니다(전자소송이면 ${h.won(e.j.total)}). 채무자가 이의하면 소송으로 바뀌고 인지대 차액 ${h.won(c.plusInji)}을 더 냅니다.`;
     },
     resume: (h) => {
       const c = cas(h, 10_000_000, false);
@@ -101,8 +101,8 @@ ${h.table(['청구 원금', '낸 인지대', '소장 인지대', '보정할 차�
     description: `Payment order Korea 2026: the stamp is 1/${PART} of a lawsuit stamp and each party pays ${R} service rounds at ${formatWon(C.songdal.unit, 'en')}. See the extra cost if the debtor objects.`,
     h1: 'Payment order Korea 2026: filing cost and cost after an objection',
     intro: (h) => {
-      const c = cas(h, 10_000_000, true);
-      return `A creditor owed ${h.won(10_000_000)} who files a payment order online against one debtor pays the court ${h.won(c.j.total)}. If the debtor objects, the case becomes a lawsuit and the creditor tops up the stamp by ${h.won(c.plusInji)}.`;
+      const c = cas(h, 10_000_000, false), e = cas(h, 10_000_000, true);
+      return `A creditor owed ${h.won(10_000_000)} who files a payment order against one debtor pays the court ${h.won(c.j.total)} (${h.won(e.j.total)} online). If the debtor objects, the case becomes a lawsuit and the creditor tops up the stamp by ${h.won(c.plusInji)}.`;
     },
     resume: (h) => {
       const c = cas(h, 10_000_000, false);

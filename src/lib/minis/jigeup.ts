@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
       help: T(l, '이자와 지연손해금은 빼고 원금만 넣습니다', 'Principal only: interest is not counted in the claim value') },
     { id: 'debiteurs', label: T(l, '채무자 수', 'Number of debtors'), def: 1, max: 50,
       help: T(l, '연대보증인도 채무자 1명으로 셉니다', 'A joint guarantor counts as one more debtor') },
-    { id: 'efile', label: T(l, '전자소송으로 신청', 'Filed online (e-court)'), def: 1, options: yesNo(l) },
+    { id: 'efile', label: T(l, '전자소송으로 신청', 'Filed online (e-court)'), def: 0, options: yesNo(l), help: T(l, "잘 모르면 '아니요' 그대로 두세요", 'If unsure, leave it on no') },
   ],
   run: ({ soga, debiteurs, efile }) => {
     const e = efile === 1;

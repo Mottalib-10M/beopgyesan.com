@@ -1,0 +1,96 @@
+
+> beopgyesan.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+15:30:51 [types] Generated 20ms
+15:30:51 [build] output: "static"
+15:30:51 [build] mode: "static"
+15:30:51 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/beopgyesan.com/dist/
+15:30:51 [build] Collecting build info...
+15:30:51 [build] ✓ Completed in 36ms.
+15:30:51 [build] Building static entrypoints...
+15:30:52 [vite] ✓ built in 1.56s
+15:30:53 [vite] ✓ built in 726ms
+15:30:53 [build] Rearranging server assets...
+
+ generating static routes 
+15:30:53   ├─ /404.html (+10ms) 
+15:30:53   ├─ /embed/beopwon-biyong/index.html (+19ms) 
+15:30:53   ├─ /embed/court-cost-calculator/index.html (+6ms) 
+15:30:53   ├─ /en/about/index.html (+8ms) 
+15:30:53   ├─ /en/contact/index.html (+4ms) 
+15:30:53   ├─ /en/cookies/index.html (+4ms) 
+15:30:53   ├─ /en/editorial-policy/index.html (+4ms) 
+15:30:53   ├─ /en/legal-notice/index.html (+4ms) 
+15:30:53   ├─ /en/method/index.html (+5ms) 
+15:30:53   ├─ /en/privacy/index.html (+3ms) 
+15:30:53   ├─ /en/widget/index.html (+3ms) 
+15:30:53   ├─ /en/seizure-protected-amount/index.html (+15ms) 
+15:30:53   ├─ /en/unfair-dismissal/index.html (+8ms) 
+15:30:53   ├─ /en/administrative-fine/index.html (+7ms) 
+15:30:53   ├─ /en/defamation-korea/index.html (+6ms) 
+15:30:53   ├─ /en/personal-bankruptcy/index.html (+6ms) 
+15:30:53   ├─ /en/traffic-ticket/index.html (+5ms) 
+15:30:53   ├─ /en/debt-adjustment/index.html (+6ms) 
+15:30:53   ├─ /en/unpaid-wages/index.html (+6ms) 
+15:30:53   ├─ /en/payment-order/index.html (+5ms) 
+15:30:53   ├─ /en/insult-offence/index.html (+6ms) 
+15:30:53   ├─ /en/drink-driving-fine/index.html (+5ms) 
+15:30:53   ├─ /en/criminal-complaint/index.html (+6ms) 
+15:30:53   ├─ /en/dismissal-notice-pay/index.html (+4ms) 
+15:30:53   ├─ /en/civil-lawsuit-cost/index.html (+5ms) 
+15:30:53   ├─ /en/credit-recovery/index.html (+7ms) 
+15:30:53   ├─ /en/lawyer-fees/index.html (+8ms) 
+15:30:53   ├─ /en/car-accident-settlement/index.html (+8ms) 
+15:30:53   ├─ /en/fraud-offence/index.html (+7ms) 
+15:30:53   ├─ /en/personal-workout/index.html (+6ms) 
+15:30:53   ├─ /en/suspended-sentence/index.html (+9ms) 
+15:30:53   ├─ /en/certified-letter/index.html (+5ms) 
+15:30:53   ├─ /en/fresh-start-fund/index.html (+5ms) 
+15:30:53   ├─ /en/jeonse-fraud/index.html (+7ms) 
+15:30:53   ├─ /en/fast-track-debt-adjustment/index.html (+5ms) 
+15:30:53   ├─ /en/lease-registration-order/index.html (+8ms) 
+15:30:54   ├─ /en/index.html (+8ms) 
+15:30:54   ├─ /ko/about/index.html (+3ms) 
+15:30:54   ├─ /ko/contact/index.html (+2ms) 
+15:30:54   ├─ /ko/cookies/index.html (+2ms) 
+15:30:54   ├─ /ko/editorial-policy/index.html (+2ms) 
+15:30:54   ├─ /ko/legal-notice/index.html (+2ms) 
+15:30:54   ├─ /ko/method/index.html (+3ms) 
+15:30:54   ├─ /ko/privacy/index.html (+2ms) 
+15:30:54   ├─ /ko/widget/index.html (+4ms) 
+15:30:54   ├─ /ko/apryu/index.html (+6ms) 
+15:30:54   ├─ /ko/budang-haego/index.html (+6ms) 
+15:30:54   ├─ /ko/gwataeryo/index.html (+4ms) 
+15:30:54   ├─ /ko/myeongye-hweson/index.html (+4ms) 
+15:30:54   ├─ /ko/pasan/index.html (+3ms) 
+15:30:54   ├─ /ko/beomchikgeum/index.html (+4ms) 
+15:30:54   ├─ /ko/chaemu-jojeong/index.html (+4ms) 
+15:30:54   ├─ /ko/imgeum-chebul/index.html (+5ms) 
+15:30:54   ├─ /ko/jigeup-myeongnyeong/index.html (+3ms) 
+15:30:54   ├─ /ko/moyokjoe/index.html (+5ms) 
+15:30:54   ├─ /ko/eumju-unjeon-beolgeum/index.html (+3ms) 
+15:30:54   ├─ /ko/gosojang/index.html (+5ms) 
+15:30:54   ├─ /ko/haego-yego-sudang/index.html (+3ms) 
+15:30:54   ├─ /ko/minsa-sosong/index.html (+3ms) 
+15:30:54   ├─ /ko/sinyong-hoebok/index.html (+4ms) 
+15:30:54   ├─ /ko/byeonhosa-biyong/index.html (+3ms) 
+15:30:54   ├─ /ko/gyotong-sago-hapuigeum/index.html (+4ms) 
+15:30:54   ├─ /ko/sagijoe/index.html (+4ms) 
+15:30:54   ├─ /ko/wokeuaut/index.html (+3ms) 
+15:30:54   ├─ /ko/jiphaeng-yuye/index.html (+5ms) 
+15:30:54   ├─ /ko/naeyong-jeungmyeong/index.html (+3ms) 
+15:30:54   ├─ /ko/saechulbal-gigeum/index.html (+4ms) 
+15:30:54   ├─ /ko/jeonse-sagi/index.html (+4ms) 
+15:30:54   ├─ /ko/sinsok-chaemu-jojeong/index.html (+3ms) 
+15:30:54   ├─ /ko/imchagwon-deunggi/index.html (+5ms) 
+15:30:54   ├─ /ko/index.html (+5ms) 
+15:30:54   ├─ /index.html (+5ms) 
+15:30:54 ✓ Completed in 433ms.
+
+15:30:54 [build] ✓ Completed in 2.77s.
+15:30:54 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+15:30:54 [build] 72 page(s) built in 2.85s
+15:30:54 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 54 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
