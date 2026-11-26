@@ -25,7 +25,7 @@ export default defineGuide({
     title: `압류금지 금액 2026: 월급·통장 ${formatMan(S.wageMin.after, 'ko')} 보호 계산`,
     description: `압류금지 금액 2026: ${displayDate(S.from, 'ko-KR')} 이후 접수된 압류명령은 월급 최저 ${formatMan(S.wageMin.after, 'ko')}, 통장 잔액 ${formatMan(S.deposit.after, 'ko')}까지 압류할 수 없습니다. 생계비계좌·퇴직금·보험금 기준까지 정리했습니다.`,
     h1: '압류금지 금액 2026: 월급과 통장에서 지켜지는 돈',
-    intro: (h) => `${h.date(S.from)} 이후 접수된 압류명령부터 압류금지 금액은 세후 월급 가운데 최소 ${h.man(S.wageMin.after)}, 모든 통장 잔액을 합쳐 ${h.man(S.deposit.after)}입니다. 월급과 잔액을 넣으면 남는 돈과 압류될 수 있는 돈이 바로 나옵니다.`,
+    intro: (h) => `${h.date(S.from)} 이후 접수된 압류명령부터 압류금지 금액은 세후 월급 가운데 최소 ${h.man(S.wageMin.after)}, 모든 통장 잔액을 합쳐 ${h.man(S.deposit.after)}입니다. 월급과 잔액을 넣으면 남는 돈과 압류될 수 있는 돈이 바로 나옵니다. 법원에서 받은 종이 맨 위에 '지급명령'이라고 써 있다면, 받은 날부터 2주 안에 그 법원에 이의신청서부터 내세요.`,
     resume: (h) => {
       const e = h.M.salaire(4_000_000);
       return `압류금지 금액은 채권자가 판결이나 지급명령으로 강제집행을 하더라도 채무자의 생계를 위해 남겨 두어야 하는 돈입니다. 「민사집행법」 제246조 제1항 제4호에 따라 월급은 절반을 압류할 수 없고, 그 절반이 시행령 제3조의 최저금액에 못 미치면 최저금액까지 보호됩니다. 이 최저금액은 ${h.date(S.from)} 이후 접수된 압류명령부터 ${h.man(S.wageMin.after)}이며, 그 전에 접수된 사건은 ${h.man(S.wageMin.before)}입니다. 월급이 많으면 시행령 제4조의 최고금액이 적용되어 보호액이 ${h.man(S.wageMaxBase)}에 초과분의 일부를 더한 금액으로 묶입니다. 예를 들어 세후 월급이 ${h.man(e.mensuel)}이면 ${h.man(e.protege)}은 남고 ${h.man(e.saisissable)}만 압류될 수 있습니다. 예금은 모든 금융기관 잔액을 합쳐 ${h.man(S.deposit.after)}까지(시행령 제7조), 퇴직금은 절반이 보호되며, 새로 생긴 생계비계좌(법 제246조의2)는 잔액과 한 달 입금액이 각각 ${h.man(S.livingAccount)} 이하일 때 보호됩니다.`;

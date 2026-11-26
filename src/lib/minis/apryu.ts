@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
   cta: '',
   exemple: (v) => T(l, `예: 세후 월급 ${man(v.salaire, l)}, 통장 잔액 합계 ${man(v.solde, l)}인 직장인`, `Example for a worker taking home ${won(v.salaire, l)} a month with ${won(v.solde, l)} across all bank accounts`),
   inputs: [
-    { id: 'salaire', label: T(l, '매달 받는 월급 (세금 뺀 금액)', 'Monthly take-home pay'), def: 3_000_000, unit: U(l), max: 1_000_000_000, help: T(l, '급여명세서의 실수령액. 월급이 없고 연금만 받으면 0. 국민연금을 「국민연금 안심통장(급여 수급 전용 계좌)」으로 받으면 그 통장의 연금은 압류할 수 없습니다(국민연금법 제54조의2·제58조 제3항)', 'Net pay on your payslip, after income tax and social insurance') },
+    { id: 'salaire', label: T(l, '매달 받는 월급 (세금 뺀 금액)', 'Monthly take-home pay'), def: 3_000_000, unit: U(l), max: 1_000_000_000, help: T(l, '급여명세서의 실수령액. 월급이 없으면(연금만 받거나 가게를 접었다면) 0. 국민연금을 「국민연금 안심통장(급여 수급 전용 계좌)」으로 받으면 그 통장의 연금은 압류할 수 없습니다(국민연금법 제54조의2·제58조 제3항)', 'Net pay on your payslip, after income tax and social insurance') },
     { id: 'solde', label: T(l, '모든 통장 잔액 합계', 'Total balance of all your bank accounts'), def: 3_000_000, unit: U(l), max: 10_000_000_000, help: T(l, '은행·저축은행·우체국 등 본인 명의 계좌를 모두 더합니다', 'Add every account in your name: banks, savings banks, post office') },
     { id: 'apres', label: T(l, '압류명령 신청 접수일', 'Date the seizure order was filed'), def: 1, options: [
       { value: '1', label: T(l, `${date(S.from, l)} 이후`, `On or after ${date(S.from, l)}`) },

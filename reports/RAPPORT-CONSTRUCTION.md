@@ -1,6 +1,17 @@
 # beopgyesan.com — rapport de construction
 
-## État au 2026-11-26 (portage de la trame 2026-11-25, tour 6 en cours)
+## État au 2026-11-26 (portage de la trame 2026-11-25 fait ; tours 6 et 7 testés, tour 8 en cours)
+
+| Tour | Commit | Testeur 1 | Testeur 2 | Testeur 3 |
+|---|---|---|---|---|
+| 6 | 6483c4d | 7/7/7 | 7/7/8 | 6/6/8 |
+| 7 | 1556c61 | 7/7/8 | 7/7/8 | 6/6/7 |
+
+Le senior reste à 6 : il cherche le chemin du débiteur (지급명령 reçu, compte de pension) et bute sur le jargon des textes de fond. Corrections du tour 7 dans 3717963.
+Verrou Playwright saturé (30 à 40 processus en attente, délais dépassés) : check et captures lancés hors verrou après échec de `lockf -t 600`, en vérifiant qu'aucun captures.mjs ne tournait.
+Dates : listes 연/월/일 (« 2026년 ») au lieu d'un champ de nombre qui affichait « 2,026 » (5 calculateurs).
+Pension : « 국민연금 안심통장 » insaisissable (국민연금법 제54조의2, 제58조 제3항).
+
 - Trame portée (commits c13337f et 9419d25) : mini-etat, MentionExemple, NumberField, Toggle, Sources, scripts de contrôle, tests trame copiés ; libelles-trame, mini-types, format (formatWon/formatMan gardés), MiniSim (couleurs du site gardées), MiniSimAutonome, BaseLayout (charte gardée, `sub`, `navChoix`, `details name="menu"`) fusionnés. Libellés ko du repli gardés (« ▸ 더 입력하기 », « 현재 입력값 »).
 - Menu par situation : 5 rubriques (« 빚을 갚기 어려워요 », « 돈을 받거나 지켜야 해요 », « 고소하거나 고소당했어요 », « 교통 벌금·사고 », « 해고됐거나 월급을 못 받았어요 »), chacune avec une ligne `sub`. Pas de choix de pays/État (site d'un seul pays).
 - 임금체불 : la date (연/월/일) remplace le nombre de jours ; jours comptés jusqu'à aujourd'hui (Séoul). Lignes secondaires en « 자세히 ».
