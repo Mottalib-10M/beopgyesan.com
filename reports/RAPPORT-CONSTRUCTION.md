@@ -1,6 +1,35 @@
 # beopgyesan.com — rapport de construction
 
-## État au 2026-11-26 (portage de la trame 2026-11-25 fait ; tours 6 à 8 testés, NON VALIDÉ)
+## État au 2026-11-26, après le tour 8 (ARRÊT demandé par l'éditeur ; tour 9 NON lancé ; NON VALIDÉ)
+
+Stop de l'éditeur : la factory sera corrigée à la source (résultat d'exemple, libellés « au-dessus », pages longues, captures du menu). Aucun tour n'est en cours. Le dossier `reports/test-naif-2026-11-26-tour09` n'existe pas : les captures faites ont été effacées, car elles portaient sur un commit déjà dépassé. Aucun serveur ne tourne. Dernier commit : 8e6e0ac.
+
+Fait sur cette session (commits f75fbad → 8e6e0ac) :
+- **§3 de la recette** (25 pages et accueil) : le texte de fond passe sous l'outil et le bloc citable, dans un `<details data-fond>` fermé intitulé « 자세히 · 근거 법령 (설명, 표, 법 조문) » (en : « More detail · legal basis »). Il est fait une fois, dans `ContentPage.astro` et `HomePage.astro`. Les mini-simulateurs secondaires (과태료, 파산) sont dans le repli.
+- **Parcours du débiteur dès l'accueil** :
+  - Les boutons du héros sont rangés en deux rangées, « 갚아야 하는 쪽 » d'abord, puis « 받아야 하는 쪽 · 그 밖의 일 ».
+  - « 법원 서류를 받았어요 » mène à `#debtor`. Sous l'outil, l'encadré « 돈을 갚아야 하는 쪽이세요? 법원 종이 맨 위 제목을 보세요 » associe chaque papier reçu à son délai et à sa page :
+    - 지급명령 / 이행권고결정 : 2 semaines (민소법 470조 ; 소액사건심판법 5조의4) ;
+    - 소장 : 30 jours pour le 답변서 (민소법 256조) ;
+    - 압류 및 추심명령 : montant protégé depuis les params ;
+    - pas de papier : 채무조정.
+  - Renvoi au 대한법률구조공단 (132).
+- **Rubrique du menu** : « 돈을 받거나 지켜야 해요 » devient « 법원 서류·소송·압류 ».
+- **Deux calculateurs de frais différenciés** :
+  - Accueil (`minis/sosongbiyong.ts`), qui sert à l'orientation. Titre : « 돈 받는 방법 고르기: 지급명령·소송·조정 비용 비교 ». La question « 지금 상황은? » propose : 인정 → 지급명령, 다툼 → 소송, 조정, 항소, 상고. Il affiche l'avance au tribunal et la comparaison des trois voies, et renvoie vers 지급명령 ou 민사소송. Les lignes « 이기면 / 지면 » ont été retirées.
+  - 민사소송 (`minis/sosong.ts`), qui sert au calcul détaillé. Titre : « 소송 총비용 상세 계산기: 이기면 받을 돈 · 지면 낼 돈 (변호사비·이자 포함) ». Nav « 소송 총비용 (이기면·지면) ».
+- **Exactitude** : « 지급명령이 가장 싸다 » était faux, car le 민사조정 coûte moins à 2 000만 entre deux parties. C'est corrigé en « 소송보다 싸다 » dans l'accueil (ko, en) et sur 임금체불 (en).
+- **Droit** : 도로교통법 154조 9호, 153조 2항 2호 et 151조의2 ont été relus sur law.go.kr (texte en vigueur au 2026-10-13, lsiSeq 291133). Ils sont conformes à ce que dit le site, et la source `doro154` pointe déjà sur law.go.kr.
+
+État de `npm run check` sur le dernier commit 8e6e0ac : **non relancé** (stop). Sur d09aeba, tout était vert sauf **check-premier-ecran**, avec 2 pages fautives :
+- `/ko/` : premier champ à 514 px sur ordinateur, pour une limite de 461 ;
+- `/en/` : 484 px sur ordinateur, et 798 px sur téléphone (hors du premier écran).
+
+Le commit 8e6e0ac retire la ligne « 어떤 일이세요? » et la note au-dessus de l'outil pour remonter le champ, sans vérification. Les deux rangées de boutons du héros sont la cause : si cela ne suffit pas, il faut les raccourcir (ou mettre la rangée « 받아야 하는 쪽 » sous l'outil).
+
+Prochain tour, quand la factory le permettra : `reports/test-naif-2026-11-26-tour09`, avec les gestes `/ko/ /ko/apryu/ '/ko/beomchikgeum/|choisir=#p-beomchikgeum-beomchik-inf=5' /ko/imgeum-chebul/ /ko/minsa-sosong/ /ko/jigeup-myeongnyeong/ --langue=ko-KR --fuseau=Asia/Seoul` (captures.mjs n'a pas de fuseau pour KR).
+
+## État précédent (tours 6 à 8)
 
 | Tour | Commit | Testeur 1 | Testeur 2 | Testeur 3 |
 |---|---|---|---|---|
