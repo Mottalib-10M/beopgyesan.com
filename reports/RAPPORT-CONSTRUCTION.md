@@ -1,6 +1,6 @@
 # beopgyesan.com — rapport de construction
 
-## 2026-11-26 (après-midi) : factory 2026-11-26 portée, tour 09 en cours
+## 2026-11-26 (après-midi) : factory 2026-11-26 portée — VALIDÉ au tour 10 (7,3 / 7,7 / 7,7)
 
 Portage (REPORT-SITES.md §2026-11-26), fusion trois voies (base banc-A c78775f) :
 - copiés tels quels (site = base) : mini-etat, mini-types, MiniSimAutonome, MentionExemple, NumberField, Clamp, Sources,
@@ -24,6 +24,17 @@ Pré-contrôle navigateur sous verrou (avant la chaîne) : premier-écran /en/ b
 raccourcies (ko : 빚 문제 · 법원 서류·압류 · 고소·형사 · 교통 벌금·사고 · 해고·월급 ; en : Debt trouble · Court papers,
 seizure · Criminal cases · Traffic · Fired or unpaid), la ligne d'explication sous chaque rubrique reste. Contraste,
 nombres, saisie, url-propre : 0.
+
+Chaîne `check-puis-captures.sh` (tour 09) : rc 0 (check:statique 0, check:navigateur 0 dont premier-écran 0 sur
+/ko/ et /en/, layout 0), ko-KR Asia/Seoul sans --fuseau. Commit d4e22da.
+Tour 09 (3 testeurs neufs, un cas tapé chacun) : 7/7/7 · 6/7/7 · 6/7/8 → 6,3 / 7,0 / 7,3. Non validé (Clarté).
+Corrections (commit cb41ca4) : voir `reports/test-naif-2026-11-26-tour09/synthese.md`. Tour 10 lancé sur cb41ca4.
+
+Tour 10 (commit cb41ca4, chaîne rc 0, 3 testeurs neufs, mêmes cas) : 8/8/7 · 7/8/8 · 7/7/8 → 7,3 / 7,7 / 7,7.
+`check-test-naif.py` : 0 défaut → **VALIDÉ**. Aucune correction après le tour 10 (pistes « non retenu » dans sa synthèse).
+Avant / après : tour 08 6,7 / 6,7 / 7,3 → tour 10 7,3 / 7,7 / 7,7.
+Note : 1 erreur React #418 (hydratation, texte) aux captures du tour 10, vue après minuit à Séoul (16 h à Paris) :
+probablement la date « 오늘 » calculée au build (26/11) contre le navigateur à Séoul (27/11) ; sans effet visible.
 
 Contrôles hors navigateur avant la chaîne : build 0, vitest 131/131, check-simulateurs 0 défaut, check-trame,
 check-seo, check-unique, check-regles et les autres scripts Python à 0. check-premier-ecran /ko/ et /en/ : vérifié par
