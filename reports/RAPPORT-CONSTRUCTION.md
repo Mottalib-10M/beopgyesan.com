@@ -1,13 +1,16 @@
 # beopgyesan.com — rapport de construction
 
-## État au 2026-11-26 (portage de la trame 2026-11-25 fait ; tours 6 et 7 testés, tour 8 en cours)
+## État au 2026-11-26 (portage de la trame 2026-11-25 fait ; tours 6 à 8 testés, NON VALIDÉ)
 
 | Tour | Commit | Testeur 1 | Testeur 2 | Testeur 3 |
 |---|---|---|---|---|
 | 6 | 6483c4d | 7/7/7 | 7/7/8 | 6/6/8 |
 | 7 | 1556c61 | 7/7/8 | 7/7/8 | 6/6/7 |
+| 8 | 3717963 | 7/7/7 | 7/7/8 | 6/6/7 |
 
-Le senior reste à 6 : il cherche le chemin du débiteur (지급명령 reçu, compte de pension) et bute sur le jargon des textes de fond. Corrections du tour 7 dans 3717963.
+Corrections du tour 8 faites dans b906d8e (npm run check = 0), NON testées (prochain tour : dossier `reports/test-naif-2026-11-26-tour09`, mêmes gestes : `/ko/ /ko/apryu/ '/ko/beomchikgeum/|choisir=#p-beomchikgeum-beomchik-inf=5' /ko/imgeum-chebul/ /ko/minsa-sosong/ --langue=ko-KR`).
+Ce qui bloque le senior (6/6/7 trois tours de suite) : le chemin du débiteur (papier du tribunal reçu) et le texte de fond chargé d'articles de loi, à replier en `<details>` sous le résultat (§3 de la recette de portage, non fait sur les 25 pages) ; deux calculateurs de frais de procès qui se recoupent (accueil et 민사소송), à arbitrer.
+
 Verrou Playwright saturé (30 à 40 processus en attente, délais dépassés) : check et captures lancés hors verrou après échec de `lockf -t 600`, en vérifiant qu'aucun captures.mjs ne tournait.
 Dates : listes 연/월/일 (« 2026년 ») au lieu d'un champ de nombre qui affichait « 2,026 » (5 calculateurs).
 Pension : « 국민연금 안심통장 » insaisissable (국민연금법 제54조의2, 제58조 제3항).
