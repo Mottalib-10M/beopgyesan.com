@@ -45,7 +45,8 @@ describe('1. le gros chiffre est la réponse', () => {
     }
   });
   it('verdict tu (exemple) : ni alerte, ni lignes, ni étape suivante qui le contrediraient (défaut 23)', () => {
-    spec.courant = base({ verdict: true, alert: 'Not eligible: income too low.', ensuite: { texte: 'Apply online.' } });
+    // 27f : sans bouton d'exemple enfoncé (un bouton enfoncé montre le verdict sous la mention, voir 27f §1).
+    spec.courant = base({ verdict: true, alert: 'Not eligible: income too low.', ensuite: { texte: 'Apply online.' } }, { inputs: [REVENU] });
     for (const C of DEUX) {
       const h = rendu(C);
       expect(h).toContain('data-verdict-attente');
@@ -81,7 +82,7 @@ describe('2. étape suivante sous le résultat', () => {
     const sans: string[] = [];
     for (const k of m.KINDS?.() ?? []) for (const l of Object.keys(LANG_TAGS)) {
       let s: MiniSpec; try { s = m.getSpec(k, l); } catch { continue; }
-      if (!s.ensuite?.texte.trim() && !s.sansEnsuite?.trim()) sans.push(`${k} (${l})`);
+      if (!s.ensuite?.texte.trim() && !s.sansEnsuite?.trim() && !ensuiteParReponse(s)) sans.push(`${k} (${l})`);
     }
     expect(sans, 'mini-specs : `ensuite: { texte, lien? }` ou `sansEnsuite: "raison"`').toEqual([]);
   });
@@ -93,6 +94,12 @@ describe('2. étape suivante sous le résultat', () => {
     expect(ensuiteFigee(['k'], s((v) => ({ texte: v.mar === 2 ? 'Apply.' : 'Appeal.' })), ['en'])).toEqual([]);
     expect(ensuiteFigee(['k'], s(() => undefined, { memeEnsuite: 'Both answers go to the same office.' }), ['en'])).toEqual([]);
     expect(ensuiteFigee(['k'], s(() => undefined, { sansEnsuite: 'List only.', ensuite: undefined }), ['en'])).toEqual([]);
+    // D7 (site 25) : un montant dans `reponse` n'est pas une autre réponse.
+    const montant = (): MiniSpec => ({ ...s(() => undefined)(), run: (v) => ({ head: ['Min', '€1'], rows: [], reponse: v.mar === 2 ? '€1,380 a month' : '€920 a month' }) });
+    expect(ensuiteFigee(['k'], montant, ['en'])).toEqual([]);
+    // D7 : étape donnée seulement par chaque réponse (`out.ensuite`), sans `spec.ensuite` → admise.
+    expect(ensuiteParReponse(s((v) => ({ texte: v.mar === 2 ? 'Apply.' : 'Appeal.' }), { ensuite: undefined })())).toBeTruthy();
+    expect(ensuiteParReponse(s(() => undefined, { ensuite: undefined })())).toBeFalsy();
   });
   it('specs du site : l’étape suivante suit la réponse (`out.ensuite` par issue, ou `memeEnsuite: "raison"`)', async () => {
     const m = await vi.importActual<{ getSpec: (k: string, l: string) => MiniSpec; KINDS?: () => string[] }>('../src/lib/mini-specs');
@@ -101,11 +108,18 @@ describe('2. étape suivante sous le résultat', () => {
   });
 });
 
+/** Valeurs d'exemple d'une spec (un champ `choisir` prend sa 1re option) et tous les champs marqués saisis. */
+const exempleDe = (s: MiniSpec) => [Object.fromEntries(s.inputs.map((i) => [i.id, i.choisir && i.options ? Number(i.options[0].value) : i.def])), Object.fromEntries(s.inputs.map((i) => [i.id, true]))] as const;
+/** D7 : étape suivante donnée par la réponse (`run(exemple).ensuite`), sans `spec.ensuite` ; ensuiteFigee vérifie chaque issue. */
+const ensuiteParReponse = (s: MiniSpec) => { try { return s.run(...exempleDe(s))?.ensuite?.texte.trim(); } catch { return ''; } };
+/** Réponse comparable : les chiffres sont effacés (D7, site 25 : un montant dans `reponse` n'est pas une autre réponse). */
+const cleReponse = (o: MiniOut | null) => (o ? o.reponse ?? (o.verdict ? o.head[1] : undefined) : undefined)?.replace(/\d[\d\s.,'’\u00a0\u202f]*/g, '#');
+
 /** Specs dont la réponse change selon un choix (liste, boutons) alors que l'étape suivante reste la même (gruendungsrechner.de :
  *  le test passait avec une étape fixe). Ne lit que les champs à options ; une spec sans étape relève du test au-dessus. */
 function ensuiteFigee(kinds: string[], getSpec: (k: string, l: string) => MiniSpec, langues: string[]) {
   const fautes: string[] = [];
-  const cle = (o: MiniOut | null) => (o ? o.reponse ?? (o.verdict ? o.head[1] : undefined) : undefined);
+  const cle = cleReponse;
   for (const k of kinds) for (const l of langues) {
     let s: MiniSpec; try { s = getSpec(k, l); } catch { continue; }
     if (s.memeEnsuite?.trim() || s.sansEnsuite?.trim()) continue;
@@ -143,7 +157,8 @@ describe('3. l’exemple ne reste pas figé', () => {
     expect(a).toMatch(/<details data-exemple-page=\{kind\} open/);
     expect(a).toContain("addEventListener('trame:saisie'");
     expect(a).toContain('d.open = false');
-    for (const f of ['components/calc/MiniSim.tsx', 'components/calc/MiniSimAutonome.tsx']) expect(src(f), f).toMatch(/useEffect\(\(\) => \{ if \(saisi\) annoncerSaisie\(kind\); \}, \[saisi, kind\]\)/);
+    // 27f : une valeur reprise (mémoire, adresse) cache aussi la phrase d'exemple de la page.
+    for (const f of ['components/calc/MiniSim.tsx', 'components/calc/MiniSimAutonome.tsx']) expect(src(f), f).toMatch(/useEffect\(\(\) => \{ if \(saisi \|\| Object\.keys\(parAdresse\)\.length\) annoncerSaisie\(kind\); \}, \[saisi, parAdresse, kind\]\)/);
     const vu: unknown[] = [];
     const w = new EventTarget(); w.addEventListener('trame:saisie', (e) => vu.push((e as CustomEvent).detail));
     vi.stubGlobal('window', w); annoncerSaisie('krone'); vi.unstubAllGlobals();
@@ -195,13 +210,15 @@ describe('4. champ décisif jamais dans le repli', () => {
   it('cas témoin : un Oui / Non replié qui change la réponse est signalé', () => {
     const s = (): MiniSpec => ({ title: 'T', cta: '', inputs: [REVENU, { ...MARIE, avance: true }], run: (v) => ({ head: ['Min', '€1'], rows: [], reponse: v.mar === 2 ? 'Yes' : 'No' }) });
     expect(renverseurs(['k'], s, ['en'])).toEqual(['k.mar (en)']);
+    const m = (): MiniSpec => ({ ...s(), run: (v) => ({ head: ['Min', '€1'], rows: [], reponse: v.mar === 2 ? 'You pay €1,380' : 'You pay €920' }) });
+    expect(renverseurs(['k'], m, ['en']), 'D7 : un montant qui change n’est pas une réponse renversée').toEqual([]);
   });
 });
 
 /** Champs rangés dans le repli dont une autre option change la réponse (`reponse`, ou le gros chiffre d'un verdict). */
 function renverseurs(kinds: string[], getSpec: (k: string, l: string) => MiniSpec, langues: string[]) {
   const fautes: string[] = [];
-  const cle = (o: MiniOut | null) => (o ? o.reponse ?? (o.verdict ? o.head[1] : undefined) : undefined);
+  const cle = cleReponse;
   for (const k of kinds) for (const l of langues) {
     let s: MiniSpec; try { s = getSpec(k, l); } catch { continue; }
     const v0 = Object.fromEntries(s.inputs.map((i) => [i.id, i.choisir && i.options ? Number(i.options[0].value) : i.def]));
@@ -260,21 +277,20 @@ describe('5. petits défauts d’écran communs', () => {
     expect(displayDate('2026-11-05', langue)).toBe(displayDate('2026-11-05', LOCALE_TAG));
     expect(displayDate('2026-11-05', langue)).toBe(new Date('2026-11-05T00:00:00Z').toLocaleDateString(LOCALE_TAG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^1 /, LOCALE_TAG.startsWith('fr') ? '1er ' : '1 '));
   });
-  it('Oui / Non (≤ 5 options) en boutons même avec une valeur d’exemple : aucun enfoncé, aide affichée, exemple dit', () => {
+  it('Oui / Non (≤ 5 options) en boutons même avec une valeur d’exemple : enfoncé par l’exemple (27f), aide affichée, mention', () => {
     expect(enBoutons(MARIE)).toBe(true);
-    expect(choixPresse(MARIE, { mar: 1 }, {}, '1')).toBe(false);
-    expect(choixPresse(MARIE, { mar: 1 }, { mar: true }, '1')).toBe(true);
+    expect(choixPresse(MARIE, { mar: 1 }, '1')).toBe(true);
     for (const C of DEUX) {
       const h = rendu(C);
       expect(h).toContain('data-boutons');
       expect(h).not.toContain('<select');
-      expect(h).not.toMatch(/aria-pressed="true"/);
+      expect(h).toMatch(/aria-pressed="true" data-par-exemple=""[^>]*>No</);
       expect(h).toContain('Civil partners count as married.');
-      expect(h).toMatch(/data-choix-exemple="true"[^>]*>Example: No</);
+      expect(h).not.toContain('Example: No');
       expect(h).toContain('data-exemple=');
       const s = rendu(C, { saisiParLeLecteur: true });
       expect(s).toMatch(/aria-pressed="true"[^>]*>No</);
-      expect(s).not.toContain('data-choix-exemple');
+      expect(s).not.toContain('data-par-exemple');
     }
   });
   it('spec mémoïsée (rendus en boucle, défauts 34, 37) : getSpec appelé dans un useMemo qui dépend de kind et lang, plus au besoin d’autres valeurs simples (jour du lecteur)', async () => {

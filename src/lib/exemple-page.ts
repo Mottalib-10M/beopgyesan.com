@@ -4,10 +4,11 @@
  *  caché à la première saisie dans l'outil de ce sujet (`annoncerSaisie`, mini-etat.ts) ; il reste dans le HTML (indexé).
  *  Même rendu que `<Exemple enLigne>` (Exemple.astro), pour un paragraphe posé en `set:html`. */
 import { libelleDp, libellesTrame } from './libelles-trame';
-const brut = (t: string) => t.replace(/<[^>]+>/g, '');
-const esc = (t: string) => brut(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// D7 (sites 17, 25, 3) : sans marqueur, le résumé est rendu tel quel (Clamp l'échappait une 2e fois : « &amp;amp; ») ;
+// un résumé en HTML garde ses balises (liens), un résumé en texte est échappé (même règle que Clamp.astro).
 export function exempleEnLigne(resume: string, kind: string, lang: string): string {
   const [avant, ex, apres = ''] = resume.split(/<!--\/?ex-->/);
-  if (ex === undefined) return esc(resume);
+  if (ex === undefined) return resume;
+  const esc = /<[a-z/][^>]*>/i.test(resume) ? (t: string) => t : (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return `${esc(avant)}<span data-exemple-texte="${kind}"><strong>${libelleDp(libellesTrame(lang).exempleTitre, lang)}</strong> ${esc(ex)}</span>${esc(apres)}`;
 }

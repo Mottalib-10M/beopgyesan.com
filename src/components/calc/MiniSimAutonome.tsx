@@ -14,12 +14,14 @@
  * choice » ailleurs, repli des réglages qui a l'air d'un bouton).
  * 2026-11-27 : mêmes changements que MiniSim (`out.reponse` en gros, étape suivante, un clic vaut saisie, Oui / Non en
  * boutons, `decisif`, `groupeDe`, marge de l'unité, replis en boutons, pas de « ?: », spec mémoïsée).
+ * 2026-11-27 (AVANT-APRES-3) : mêmes changements que MiniSim (bouton d'exemple enfoncé, `out.ton` et sa pastille, mention
+ * selon l'origine des valeurs).
  */
 import { type ChangeEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getSpec } from '../../lib/mini-specs';
-import { avecValeur, champsExemple, deuxPoints, libelleDp, libellesTrame, mentionExemple, resultatExemple } from '../../lib/libelles-trame';
+import { avecValeur, champsExemple, deuxPoints, libelleDp, libellesTrame, ligneOrigines, mentionExemple, resultatExemple } from '../../lib/libelles-trame';
 import { localeDe, nombreBrut, parseLocaleNumber } from '../../lib/format';
-import { annoncerSaisie, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, supposeAffiche, tailleTitre, useMiniEtat, valeurDuLecteur } from '../../lib/mini-etat';
+import { annoncerSaisie, boutonExemple, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, originesValeurs, supposeAffiche, tailleTitre, TONS, useMiniEtat, valeurDuLecteur } from '../../lib/mini-etat';
 import type { MiniInput } from '../../lib/mini-types';
 
 const C = {
@@ -67,9 +69,9 @@ const REPLI_STYLE = 'inline-flex w-fit cursor-pointer list-none items-center gap
 export default function MiniSimAutonome({ kind, lang = 'en', href, locale: localeDonnee, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
   const spec = useMemo(() => getSpec(kind, lang), [kind, lang]); // mémoïsée : rendus en boucle sinon (défauts 34, 37)
   const locale = localeDonnee ?? localeDe(lang);
-  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
+  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse, reprises } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const saisi = !resultatExemple(touched);
-  useEffect(() => { if (saisi) annoncerSaisie(kind); }, [saisi, kind]);
+  useEffect(() => { if (saisi || Object.keys(parAdresse).length) annoncerSaisie(kind); }, [saisi, parAdresse, kind]); // valeur du lecteur : phrase d'exemple de la page cachée
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
@@ -77,14 +79,14 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
   const suppose = supposeAffiche(exemple, spec.exemple, v, adresse || memoire);
   const lien: [string, string] | undefined = out?.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
   const enExemple = champsExemple(visibles).length > 0 && resultatExemple(touched);
-  const masque = !!out?.verdict && enExemple; // verdict tu : rien d'autre ne le contredit (défaut 23)
+  const masque = !!out?.verdict && enExemple && !boutonExemple(visibles, touched, parAdresse); // verdict tu (défaut 23), sauf bouton d'exemple enfoncé
+  const origines = originesValeurs(visibles, touched, reprises, parAdresse);
   const ensuite = out?.ensuite ?? spec.ensuite;
   const champ = (i: MiniInput) => (enBoutons(i)
             ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium" style={{ color: C.text }}>{i.label}</legend>
-                <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, touched, o.value, parAdresse); return (
-                  <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))} className="rounded-lg border px-3 py-2 text-sm font-medium"
+                <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, o.value), ex = oui && !valeurDuLecteur(i, touched, parAdresse); return (
+                  <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} data-par-exemple={ex ? '' : undefined} onClick={() => set(i.id)(Number(o.value))} className="rounded-lg border px-3 py-2 text-sm font-medium"
                     style={oui ? { background: C.link, borderColor: C.link, color: '#fff' } : { background: '#fff', borderColor: C.border, color: C.text }}>{o.label}</button>); })}</div>
-                {!valeurDuLecteur(i, touched, parAdresse) && <p data-choix-exemple className="mt-1 text-xs" style={{ color: C.muted }}>{libelleDp(lib.exempleTitre, lang)} {valeur(i)}</p>}
                 {i.help && <p className="mt-1 text-xs" style={{ color: C.muted }}>{i.help}</p>}</fieldset>
             : i.options
             ? <div key={i.id}><label htmlFor={fid(i.id)} className="mb-1 block text-sm font-medium" style={{ color: C.text }}>{i.label}</label>
@@ -129,9 +131,14 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
                 <button key={r} type="button" data-rapide={r} className="rounded-full border bg-white px-3 py-1 text-xs font-medium" style={{ borderColor: C.border, color: C.link }} onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
             </div>
           ) : (<>
-          {!out.vide && enExemple && (() => { const m = mentionExemple(lang, visibles, suppose); return <p data-exemple className="mb-2 text-xs leading-snug" style={{ color: C.muted }}><strong className="font-semibold">{m.titre.replace(/[.。]$/, '')}</strong>. {m.aide}</p>; })()}
+          {!out.vide && (origines?.siens.length
+            ? <p data-exemple={origines.exemples.length ? '' : undefined} data-reprises={origines.exemples.length ? undefined : ''} className="mb-2 text-xs leading-snug" style={{ color: C.muted }}>
+                {ligneOrigines(lang, origines.siens.map((i) => `${libelleDp(i.label, lang)} ${valeur(i)}`), origines.exemples.map((i) => `${libelleDp(i.label, lang)} ${valeur(i)}`))
+                  .map(([t, x]) => <span key={t}><strong className="font-semibold">{t}</strong> {x} </span>)}</p>
+            : enExemple && (() => { const m = mentionExemple(lang, visibles, suppose); return <p data-exemple className="mb-2 text-xs leading-snug" style={{ color: C.muted }}><strong className="font-semibold">{m.titre.replace(/[.。]$/, '')}</strong>. {m.aide}</p>; })())}
           {out.reponse && !masque ? (<>
-            <p data-reponse className={`mt-1 font-bold leading-tight [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`} style={{ color: C.text }}>{out.reponse}</p>
+            {out.ton && <span data-pastille={out.ton} className="inline-block rounded px-1.5 py-px text-xs font-bold uppercase tracking-wide" style={{ color: TONS[out.ton].texte, background: TONS[out.ton].fond }}>{lib.tons[out.ton]}</span>}
+            <p data-reponse data-ton={out.ton} className={`mt-1 font-bold leading-tight [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`} style={{ color: out.ton ? TONS[out.ton].texte : C.text }}>{out.reponse}</p>
             <p data-seuil className="mt-1 text-sm" style={{ color: C.muted }}>{libelleDp(out.head[0], lang)} <span className="tabular-nums font-semibold" style={{ color: C.text }}>{out.head[1]}</span></p>
           </>) : (<>
             {!(masque && out.reponse) && <p className="text-sm font-medium" style={{ color: C.muted }}>{out.head[0]}</p>}{/* seuil seul : point 50 */}

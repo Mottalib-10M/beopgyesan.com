@@ -36,7 +36,7 @@ export default defineGuide({
     h1: '민사소송 비용 2026: 이겼을 때와 졌을 때의 총비용',
     intro: (h) => {
       const e = issue(h, EX.soga);
-      return `소가 ${h.man(EX.soga)} 민사소송에서 지면 내 비용에 더해 상대방 변호사비로 최대 ${h.won(e.cap)}을 물어줄 수 있습니다. 이겨도 내 수임료 가운데 돌려받는 몫은 같은 한도 안입니다.`;
+      return `소가를 넣으면 지면 물어줄 돈과 이기면 돌려받는 돈이 바로 나옵니다. <!--ex-->소가 ${h.man(EX.soga)} 민사소송에서 지면 내 비용에 더해 상대방 변호사비로 최대 ${h.won(e.cap)}을 물어줄 수 있습니다. 이겨도 내 수임료 가운데 돌려받는 몫은 같은 한도 안입니다.<!--/ex-->`;
     },
     resume: (h) => {
       const e = issue(h, EX.soga);
@@ -99,7 +99,7 @@ ${h.table(['소가', '1심 법원 비용', '상대방 변호사비 한도', '원
     h1: 'Civil lawsuit cost Korea 2026: total cost if you win or lose',
     intro: (h) => {
       const e = issue(h, EX.soga);
-      return `Lose a ${h.won(EX.soga)} civil lawsuit in Korea and, on top of your own costs, you may repay up to ${h.won(e.cap)} of the other side's lawyer fee. Win it and the part of your own fee you get back is held to the same cap.`;
+      return `Enter the amount claimed to see what you pay if you lose and what you get back if you win. <!--ex-->Lose a ${h.won(EX.soga)} civil lawsuit in Korea and, on top of your own costs, you may repay up to ${h.won(e.cap)} of the other side's lawyer fee. Win it and the part of your own fee you get back is held to the same cap.<!--/ex-->`;
     },
     resume: (h) => {
       const e = issue(h, EX.soga);

@@ -8,13 +8,15 @@ import { zoneLabels, speedLabel, otherLabels } from './gwatae';
 const Tr = P.traffic;
 const INF = ['speed20', 'speed40', 'speed60', 'speed80', 'speed100', 'speedMax', 'signal', 'phone', 'parking'] as const;
 const ZONES = ['normal', 'school', 'senior'] as const;
+/** Libellés des infractions, dans l'ordre des options (le résultat nomme l'infraction choisie : tour 11). */
+const noms = (l: L) => [0, 1, 2, 3, 4].map((i) => speedLabel(i, l)).concat(speedLabel(5, l, true), otherLabels(l));
 
 export default (l: L): MiniSpec => ({
   title: T(l, '범칙금·벌점 계산기', 'Korean traffic ticket and points calculator'),
   cta: '',
   exemple: T(l, '예: 일반 도로에서 제한속도보다 시속 20~40km 빨리 달려 경찰에게 단속된 승용차 운전자', 'Example: a car driver stopped by police for going 30 km/h over the limit on an ordinary road'),
   inputs: [
-    { id: 'inf', label: T(l, '위반 내용', 'Offence'), def: 1, options: [0, 1, 2, 3, 4].map((i) => speedLabel(i, l)).concat(speedLabel(5, l, true), otherLabels(l)).map((label, i) => ({ value: String(i), label })) },
+    { id: 'inf', label: T(l, '위반 내용', 'Offence'), def: 1, options: noms(l).map((label, i) => ({ value: String(i), label })) },
     { id: 'zone', label: T(l, '장소', 'Where'), def: 0, options: zoneLabels(l).map((label, i) => ({ value: String(i), label })) },
     { id: 'etape', label: T(l, '딱지 받고 며칠째에 내나요?', 'Paying how many days after the ticket?'), def: 1, showIf: (v: Record<string, number>) => v.inf !== 4 && v.inf !== 5, options: [
       { value: '1', label: T(l, `1차 납부기한 (${num(Tr.beomchikDays1, l)}일) 안`, `Within the first ${num(Tr.beomchikDays1, l)} days`) },
@@ -50,7 +52,7 @@ export default (l: L): MiniSpec => ({
       : T(l, `벌점이 모여 ${num(Tr.pointsSuspendFrom, l)}점이 되면 정지`, `From ${num(Tr.pointsSuspendFrom, l)} accumulated points`)]);
     if (a.gwatae) rows.push([T(l, '딱지가 아니라 카메라 단속 우편 고지서였다면: 과태료', 'If it was a camera notice by post instead: owner fine'), T(l, `${won(a.gwatae, l)}, 벌점 없음`, `${won(a.gwatae, l)}, no points`)]);
     return {
-      head: [T(l, '경찰이 직접 준 딱지(범칙금)', 'Ticket handed over by police'), won(t.total, l)],
+      head: [T(l, `${noms(l)[inf] ?? ''}: 경찰이 직접 준 딱지(범칙금)`, `${noms(l)[inf] ?? ''}: ticket handed over by police`), won(t.total, l)],
       rows,
       go: [T(l, '우편 고지서(카메라 단속)를 받았나요? → 과태료 계산하기', 'Got a camera notice by post? Work out the owner fine'), T(l, '/ko/gwataeryo/', '/en/administrative-fine/')] as [string, string],
       alert: zone > 0 && !a.zoneDouble ? T(l, '이 위반은 보호구역 가중 금액표에 없어 일반 도로 금액을 적용했습니다.', 'This offence has no protection-zone rate, so the ordinary-road amount applies.') : T(l, '승용차 금액입니다. 오토바이·승합·화물차는 금액이 다릅니다. 경찰이 현장에서 준 딱지가 범칙금이고, 우편으로 온 카메라 단속은 과태료(벌점 없음)입니다.', 'Car amounts: motorcycles, vans and lorries pay different amounts. A ticket handed over by police is a beomchikgeum; a camera notice by post is an owner fine with no points.'),

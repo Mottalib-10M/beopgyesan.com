@@ -473,7 +473,8 @@ for f in sorted(x for x in glob.glob(f'{site}/{sortie}/**/index.html', recursive
     # ---- §17.9 : un libellé de trame ne dit jamais où se trouve un autre élément (2026-11-26) ----
     # « Type your own figures above » alors que les champs sont à côté (ordinateur) ou dessous (outil du site) :
     # 3 testeurs sur 3 sur debtoptionscheck.co.uk. On lit la mention d'exemple, l'invite, la mémoire, la ligne fixe.
-    for _bloc in re.findall(r'<(p|div|span)\b[^>]*\bdata-(?:exemple|attente|memoire|fixe|en-direct)\b[^>]*>(.*?)</\1>', doc, re.S):
+    # D7 (site 23) : `data-exemple-texte` / `data-exemple-page` portent le TEXTE d'exemple du site, pas un libellé : exclus.
+    for _bloc in re.findall(r'<(p|div|span)\b[^>]*\bdata-(?:exemple|attente|memoire|fixe|en-direct)(?![\w-])[^>]*>(.*?)</\1>', doc, re.S):
         _t = html.unescape(strip_tags(_bloc[1]))
         _m = POSITION.search(_t)
         if _m:

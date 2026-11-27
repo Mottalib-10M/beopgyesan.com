@@ -30,17 +30,17 @@ const DEUX = [MiniSim, MiniSimAutonome];
 
 describe('1. valeur venue de l’adresse = choix du lecteur', () => {
   it('bouton enfoncé, sans « Exemple : … », sans compter comme saisie', () => {
-    expect(choixPresse(MARIE, { mar: 2 }, {}, '2')).toBe(false);
-    expect(choixPresse(MARIE, { mar: 2 }, {}, '2', { mar: true })).toBe(true);
-    expect(choixPresse(MARIE, { mar: 2 }, {}, '1', { mar: true })).toBe(false);
+    // 27f (AVANT-APRES-3 §1) : la valeur montrée est toujours enfoncée ; l'adresse la fait « du lecteur » (pas `data-par-exemple`).
+    expect(choixPresse(MARIE, { mar: 2 }, '2')).toBe(true);
+    expect(choixPresse(MARIE, { mar: 2 }, '1')).toBe(false);
     expect(valeurDuLecteur(MARIE, {}, { mar: true })).toBe(true);
     expect(valeurDuLecteur(MARIE, {}, { autre: true })).toBe(false);
   });
-  it('les deux composants passent `parAdresse` au bouton et à la ligne « Exemple : … »', () => {
+  it('les deux composants passent `parAdresse` au bouton (`data-par-exemple`) ; plus de ligne « Exemple : … » (27f)', () => {
     for (const f of ['components/calc/MiniSim.tsx', 'components/calc/MiniSimAutonome.tsx']) {
       const s = src(f);
-      expect(s, f).toContain('choixPresse(i, v, touched, o.value, parAdresse)');
-      expect(s, f).toMatch(/\{!valeurDuLecteur\(i, touched, parAdresse\) && <p data-choix-exemple/);
+      expect(s, f).toContain('ex = oui && !valeurDuLecteur(i, touched, parAdresse)');
+      expect(s, f).not.toContain('data-choix-exemple');
     }
     const m = src('lib/mini-etat.ts');
     expect(m.slice(m.indexOf('useEffect('), m.indexOf('}, [spec]'))).toContain('setParAdresse(Object.fromEntries(Object.keys(adresse)');

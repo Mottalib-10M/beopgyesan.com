@@ -36,7 +36,7 @@ export default defineGuide({
     h1: '지급명령 비용 2026: 신청 비용과 이의 뒤 추가 비용',
     intro: (h) => {
       const c = cas(h, 10_000_000, false), e = cas(h, 10_000_000, true);
-      return `${h.man(10_000_000)}을 받을 채권자가 채무자 1명을 상대로 지급명령을 신청하면 법원에 ${h.won(c.j.total)}을 냅니다(전자소송이면 ${h.won(e.j.total)}). 채무자가 이의하면 소송으로 바뀌고 인지대 차액 ${h.won(c.plusInji)}을 더 냅니다.`;
+      return `청구 원금을 넣으면 신청 비용과, 채무자가 이의했을 때 더 낼 돈이 바로 나옵니다. <!--ex-->${h.man(10_000_000)}을 받을 채권자가 채무자 1명을 상대로 지급명령을 신청하면 법원에 ${h.won(c.j.total)}을 냅니다(전자소송이면 ${h.won(e.j.total)}). 채무자가 이의하면 소송으로 바뀌고 인지대 차액 ${h.won(c.plusInji)}을 더 냅니다.<!--/ex-->`;
     },
     resume: (h) => {
       const c = cas(h, 10_000_000, false);
@@ -102,7 +102,7 @@ ${h.table(['청구 원금', '낸 인지대', '소장 인지대', '보정할 차�
     h1: 'Payment order Korea 2026: filing cost and cost after an objection',
     intro: (h) => {
       const c = cas(h, 10_000_000, false), e = cas(h, 10_000_000, true);
-      return `A creditor owed ${h.won(10_000_000)} who files a payment order against one debtor pays the court ${h.won(c.j.total)} (${h.won(e.j.total)} online). If the debtor objects, the case becomes a lawsuit and the creditor tops up the stamp by ${h.won(c.plusInji)}.`;
+      return `Enter the amount owed to see the filing cost and what you add if the debtor objects. <!--ex-->A creditor owed ${h.won(10_000_000)} who files a payment order against one debtor pays the court ${h.won(c.j.total)} (${h.won(e.j.total)} online). If the debtor objects, the case becomes a lawsuit and the creditor tops up the stamp by ${h.won(c.plusInji)}.<!--/ex-->`;
     },
     resume: (h) => {
       const c = cas(h, 10_000_000, false);

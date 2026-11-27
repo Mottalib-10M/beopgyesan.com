@@ -18,7 +18,8 @@ const CODE = /^[\p{L}\d.\-/]*\d[\p{L}\d.\-/]*$/u;
 function nature(valeur: string): 'devise' | 'taux' | 'code' | 'texte' {
   const v = valeur.trim();
   if (DEVISE.test(v)) return 'devise';
-  if (TAUX.test(v)) return 'taux';
+  // D7 (site 24) : « 90% in under a week » est une phrase (délai), pas un taux ; un taux a deux mots au plus (« 70 % des Einkommens »).
+  if (TAUX.test(v) && (v.match(/\p{L}+/gu) ?? []).length <= 2) return 'taux';
   return CODE.test(v) ? 'code' : 'texte';
 }
 
@@ -62,9 +63,9 @@ const specDe = (out: MiniOut, extra: Partial<MiniSpec> = {}) => (): MiniSpec => 
 describe('D5. argent d’abord, barème dans « Détails »', () => {
   it('nature d’une ligne : devise, taux, code, texte', () => {
     for (const v of ['500 €', '€1,012', '1 012 €', 'Sie zahlen 428 €', '£95', '12 500 kr', '300 zł', 'CHF 40', 'R 1 200', '$0']) expect(nature(v), v).toBe('devise');
-    for (const v of ['60 %', '70%', '7,5 %']) expect(nature(v), v).toBe('taux');
+    for (const v of ['60 %', '70%', '7,5 %', '70 % des Einkommens', 'bis 30 %']) expect(nature(v), v).toBe('taux');
     for (const v of ['1.1', 'LOC020', '2026-12-01', '14']) expect(nature(v), v).toBe('code');
-    for (const v of ['Included', 'No fee: write 0 under fees paid', '3 Wochen', 'HM Land Registry']) expect(nature(v), v).toBe('texte');
+    for (const v of ['Included', 'No fee: write 0 under fees paid', '3 Wochen', 'HM Land Registry', '90% in under a week']) expect(nature(v), v).toBe('texte');
   });
   it('témoin : l’ordre d’avant (Befund, taux, puis la caisse) est refusé ; celui d’après passe', () => {
     const avant = lignesHorsRegle(['krone'], specDe(AVANT), ['de']);

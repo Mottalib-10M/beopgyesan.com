@@ -49,6 +49,13 @@
  *   valeurs viennent de l'adresse ; un bloc `<Exemple>` de la page se replie à la première saisie (`annoncerSaisie`) ;
  * - « Details » / « Sources » en boutons avec chevron ; pas de « ?: » ; année sans séparateur (`groupeDe`) ; gros
  *   chiffre sans mot coupé (`tailleTitre`) ; spec mémoïsée (rendus en boucle, défauts 34, 37).
+ *
+ * 2026-11-27 (AVANT-APRES-3, validé par l'éditeur) :
+ * - le bouton de la valeur d'exemple est enfoncé dès l'arrivée (`data-par-exemple`), plus de ligne « Exemple : Non » ; un
+ *   clic sur lui vaut réponse ; un verdict d'exemple se montre quand un tel bouton le dit, toujours sous la mention ;
+ * - `out.ton` : pastille (« Oui », « Attention », « Non ») et couleur de la réponse en gros ; sans ton, neutre ;
+ * - mention selon l'origine des valeurs : « Vos réponses, reprises de la page précédente : … », ou « Votre réponse : … .
+ *   Encore un exemple : … » ; une valeur du lecteur cache la phrase d'exemple de la page.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { passerAuJourDuLecteur } from '../../lib/today';
@@ -57,10 +64,10 @@ import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { getSpec } from '../../lib/mini-specs';
 import MentionExemple from './MentionExemple';
-import { avecValeur, champsExemple, deuxPoints, libelleDp, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
+import { avecValeur, champsExemple, deuxPoints, libelleDp, libellesTrame, ligneOrigines, resultatExemple } from '../../lib/libelles-trame';
 import { formatNumber } from '../../lib/format';
-import { annoncerSaisie, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, supposeAffiche, tailleTitre, useMiniEtat, valeurDuLecteur } from '../../lib/mini-etat';
-import type { MiniInput } from '../../lib/mini-types';
+import { annoncerSaisie, boutonExemple, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, originesValeurs, supposeAffiche, tailleTitre, TONS, useMiniEtat, valeurDuLecteur } from '../../lib/mini-etat';
+import type { MiniInput, Ton } from '../../lib/mini-types';
 
 interface Props { kind: string; lang?: string; href?: string; title?: string; idPrefix?: string; defaults?: Record<string, number>; saisiParLeLecteur?: boolean;
   /** Champs donnés par la page (État ou pays de la page) : l'outil part de `defaults[id]` (sinon `def`) ; le lecteur peut en changer. */
@@ -78,26 +85,28 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   const [jour, setJour] = useState(0);
   useEffect(() => { if (passerAuJourDuLecteur()) setJour(1); }, []);
   const spec = useMemo(() => (jour ? { ...getSpec(kind, lang) } : getSpec(kind, lang)), [kind, lang, jour]);
-  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
+  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse, reprises } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const saisi = !resultatExemple(touched);
-  useEffect(() => { if (saisi) annoncerSaisie(kind); }, [saisi, kind]);
+  // Une valeur du lecteur (saisie, mémoire, adresse) cache la phrase d'exemple de la page (AVANT-APRES-3 §3).
+  useEffect(() => { if (saisi || Object.keys(parAdresse).length) annoncerSaisie(kind); }, [saisi, parAdresse, kind]);
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
   const champ = (i: MiniInput) => (enBoutons(i)
     ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium text-navy-700">{i.label}</legend>
-        <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, touched, o.value, parAdresse); return (
-          <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))}
+        <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, o.value), ex = oui && !valeurDuLecteur(i, touched, parAdresse); return (
+          <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} data-par-exemple={ex ? '' : undefined} onClick={() => set(i.id)(Number(o.value))}
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${oui ? 'border-accent-600 bg-accent-600 text-white' : 'border-navy-300 bg-white text-navy-800 hover:border-accent-500'}`}>{o.label}</button>); })}</div>
-        {!valeurDuLecteur(i, touched, parAdresse) && <p data-choix-exemple className="mt-1 text-xs text-navy-600">{libelleDp(lib.exempleTitre, lang)} {valeurAffichee(i, v[i.id], lang)}</p>}
         {i.help && <p className="mt-1 text-xs text-navy-500">{i.help}</p>}</fieldset>
     : i.options
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={optionsDe(i)!} help={i.help} />
     : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} lang={lang} groupe={groupeDe(i)} />);
   const lien: [string, string] | undefined = out?.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
   const enExemple = champsExemple(visibles).length > 0 && resultatExemple(touched);
-  /** Verdict tu tant que c'est l'exemple : rien d'autre ne le contredit (alerte, lignes, étape suivante, défaut 23). */
-  const masque = !!out?.verdict && enExemple;
+  /** Verdict tu tant que c'est l'exemple : rien d'autre ne le contredit (alerte, lignes, étape suivante, défaut 23). Sauf
+   *  si un bouton enfoncé par l'exemple dit avec quoi il est calculé : montré sous la mention (AVANT-APRES-3 §1). */
+  const masque = !!out?.verdict && enExemple && !boutonExemple(visibles, touched, parAdresse);
+  const origines = originesValeurs(visibles, touched, reprises, parAdresse);
   const ensuite = out?.ensuite ?? spec.ensuite;
   const bouton = 'font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800';
   return (
@@ -134,9 +143,14 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
                 <button key={r} type="button" data-rapide={r} className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
             </div>
           ) : (<>
-            {!out.vide && <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={supposeAffiche(exemple, spec.exemple, v, adresse || memoire)} />}
+            {!out.vide && (origines?.siens.length
+              ? <p data-exemple={origines.exemples.length ? '' : undefined} data-reprises={origines.exemples.length ? undefined : ''} className="mb-2 text-xs leading-snug text-navy-600">
+                  {ligneOrigines(lang, origines.siens.map((i) => `${libelleDp(i.label, lang)} ${valeurAffichee(i, v[i.id], lang)}`), origines.exemples.map((i) => `${libelleDp(i.label, lang)} ${valeurAffichee(i, v[i.id], lang)}`))
+                    .map(([t, x]) => <span key={t}><strong className="font-semibold">{t}</strong> {x} </span>)}</p>
+              : <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={supposeAffiche(exemple, spec.exemple, v, adresse || memoire)} />)}
             {out.reponse && !masque ? (<>
-              <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`}>{out.reponse}</p>
+              {out.ton && <Pastille ton={out.ton} lang={lang} />}
+              <p data-reponse data-ton={out.ton} style={out.ton ? { color: TONS[out.ton].texte } : undefined} className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`}>{out.reponse}</p>
               <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(out.head[0], lang)} <span className="tabular-nums font-semibold text-navy-900">{out.head[1]}</span></p>
             </>) : (<>
               {/* Verdict tu d'une réponse : le seuil (« Nötig ») seul, sans valeur, n'a pas de sens (point 50). */}
@@ -175,6 +189,11 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     </div>
   );
 }
+
+/** Pastille du ton (AVANT-APRES-3 §2) : le mot dit le ton, la couleur ne le dit pas seule. Aussi pour `<Head ton>` (kit). */
+export const Pastille = ({ ton, lang }: { ton: Ton; lang?: string }) => (
+  <span data-pastille={ton} className="inline-block rounded px-1.5 py-px text-xs font-bold uppercase tracking-wide" style={{ color: TONS[ton].texte, background: TONS[ton].fond }}>{libellesTrame(lang).tons[ton]}</span>
+);
 
 /** Titre d'un repli du résultat (« Details », « Sources ») qui a l'air d'un bouton : bordure, chevron (défaut 39). */
 export const REPLI = 'inline-flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-md border border-accent-300 bg-white px-3 py-1.5 text-sm font-medium text-accent-700 hover:border-accent-500 [&::-webkit-details-marker]:hidden';

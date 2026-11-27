@@ -26,8 +26,8 @@ const ENSUITE: Record<string, Record<Lang, string> | { sans: string }> = {
     ko: '통장이 막혔다면 은행에 압류금지 금액이라고 알리고, 그래도 안 풀리면 압류명령을 보낸 법원에 「압류금지채권 범위변경」을 신청합니다 (신청서는 법원 민원실). 무료 상담: 대한법률구조공단 132.',
     en: 'If your account is frozen, tell the bank the protected amount cannot be seized; if it stays frozen, ask the court that issued the seizure order to narrow it (form at the court’s civil desk). Free advice: Korea Legal Aid Corporation, 132.' },
   beomchik: { // beomchikgeum : 도로교통법 제164조, 제165조
-    ko: `납부통고서(딱지)를 받은 날부터 ${Tr.beomchikDays1}일 안에 냅니다. 넘기면 다음 ${Tr.beomchikDays2}일 동안 ${Math.round(Tr.beomchikSecondSurcharge * 100)}%를 더해 내고, 그래도 안 내면 즉결심판이 청구됩니다.`,
-    en: `Pay within ${Tr.beomchikDays1} days of receiving the ticket. After that, pay ${Math.round(Tr.beomchikSecondSurcharge * 100)}% more within the next ${Tr.beomchikDays2} days; if still unpaid, the case goes to summary court.` },
+    ko: `납부통고서(딱지)를 받은 날부터 ${Tr.beomchikDays1}일 안에 은행이나 우체국에서 냅니다. 넘기면 다음 ${Tr.beomchikDays2}일 동안 ${Math.round(Tr.beomchikSecondSurcharge * 100)}%를 더해 내고, 그래도 안 내면 즉결심판이 청구됩니다.`,
+    en: `Pay at a bank or post office within ${Tr.beomchikDays1} days of receiving the ticket. After that, pay ${Math.round(Tr.beomchikSecondSurcharge * 100)}% more within the next ${Tr.beomchikDays2} days; if still unpaid, the case goes to summary court.` },
   byeonhosa: { // minsa-sosong : 민사소송법 제110조
     ko: '이긴 뒤 법원에 「소송비용액 확정신청」을 해 금액을 정해야 변호사비를 상대방에게서 받습니다.',
     en: 'After you win, apply to the court to fix the costs (소송비용액 확정신청); only then can you collect the lawyer’s fee from the other side.' },

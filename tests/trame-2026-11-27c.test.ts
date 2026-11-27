@@ -29,7 +29,7 @@ describe('1. mémoire entre pages : tout ou exemple, jamais un mélange silencie
     const tous = [LAND, LON, { ...HYRA, remember: 'ndc-hyra' }, { ...BARN, remember: 'ndc-barn' }];
     const v = { lon: 23500, hyra: 6000, barn: 1, land: 1 };
     expect(reprisSaisis(tous, v, { lon: 23500, hyra: 6000, barn: 1, land: 1 })).toEqual(['lon', 'hyra', 'barn']);
-    expect(reprisSaisis([LON, HYRA], v, { lon: 23500 }, { hyra: 6000 })).toEqual(['lon']);
+    expect(reprisSaisis([LON, HYRA], v, { lon: 23500 }, { hyra: 6000 })).toEqual(['lon', 'hyra']); // 27f : l'adresse compte dans un cas complet
   });
   it('champ donné par la page (`locked`) ou caché (`showIf`) : ne manque pas', () => {
     const v = { lon: 23500, hyra: 8000, barn: 1 };
@@ -61,6 +61,14 @@ describe('1. mémoire entre pages : tout ou exemple, jamais un mélange silencie
     expect(rememberDivergents(['a', 'c'], g, ['sv'])).toEqual([]);
     expect(rememberDivergents(['a', 'b'], g, ['sv'])).toEqual(['ndc-hyra (sv) : a.hyra [kr/mån] ≠ b.boende [kr/år]']);
     expect(rememberDivergents(['c', 'd'], g, ['sv'])).toEqual(['ndc-barn (sv) : c.barn [1,2] ≠ d.barn [0,1,2]']);
+    // D7 : liste partielle des mêmes options (pays) sous la même clé → admise, dans les deux sens ; autre libellé → refusé.
+    const PAYS = [{ value: '1', label: 'SE' }, { value: '2', label: 'NO' }, { value: '3', label: 'FI' }];
+    specs.e = { title: 'E', cta: '', inputs: [{ ...LAND, options: PAYS }], run: () => ({ head: ['x', '1'], rows: [] }) };
+    specs.f = { title: 'F', cta: '', inputs: [{ ...LAND, options: [{ value: '4', label: 'DK' }, { value: '2', label: 'NO' }] }], run: () => ({ head: ['x', '1'], rows: [] }) };
+    specs.h = { title: 'H', cta: '', inputs: [LAND], run: () => ({ head: ['x', '1'], rows: [] }) };
+    expect(rememberDivergents(['e', 'h'], g, ['sv'])).toEqual([]);
+    expect(rememberDivergents(['h', 'e'], g, ['sv'])).toEqual([]);
+    expect(rememberDivergents(['e', 'f'], g, ['sv'])).toEqual(['ndc-land (sv) : e.land [1,2,3] ≠ f.land [2,4]']);
   });
 });
 
@@ -69,19 +77,28 @@ describe('1. mémoire entre pages : tout ou exemple, jamais un mélange silencie
 function rememberDivergents(kinds: string[], getSpec: (k: string, l: string) => MiniSpec, langues: string[]) {
   const fautes: string[] = [];
   for (const l of langues) {
-    const vu = new Map<string, [string, string]>();
+    const vu = new Map<string, [string, MiniInput][]>();
     for (const k of kinds) {
       let s: MiniSpec; try { s = getSpec(k, l); } catch { continue; }
       for (const i of s.inputs) {
         if (!i.remember) continue;
-        const sens = [i.unit, (i.options ?? []).map((o) => o.value).filter((x) => x !== '0' || !i.choisir).sort().join(',')].filter(Boolean).join(' ; ');
-        const avant = vu.get(i.remember);
-        if (!avant) vu.set(i.remember, [`${k}.${i.id}`, sens]);
-        else if (avant[1] !== sens) fautes.push(`${i.remember} (${l}) : ${avant[0]} [${avant[1]}] ≠ ${k}.${i.id} [${sens}]`);
+        const avant = vu.get(i.remember) ?? [];
+        const autre = avant.find(([, a]) => !memeSens(a, i));
+        if (autre) fautes.push(`${i.remember} (${l}) : ${autre[0]} [${sens(autre[1])}] ≠ ${k}.${i.id} [${sens(i)}]`);
+        else vu.set(i.remember, [...avant, [`${k}.${i.id}`, i]]);
       }
     }
   }
   return fautes;
+}
+// D7 (site 2) : une liste partielle (un sous-ensemble des mêmes options, même libellé) garde le sens : valeurRetenue
+// (mini-etat.ts) écarte déjà une valeur hors de la liste. Unité différente, ou même valeur sous un autre libellé → refusé.
+const paires = (i: MiniInput) => (i.options ?? []).filter((o) => o.value !== '0' || !i.choisir).map((o) => `${o.value}=${o.label}`);
+const sens = (i: MiniInput) => [i.unit, (i.options ?? []).map((o) => o.value).filter((x) => x !== '0' || !i.choisir).sort().join(',')].filter(Boolean).join(' ; ');
+function memeSens(a: MiniInput, b: MiniInput) {
+  if ((a.unit ?? '') !== (b.unit ?? '') || !a.options !== !b.options) return false;
+  const [pa, pb] = [paires(a), paires(b)];
+  return pa.every((x) => pb.includes(x)) || pb.every((x) => pa.includes(x));
 }
 
 describe('2. verdict tu : pas de ligne secondaire orpheline (point 50)', () => {
@@ -132,7 +149,10 @@ describe('7. exemple gardé dans le paragraphe citable (check-seo §21, 120 mots
     const r = exempleEnLigne('Kronofogden lämnar ett förbehållsbelopp. <!--ex-->Maria tjänar 23 500 kr & betalar 8 000 kr i hyra.<!--/ex--> Resten går till skulden.', 'se-lon', 'sv');
     expect(r).toBe('Kronofogden lämnar ett förbehållsbelopp. <span data-exemple-texte="se-lon"><strong>Exempel:</strong> Maria tjänar 23 500 kr &amp; betalar 8 000 kr i hyra.</span> Resten går till skulden.');
     expect(r).not.toMatch(/<\/?(p|div|details)\b/);
-    expect(exempleEnLigne('Sans exemple <b>ici</b>.', 'k', 'fr')).toBe('Sans exemple ici.');
+    // D7 : sans marqueur, rendu tel quel (Clamp échappe un texte brut : pas de « &amp;amp; ») ; liens d'un résumé HTML gardés.
+    expect(exempleEnLigne('Sans exemple <b>ici</b>.', 'k', 'fr')).toBe('Sans exemple <b>ici</b>.');
+    expect(exempleEnLigne('Frais & taxes.', 'k', 'fr')).toBe('Frais & taxes.');
+    expect(exempleEnLigne('Voir <a href="/fr/x/">la loi</a> & <!--ex-->Marc paie 5 €<!--/ex--> fin.', 'k', 'fr')).toMatch(/^Voir <a href="\/fr\/x\/">la loi<\/a> & <span data-exemple-texte="k"><strong>Exemple[\s\u00a0\u202f]:<\/strong> Marc paie 5 €<\/span> fin\.$/);
     expect(exempleEnLigne('A <!--ex-->B<!--/ex-->', 'k', 'fr')).toMatch(/<strong>Exemple[\s\u00a0\u202f]:<\/strong> B/);
   });
   it('<Exemple enLigne> : un <span> dans le paragraphe, même étiquette ; le bloc replié reste la forme par défaut', () => {

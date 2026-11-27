@@ -33,7 +33,7 @@ export default defineGuide({
     title: '변호사 비용 2026: 착수금·성공보수와 소송비용 산입 한도',
     description: `변호사 비용 2026: 착수금과 성공보수는 계약으로 정하지만, 소송비용으로 인정되는 변호사비는 심급마다 최저 ${formatMan(C.lawyerFeeMin, 'ko')}부터 소가별 한도가 있습니다.`,
     h1: '변호사 비용 2026: 수임료 구조와 돌려받는 한도',
-    intro: (h) => `변호사 수임료에는 법정 요금표가 없고 계약으로 정합니다. 다만 소송에서 진 사람이 물어주는 변호사비는 소가 ${h.man(50_000_000)}일 때 심급마다 ${h.won(h.M.lawyerFeeCap(50_000_000))}처럼 대법원규칙의 한도로 묶입니다.`,
+    intro: (h) => `변호사 수임료에는 법정 요금표가 없고 계약으로 정합니다. 다만 소송에서 진 사람이 물어주는 변호사비는 대법원규칙의 한도로 묶입니다. <!--ex-->소가 ${h.man(50_000_000)}이면 심급마다 ${h.won(h.M.lawyerFeeCap(50_000_000))}까지입니다.<!--/ex-->`,
     resume: (h) => `변호사 보수에는 법으로 정한 요금표가 없습니다. 의뢰인과 변호사가 사건을 맡길 때 내는 착수금, 결과에 따라 주는 성공보수, 시간 단위 보수 등을 계약으로 정하므로, 어떤 금액이든 사무실마다 다른 견적일 뿐입니다. 법이 숫자를 정하는 곳은 소송에서 진 쪽이 이긴 쪽의 변호사비를 얼마까지 물어주느냐입니다. 변호사보수의 소송비용 산입에 관한 규칙 제3조와 별표는 소가에 따라 누진으로 한도를 정하는데, 소가 ${h.man(3_000_000)} 이하는 ${h.won(C.lawyerFeeMin)}, ${h.man(50_000_000)}이면 ${h.won(h.M.lawyerFeeCap(50_000_000))}, ${h.man(100_000_000)}이면 ${h.won(h.M.lawyerFeeCap(100_000_000))}입니다. 이 한도는 1심(첫 재판), 항소심, 상고심마다 따로 적용되고, 계약으로 지급했거나 지급할 금액보다 많을 수는 없습니다. 피고가 다투지 않아 무변론이나 자백으로 끝난 사건은 한도의 ${h.pct(C.lawyerFeeHalfCases, 0)}만 인정됩니다(같은 규칙 제5조). 형사사건의 성공보수 약정은 대법원 2015. 7. 23. 선고 2015다200111 전원합의체 판결 이후 사회질서에 반해 무효입니다.`,
     body: (h) => `
 <h2>수임료는 어떻게 이루어지나: 착수금, 성공보수, 시간제</h2>
@@ -96,7 +96,7 @@ ${h.table(['소가', '심급마다 한도', '세 심급 합계', '다툼 없는 
     title: 'Lawyer fees Korea 2026: retainer, success fee and fee cap',
     description: `Lawyer fees Korea 2026: retainers and success fees are set by contract, but the fee a loser repays is capped at each instance by court rules, from ${formatWon(C.lawyerFeeMin, 'en')}.`,
     h1: 'Lawyer fees Korea 2026: how fees work and what you can recover',
-    intro: (h) => `Korean lawyer fees have no official price list; they are agreed by contract. What a losing party repays is capped by Supreme Court rules, for example ${h.won(h.M.lawyerFeeCap(50_000_000))} per instance on a ${h.won(50_000_000)} claim.`,
+    intro: (h) => `Korean lawyer fees have no official price list; they are agreed by contract. What a losing party repays is capped by Supreme Court rules. <!--ex-->On a ${h.won(50_000_000)} claim, the cap is ${h.won(h.M.lawyerFeeCap(50_000_000))} per instance.<!--/ex-->`,
     resume: (h) => `Korean law sets no price list for lawyers. Client and lawyer agree in a contract on a retainer (chaksugeum, 착수금) paid up front, a success fee (seonggong bosu, 성공보수) paid on a good result, or hourly billing, so any figure you see is one office's estimate. The law steps in only on how much of the winner's lawyer fee the loser must repay. Article 3 of the Rules on lawyer fees as litigation costs and its table set a progressive cap by the amount claimed: ${h.won(C.lawyerFeeMin)} for claims up to ${h.won(3_000_000)}, ${h.won(h.M.lawyerFeeCap(50_000_000))} for ${h.won(50_000_000)}, and ${h.won(h.M.lawyerFeeCap(100_000_000))} for ${h.won(100_000_000)}. The cap applies separately at first instance, on appeal and at the Supreme Court, and never exceeds the fee paid or payable under the contract. Where the defendant did not contest and judgment followed a confession or no defence, only ${h.pct(C.lawyerFeeHalfCases, 0)} of the cap counts (art. 5). In criminal cases, success-fee agreements are void as against public order since the Supreme Court en banc ruling of 23 July 2015, case 2015Da200111.`,
     body: (h) => `
 <h2>How lawyers charge: retainer, success fee, hourly</h2>

@@ -34,6 +34,9 @@ export interface MiniInput { id: string; label: string; def: number; unit?: stri
   liste?: boolean }
 /** 2026-11-27 — ligne « Étape suivante » sous le résultat : ce que le lecteur fait maintenant, lien facultatif. */
 export interface Ensuite { texte: string; lien?: [string, string] }
+/** 2026-11-27 (AVANT-APRES-3 §2) — ton de la réponse : vert (favorable), ambre (à vérifier, à faire), rouge (non, expiré,
+ *  hors délai). Doublé d'une pastille (« Oui », « Attention », « Non ») : jamais la couleur seule. */
+export type Ton = 'favorable' | 'attention' | 'defavorable';
 export interface MiniOut { head: [string, string];
   /** 2026-11-27 (D5, testeurs d'eigenanteilrechner.de : « je lis d'abord des codes ») — l'argent payé ou reçu, dans cet
    *  ordre : sous le gros chiffre (ce que la personne paie ou reçoit), l'autre partie de la somme (caisse, État,
@@ -60,6 +63,8 @@ export interface MiniOut { head: [string, string];
    *  « Oui, éligible ») : affichée EN GROS ; `head` (le seuil, le montant) passe en ligne secondaire dessous. Un outil qui
    *  a un verdict le met ici, jamais dans une ligne grise ou une alerte qui contredirait le gros chiffre. */
   reponse?: string;
+  /** 2026-11-27 (AVANT-APRES-3 §2) — ton de `reponse` ; absent : neutre (couleur du texte, sans pastille), jamais vert. */
+  ton?: Ton;
   /** Étape suivante propre à cette réponse ; remplace `ensuite` de la spec. */
   ensuite?: Ensuite }
 export interface MiniSpec {

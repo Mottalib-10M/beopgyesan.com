@@ -24,11 +24,13 @@
  *  - `<Head reponse>` : la réponse (oui / non, éligible) en gros, `label : value` (le seuil) en ligne secondaire ;
  *  - `<EtapeSuivante>` : la ligne « Étape suivante » sous le résultat (texte + lien facultatif) ;
  *  - gros chiffre sans mot coupé : taille choisie selon le mot le plus long (`tailleTitre`), césure propre.
+ *
+ * 2026-11-27 (AVANT-APRES-3 §2) : `<Head reponse ton>` : pastille et couleur du ton, comme MiniSim ; sans ton, neutre.
  */
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { valeurEnMots } from './MiniSim';
-import { tailleTitre } from '../../lib/mini-etat';
-import type { Ensuite } from '../../lib/mini-types';
+import { Pastille, valeurEnMots } from './MiniSim';
+import { tailleTitre, TONS } from '../../lib/mini-etat';
+import type { Ensuite, Ton } from '../../lib/mini-types';
 import MentionExemple from './MentionExemple';
 import { champsExemple, libelleDp, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
 
@@ -77,16 +79,19 @@ export function Shell({ form, result, id, after, lang = 'en', exemple }: { form:
 
 /** Chiffre principal de la carte. `rappel` : texte court de la ligne de rappel quand `value` est une phrase.
  *  `verdict` : la valeur est un verdict (oui/non, éligible, la procédure) : tue tant que la carte montre l'exemple. */
-export function Head({ label, value, sub, rappel, verdict = false, reponse }: { label: string; value: string; sub?: string; rappel?: string; verdict?: boolean;
+export function Head({ label, value, sub, rappel, verdict = false, reponse, ton }: { label: string; value: string; sub?: string; rappel?: string; verdict?: boolean;
   /** La réponse (« Non : il manque 163 € ») : en gros ; `label : value` (le seuil) passe dessous, en ligne secondaire. */
-  reponse?: string }) {
+  reponse?: string;
+  /** Ton de la réponse (favorable, attention, defavorable) ; absent : neutre. */
+  ton?: Ton }) {
   const report = useContext(ChiffreCle);
   const { enExemple, lang } = useContext(EnExemple);
   useEffect(() => { report?.({ label, value: rappel ?? reponse ?? value }); }, [report, label, value, rappel, reponse]);
   const masque = verdict && enExemple;
   if (reponse && !masque) return (
     <>
-      <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(reponse, 'text-4xl')}`}>{reponse}</p>
+      {ton && <Pastille ton={ton} lang={lang} />}
+      <p data-reponse data-ton={ton} style={ton ? { color: TONS[ton].texte } : undefined} className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(reponse, 'text-4xl')}`}>{reponse}</p>
       <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(label, lang)} <span className="tabular-nums font-semibold text-navy-900">{value}</span></p>
       {sub && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
     </>

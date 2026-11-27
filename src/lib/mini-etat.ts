@@ -33,16 +33,23 @@
  *   Les champs repris ne comptent comme saisie que si TOUS les champs à valeur d'exemple que l'outil montre viennent du
  *   lecteur (`reprisSaisis`) ; sinon le résultat reste annoncé comme exemple et les valeurs reprises sont montrées
  *   comme les siennes (bouton enfoncé, comme l'adresse).
+ * 2026-11-27 (AVANT-APRES-3, validé) : le bouton de la valeur d'exemple est enfoncé dès l'arrivée (`data-par-exemple` le
+ *   distingue d'un choix) ; un cas complet repris (mémoire ou adresse) est le sien (`reprises`, ligne « Vos réponses,
+ *   reprises de la page précédente ») ; un cas partiel dit ses valeurs et celles de l'exemple (`originesValeurs`) ;
+ *   ton de la réponse (`TONS`).
  */
 import { useEffect, useMemo, useState } from 'react';
-import type { MiniInput, MiniOut, MiniSpec } from './mini-types';
+import type { MiniInput, MiniOut, MiniSpec, Ton } from './mini-types';
+import { resultatExemple } from './libelles-trame';
 
 const lire = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
-const ecrire = (k: string, x: number | null) => { try { if (x) localStorage.setItem(k, String(x)); else localStorage.removeItem(k); } catch { /* stockage bloqué : rien retenu */ } };
-/** Valeur retenue utilisable pour ce champ (option existante non vide, ou nombre positif). */
+const ecrire = (k: string, x: number | null) => { try { if (x !== null) localStorage.setItem(k, String(x)); else localStorage.removeItem(k); } catch { /* stockage bloqué : rien retenu */ } };
+/** Valeur retenue utilisable pour ce champ (option existante non vide, ou nombre positif).
+ *  D9 : 0 est une valeur pour une option « 0 » réelle (le « Non » d'un Oui / Non) ; pour un chiffre ou un `choisir`,
+ *  0 reste le champ vide (rien à reprendre). */
 export function valeurRetenue(i: MiniInput, brut: string | null): number | undefined {
   const x = Number(brut);
-  if (!brut || !Number.isFinite(x) || x === 0) return undefined;
+  if (!brut?.trim() || !Number.isFinite(x) || (x === 0 && (!i.options || !!i.choisir))) return undefined;
   if (i.options && !i.options.some((o) => o.value === String(x))) return undefined;
   return x;
 }
@@ -63,7 +70,7 @@ export function lireMemoire(inputs: MiniInput[]): { retenu: Record<string, numbe
 /** Retient un choix ; `parRapide` : venu d'un bouton rapide (retenu, mais sans « Show your choice » ailleurs). */
 export function ecrireChoix(i: MiniInput | undefined, x: number | null, parRapide = false) {
   if (!i?.remember) return;
-  ecrire(i.remember, x); ecrire(`${i.remember}-rapide`, x && parRapide ? 1 : null);
+  ecrire(i.remember, x); ecrire(`${i.remember}-rapide`, x !== null && parRapide ? 1 : null);
 }
 /** « Show your choice: Florida » : seulement un choix fait dans la liste, différent de la valeur montrée. */
 export const retourPropose = (retenu: Record<string, number>, rapide: Record<string, boolean>, v: Record<string, number>, id: string) =>
@@ -81,11 +88,12 @@ export function depuisAdresse(inputs: MiniInput[], search: string, locked: strin
 
 /** Champs repris de la mémoire qui comptent comme saisie (point 51 : « 5 253 kr » affiché comme le résultat du lecteur
  *  avec SON salaire et le loyer, les enfants de l'exemple). Tous si chaque champ à valeur d'exemple montré par l'outil
- *  (ni `choisir`, ni donné par la page, ni caché par `showIf`) vient du lecteur (mémoire ou adresse) ; aucun sinon. */
+ *  (ni `choisir`, ni donné par la page, ni caché par `showIf`) vient du lecteur (mémoire ou adresse) ; aucun sinon.
+ *  AVANT-APRES-3 §3 : dans un cas complet, les valeurs de l'adresse comptent aussi (tout est au lecteur, pas de mention). */
 export function reprisSaisis(inputs: MiniInput[], v: Record<string, number>, repris: Record<string, number>, adresse: Record<string, number> = {}, locked: string[] = []): string[] {
   const duLecteur = (i: MiniInput) => repris[i.id] !== undefined || adresse[i.id] !== undefined;
   const manque = inputs.some((i) => exemplaire(i) && !locked.includes(i.id) && (!i.showIf || i.showIf(v)) && !duLecteur(i));
-  return manque ? [] : inputs.filter((i) => repris[i.id] !== undefined && adresse[i.id] === undefined && exemplaire(i)).map((i) => i.id);
+  return manque ? [] : inputs.filter((i) => duLecteur(i) && exemplaire(i)).map((i) => i.id);
 }
 
 /** Choix décisif (`choisir`, sans valeur d'avance) de 5 options au plus : des boutons, pas une liste (2026-11-26 :
@@ -96,10 +104,27 @@ export const enBoutons = (i: MiniInput) => !!(i.options && i.options.length <= 5
  *  gruendungsrechner.de : « Beispiel: 2 » sous la réponse reprise faisait douter les 3 testeurs). */
 export const valeurDuLecteur = (i: MiniInput, touched: Record<string, boolean>, parAdresse: Record<string, boolean> = {}) =>
   !!i.choisir || !!touched[i.id] || !!parAdresse[i.id];
-/** 2026-11-27 : un bouton n'est enfoncé que pour une valeur du lecteur (`valeurDuLecteur`) ; la valeur d'exemple d'un
- *  Oui / Non ne l'est pas : le résultat reste annoncé comme exemple. */
-export const choixPresse = (i: MiniInput, v: Record<string, number>, touched: Record<string, boolean>, valeur: string, parAdresse: Record<string, boolean> = {}) =>
-  String(v[i.id]) === valeur && valeurDuLecteur(i, touched, parAdresse);
+/** AVANT-APRES-3 §1 : le bouton de la valeur montrée est enfoncé, valeur d'exemple comprise (on voit avec quoi le résultat
+ *  est calculé) ; un bouton enfoncé qui n'est pas une `valeurDuLecteur` porte `data-par-exemple`. */
+export const choixPresse = (i: MiniInput, v: Record<string, number>, valeur: string) => String(v[i.id]) === valeur;
+/** Un bouton de la carte est enfoncé par l'exemple (hors repli) : un verdict d'exemple se montre alors, sous la mention
+ *  (le bouton enfoncé dit avec quoi il est calculé) ; sans lui, le verdict reste tu (§17.1). */
+export const boutonExemple = (champs: MiniInput[], touched: Record<string, boolean>, parAdresse: Record<string, boolean>) =>
+  champs.some((i) => enBoutons(i) && !dansRepli(i) && !valeurDuLecteur(i, touched, parAdresse));
+/** AVANT-APRES-3 §3 : d'où viennent les valeurs à valeur d'exemple de la carte. `null` : le lecteur a saisi ici (aucune
+ *  ligne) ; `siens` vide : tout est l'exemple (mention d'exemple) ; `exemples` vide : tout est repris (`reprises`). */
+export function originesValeurs(champs: MiniInput[], touched: Record<string, boolean>, reprises: string[], parLecteur: Record<string, boolean>): { siens: MiniInput[]; exemples: MiniInput[] } | null {
+  if (!reprises.length && !resultatExemple(touched)) return null;
+  const ex = champs.filter(exemplaire), sien = (i: MiniInput) => reprises.includes(i.id) || !!parLecteur[i.id];
+  // D9 : un choix `choisir` repris (adresse, mémoire) est aussi le sien, dit à côté des valeurs d'exemple de la carte.
+  const dits = ex.length ? champs.filter((i) => exemplaire(i) || sien(i)) : ex;
+  return { siens: dits.filter(sien), exemples: dits.filter((i) => !sien(i)) };
+}
+/** Couleurs des tons (AVANT-APRES-3 §2), en hex : les sites n'ont pas tous la palette verte / ambre / rouge de Tailwind.
+ *  Texte ≥ 7:1 sur blanc, ≥ 4,5:1 sur les fonds du résultat et de la pastille (tests/trame-2026-11-27f.test.ts). */
+export const TONS: Record<Ton, { texte: string; fond: string }> = {
+  favorable: { texte: '#166534', fond: '#dcfce7' }, attention: { texte: '#92400e', fond: '#fef3c7' }, defavorable: { texte: '#991b1b', fond: '#fee2e2' },
+};
 /** Champ rangé dans le repli des autres données : `avance`, jamais s'il est décisif (date, statut, défauts 43, 45). */
 export const dansRepli = (i: MiniInput) => !!i.avance && !i.decisif && !i.dateExemple;
 /** Séparateur de milliers : absent pour une année (entier 1900-2100 sans unité ni décimales), sauf `groupe` donné. */
@@ -151,6 +176,7 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const [rapide, setParRapide] = useState<Record<string, boolean>>({});
   const [parAdresse, setParAdresse] = useState<Record<string, boolean>>({});
   const [parMemoire, setParMemoire] = useState<Record<string, boolean>>({});
+  const [reprises, setReprises] = useState<string[]>([]);
   const fixe = (id: string) => locked.includes(id) && !libres.includes(id);
   useEffect(() => {
     const { retenu: r, rapide: rp } = lireMemoire(spec.inputs);
@@ -164,6 +190,7 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
       const saisis = reprisSaisis(spec.inputs, v0, repris, adresse, locked);
       setV((o) => ({ ...o, ...dates, ...repris, ...adresse }));
       setTouched((o) => ({ ...o, ...Object.fromEntries(saisis.map((id) => [id, true])) }));
+      setReprises(saisis);
       // Cas incomplet : les valeurs reprises restent les siennes à l'écran (bouton enfoncé), pas une saisie.
       setParMemoire(Object.fromEntries(Object.keys(repris).filter((id) => !saisis.includes(id)).map((id) => [id, true])));
     }
@@ -172,6 +199,7 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
     const i = spec.inputs.find((n) => n.id === id);
     setV((o) => ({ ...o, [id]: x }));
     setTouched((o) => marquerSaisi(o, id)); // un clic vaut saisie (2026-11-27)
+    setReprises([]); // saisi ici : plus « reprises de la page précédente »
     if (i?.remember) { ecrireChoix(i, x, parRapide); setRetenu((o) => ({ ...o, [id]: x })); setParRapide((o) => ({ ...o, [id]: parRapide })); }
   };
   const set = (id: string) => (x: number) => choisirValeur(id, x, false);
@@ -182,7 +210,7 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const debloquer = (id: string) => setLibres((o) => [...o, id]);
   const oublier = () => {
     for (const i of spec.inputs) ecrireChoix(i, null);
-    setRetenu({}); setParRapide({}); setParMemoire({});
+    setRetenu({}); setParRapide({}); setParMemoire({}); setReprises([]);
     setV((o) => ({ ...o, ...Object.fromEntries(spec.inputs.filter((i) => i.remember && !fixe(i.id)).map((i) => [i.id, defaults[i.id] ?? i.def])) }));
     setTouched({});
   };
@@ -193,5 +221,5 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const memoire = spec.inputs.some((i) => i.remember && retenu[i.id] !== undefined && retenu[i.id] === v[i.id] && !fixe(i.id));
   const adresse = Object.keys(parAdresse).length > 0;
   // `parAdresse` rendu = valeurs du lecteur non saisies ici : adresse, et mémoire d'un cas incomplet (point 51).
-  return { v, touched, set, setRapide, out, visibles, fixes, avances: visibles.filter(dansRepli), attente, retenu, retour, debloquer, oublier, memoire, adresse, parAdresse: { ...parMemoire, ...parAdresse } };
+  return { v, touched, set, setRapide, out, visibles, fixes, avances: visibles.filter(dansRepli), attente, retenu, retour, debloquer, oublier, memoire, adresse, parAdresse: { ...parMemoire, ...parAdresse }, reprises };
 }
