@@ -1,5 +1,35 @@
 # beopgyesan.com — rapport de construction
 
+## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5, D6) — tour 11 EN COURS
+
+Portage (commit 27a7215), fusion trois voies, base = `banc-C/_trame` 27e6d4e (le site était à ce gabarit, sans C),
+trame = `_trame` eb57ea2 :
+- copiés (site = base) : scripts de contrôle, mini-etat, mini-types, MiniSimAutonome, kit, NumberField, tests ; nouveaux :
+  Exemple.astro, exemple-page.ts, onglet-neuf, check-charte, check-reste-autre-site, tests 26c, 27, 27b, 27c, 27d, 27e ;
+- refaits à la main : MiniSim (couleurs du site : carte sans bordure, résultat bg-accent-50, gros chiffre accent-600),
+  PageLayout (contrastes navy-700 du site), libelles-trame (trame D6), mini-specs (registre du site + cache DEJA, KINDS,
+  table ENSUITE) ; package.json : tsc, check-charte, check-reste-autre-site, relever-statique ; 8 fautes tsc corrigées
+  (lastmod en chaîne, casts params, type `offence`).
+- Étape suivante : 22 outils, texte repris des pages du site (déjà sourcées) ; `sansEnsuite` motivé pour eumju, sago,
+  sosongbiyong (accueil), yego, yuye. 부당해고 < 5 personnes : étape propre (« 노동위원회에 먼저 문의 »).
+- Argent d'abord (D5) : 임금체불 (3 lignes d'argent ; jours, plafond dans 자세히 ; « 받는 순서 » devenu l'étape suivante),
+  신속채무조정 (taux et durée dans 자세히), 압류 (« 통장이 막혔다면 » → étape suivante, note allégée), 범칙금 (montants avant
+  les points) ; `lignesLibres` : 신복위 (orientation), 부당해고, 명예훼손, 집행유예.
+- Dates (5 outils) : `decisif` + `dateExemple`. « 오늘 » : `__BUILD_TODAY__` figé au build (vite.define), puis jour du
+  lecteur après hydratation (`passerAuJourDuLecteur` dans MiniSim) : corrige l'erreur React #418 du tour 10.
+- Reproches du tour 10 traités : 범칙금 date limite (étape suivante : 10 jours, puis +20 % 20 jours, puis 즉결심판 ;
+  le LIEU de paiement n'est pas écrit : 도로교통법 제164조 ① non lisible sur law.go.kr, page dynamique), libellé
+  « 카메라에 찍혔다면 » → « 딱지가 아니라 카메라 단속 우편 고지서였다면 », « 채무자 수 » → « 돈을 갚을 사람 수 (나는 빼고) »,
+  aide du 소가 (« 이자는 함께 청구해도 여기에 넣지 않습니다 », repris de la page 지급명령). Points d'effacement : rien écrit.
+- params.exemple : clés `byeonhosa.soga`, `sosong.soga`, `jigeup.soga` (exemples propres de ces pages, test 26c).
+- Confidentialité ko/en : encadré « 입력하신 금액과 날짜는 어떤 서버로도 전송되지 않습니다 » entre site-tete. Les pages
+  légales n'ont PAS été régénérées (gen-legal-pages récrivait le texte relu par des traductions non relues : annulé).
+- `<Exemple>` : non utilisé. Les pages n'ont pas de texte d'exemple sous l'outil (le bloc citable est une définition).
+- Défaut de factory : `tests/trame-2026-11-27d.test.ts` l. 11, `DEVISE` ignore « 원 » en suffixe (« 72,680원 »,
+  « 5,500만 원 ») : chaque montant coréen était lu comme un code ; contourné dans la copie du site (commentaire).
+- Contrôles : build 0, tsc 0, vitest 197/197, check:statique rc 0.
+
+
 ## 2026-11-26 (après-midi) : factory 2026-11-26 portée — VALIDÉ au tour 10 (7,3 / 7,7 / 7,7)
 
 Portage (REPORT-SITES.md §2026-11-26), fusion trois voies (base banc-A c78775f) :

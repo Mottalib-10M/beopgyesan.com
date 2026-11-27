@@ -1,0 +1,10 @@
+
+> beopgyesan.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 56 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 56 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 52 page(s) à simulateur (56 pages lues)
+  40 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 56 page(s), 0 texte(s) sous le seuil
+check-saisie: 20 page(s) à calculateur, 0 défaut(s)
