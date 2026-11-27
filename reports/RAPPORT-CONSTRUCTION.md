@@ -1,5 +1,30 @@
 # beopgyesan.com — rapport de construction
 
+## 2026-11-27 (soir) : correction de fond + factory D7, D8, D9 — tour 12 (EN COURS)
+
+Correction de fond (commit ac25a61) :
+- Faux : le bandeau du 지급명령 disait « 1,000만 원… 72,680원 » en dur, même quand le lecteur tapait 1 500만 (résultat 74,880원).
+  Maintenant : « 청구 원금을 넣으면 신청 비용과, 채무자가 이의했을 때 더 낼 돈이 바로 나옵니다. » puis le chiffre dans
+  « 예시: … » (`<!--ex-->`, `exempleEnLigne`, `data-exemple-texte="jigeup"`), caché à la première saisie. Même défaut corrigé
+  de la même façon sur 민사소송, 해고예고수당, 변호사비 (ko + en). Rendu fait une fois dans ContentPage.astro. Test :
+  `tests/site-2026-11-27-bandeau.test.ts`. Vu au navigateur (tour 12, cas 09) : bandeau sans chiffre, 74,880원.
+- Accueil : « 사람 수 (나 + 상대방) » devient « 돈을 갚을 사람 수 (나는 빼고) » (champ `debiteurs`, même libellé et aide qu'au
+  지급명령 ; parties = debiteurs + 1 ; ligne du 송달료 « × N명, 나 포함 »).
+- 범칙금 : le gros chiffre nomme l'infraction (« 운전 중 휴대전화 사용: 경찰이 직접 준 딱지(범칙금) »). Étape suivante :
+  « …10일 안에 은행이나 우체국에서 냅니다 ». Source lue le 2026-11-27 : law.go.kr, 도로교통법 (lsiSeq 291133, en vigueur
+  2026-10-13), https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291133 , 제164조 ① : « 범칙금 납부통고서를 받은 사람은 10일
+  이내에 경찰청장이 지정하는 국고은행, 지점, 대리점, 우체국 또는 제주특별자치도지사가 지정하는 금융회사 등이나 그
+  지점에 범칙금을 내야 한다. » La carte (제164조의2 → 제161조의2, plafond fixé par décret) n'est PAS écrite : plafond non lu.
+  Effacement des points : rien écrit.
+- Factory : D7, D8, D9 portés par fusion trois voies (base banc-D f317f9e, trame _trame 32a0731). Seul conflit : MiniSim.tsx
+  (jour du lecteur du site gardé + `reprises`). `git rm --cached scripts/__pycache__` + `.gitignore`. Pas d'assouplissement
+  l. 84 ni d'appel conditionnel de `exempleEnLigne` dans le site (aucun à retirer). Aucune spec n'a `reponse` ni `verdict` :
+  pas de `ton` à poser.
+- Test 27d : le contournement « 원 » en suffixe (DEVISE, l. 11) RESTE nécessaire : la DEVISE de la factory à jour ne connaît
+  toujours pas « 원 » (défaut de factory : `_trame/_template/tests/trame-2026-11-27d.test.ts` l. 11).
+- Contrôles : build 0, tsc 0, vitest 228/228, check:statique 0 ; chaîne check-puis-captures (verrou, port auto, ko-KR) rc 0,
+  check:navigateur 0, erreurs JS 0 (console.error compris).
+
 ## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5, D6) — VALIDÉ au tour 11 (7,0 / 7,3 / 7,7)
 
 Portage (commit 27a7215), fusion trois voies, base = `banc-C/_trame` 27e6d4e (le site était à ce gabarit, sans C),

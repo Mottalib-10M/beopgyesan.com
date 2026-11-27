@@ -1,0 +1,24 @@
+01 / → /ko/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /ko/apryu/
+03 même page, replis ouverts (« 03-ko-apryu-replis-… »)
+04 /ko/beomchikgeum/
+04 même page, replis ouverts (« 04-ko-beomchikgeum-replis-… »)
+05 /ko/imgeum-chebul/
+05 même page, replis ouverts (« 05-ko-imgeum-chebul-replis-… »)
+06 /ko/minsa-sosong/
+06 même page, replis ouverts (« 06-ko-minsa-sosong-replis-… »)
+07 /ko/jigeup-myeongnyeong/
+07 même page, replis ouverts (« 07-ko-jigeup-myeongnyeong-replis-… »)
+08 /en/
+08 même page, replis ouverts (« 08-en-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /ko/jigeup-myeongnyeong/ (gestes : taper=#p-jigeup-myeongnyeong-jigeup-soga=15000000)
+09 même page, replis ouverts (« 09-ko-jigeup-myeongnyeong-15000000-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /ko/beomchikgeum/ (gestes : choisir=#p-beomchikgeum-beomchik-inf=7)
+10 même page, replis ouverts (« 10-ko-beomchikgeum-7-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+11 /ko/apryu/ (gestes : taper=#p-apryu-apryu-salaire=1600000 · taper=#p-apryu-apryu-solde=2500000)
+11 même page, replis ouverts (« 11-ko-apryu-1600000-2500000-replis-… »)
