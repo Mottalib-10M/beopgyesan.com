@@ -1,6 +1,6 @@
 # beopgyesan.com — rapport de construction
 
-## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5, D6) — tour 11 EN COURS
+## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5, D6) — VALIDÉ au tour 11 (7,0 / 7,3 / 7,7)
 
 Portage (commit 27a7215), fusion trois voies, base = `banc-C/_trame` 27e6d4e (le site était à ce gabarit, sans C),
 trame = `_trame` eb57ea2 :
@@ -28,6 +28,11 @@ trame = `_trame` eb57ea2 :
 - Défaut de factory : `tests/trame-2026-11-27d.test.ts` l. 11, `DEVISE` ignore « 원 » en suffixe (« 72,680원 »,
   « 5,500만 원 ») : chaque montant coréen était lu comme un code ; contourné dans la copie du site (commentaire).
 - Contrôles : build 0, tsc 0, vitest 197/197, check:statique rc 0.
+- Chaîne `check-puis-captures.sh` (verrou, port auto, ko-KR) : rc 0 ; check:navigateur 0 (premier-écran 0/52, saisie 0,
+  nombres 0) ; erreurs JS 0 (plus de #418). Vu à l'écran : valeurs tapées, bon résultat, mention d'exemple qui
+  disparaît, étape suivante sous le résultat, boutons Oui/Non, dates en listes. D6 porté avant les captures.
+- Tour 11 (commit testé 27a7215, 3 testeurs neufs opus, un par un) : 8/7/8 · 6/7/7 · 7/8/8 → 7,0 / 7,3 / 7,7
+  (tour 10 : 7,3 / 7,7 / 7,7). `check-test-naif.py` : 0 défaut → VALIDÉ. Aucune correction après le tour.
 
 
 ## 2026-11-26 (après-midi) : factory 2026-11-26 portée — VALIDÉ au tour 10 (7,3 / 7,7 / 7,7)
