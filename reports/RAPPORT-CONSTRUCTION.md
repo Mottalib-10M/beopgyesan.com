@@ -1,6 +1,6 @@
 # beopgyesan.com — rapport de construction
 
-## 2026-11-27 (soir) : correction de fond + factory D7, D8, D9 — tour 12 (EN COURS)
+## 2026-11-27 (soir) : correction de fond + factory D7, D8, D9 — VALIDÉ au tour 12 (7,7 / 8,0 / 7,3)
 
 Correction de fond (commit ac25a61) :
 - Faux : le bandeau du 지급명령 disait « 1,000만 원… 72,680원 » en dur, même quand le lecteur tapait 1 500만 (résultat 74,880원).
@@ -24,6 +24,10 @@ Correction de fond (commit ac25a61) :
   toujours pas « 원 » (défaut de factory : `_trame/_template/tests/trame-2026-11-27d.test.ts` l. 11).
 - Contrôles : build 0, tsc 0, vitest 228/228, check:statique 0 ; chaîne check-puis-captures (verrou, port auto, ko-KR) rc 0,
   check:navigateur 0, erreurs JS 0 (console.error compris).
+- Tour 12 (commit testé ac25a61, 3 testeurs neufs opus, un par un, en coréen) : 7/8/7 · 8/8/7 · 8/8/8 → 7,7 / 8,0 / 7,3
+  (tour 11 : 7,0 / 7,3 / 7,7). `check-test-naif.py` : 0 défaut → VALIDÉ. Aucune correction après le tour.
+  Reproches restants : 지급명령 « 소송해야 하나? » replié ; 범칙금 paiement en ligne et date exacte ; 압류 생계비계좌 et prochain
+  salaire (à sourcer).
 
 ## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5, D6) — VALIDÉ au tour 11 (7,0 / 7,3 / 7,7)
 
