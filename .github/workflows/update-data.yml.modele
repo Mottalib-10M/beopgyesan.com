@@ -1,0 +1,110 @@
+# MODÈLE INACTIF (extension .modele : GitHub Actions ne lit que .yml/.yaml).
+# Pour tout site à données datées (cours, prix du jour, niveaux, agendas, barèmes mensuels, « aujourd'hui » calculé
+# au build) : ce fichier REMPLACE deploy.yml. Un seul workflow publie le site ; garder le nom deploy.yml
+# (etat-mise-en-ligne.sh relance .../actions/workflows/deploy.yml/dispatches).
+#   mv .github/workflows/update-data.yml.modele .github/workflows/deploy.yml
+# puis remplir les __CHAMPS__ et ajouter dans package.json un script "update-data" qui relit la source officielle
+# et réécrit les fichiers de données (src/data/…). Règles :
+#   - la lecture ne tourne jamais dans `npm run build` (build reproductible ; un push ne relit rien) ;
+#   - si la source échoue, le script garde la dernière valeur ET sa date (la page affiche la date du relevé) ;
+#   - la cadence suit la publication de la source (cron en UTC) :
+#       cours (or, change) : "17 7,10,13,16,19,22 * * 1-5"   prix du jour publié en semaine : "30 14 * * 1-5"
+#       agenda / niveaux / export quotidien : "30 4 * * *"   barème mensuel ou liste hebdo : "0 6 * * 1"
+#       page qui ne cite que le jour du build (__BUILD_DAY__ = date UTC) : "10 0 * * *", sans update-data ni commit ;
+#   - une source qui bloque les robots (403, défi anti-robot) n'est jamais contournée : on la note et on relit à la main ;
+#   - les tests tournent sur GitHub : un test qui lit un fichier hors git (data-raw/, .cache-raw/) doit se sauter
+#     s'il manque (describe.skipIf) ;
+#   - GitHub suspend les tâches planifiées d'un dépôt public sans activité depuis 60 jours : les commits de données
+#     du bot suffisent quand la source bouge ; sinon relancer à la main (workflow_dispatch).
+# Exemples en service : canadaprocessingtimes.com (hebdo), oroalgramo.com (or), sapetrolprice.com (CEF), pegelheute.de.
+name: Data update and deploy
+
+# __POURQUOI__ : quelle source, publiée à quel rythme, quels fichiers réécrits.
+on:
+  schedule:
+    - cron: "__CRON__"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Seulement si update-data est en Python (sinon supprimer ces deux étapes).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages
+        if: github.event_name != 'push'
+        run: pip install __PAQUETS_PIP__
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Read the official source (scheduled and manual runs)
+        if: github.event_name != 'push'
+        run: npm run update-data
+
+      - name: Tests
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build
+
+      - name: Commit the new readings
+        id: commit
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add __FICHIERS_DE_DONNEES__
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else
+            git commit -m "Données relues le $(date -u +%F)" && git push && echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      # IndexNow : à chaque push, et après une relecture planifiée seulement si les données ont changé
+      # (pour un cours relu plusieurs fois par jour, mettre : if: github.event_name != 'schedule').
+      - name: Checkout (script IndexNow)
+        if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
+        uses: actions/checkout@v4
+      - name: Ping IndexNow
+        if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
+        continue-on-error: true
+        run: bash scripts/indexnow.sh https://beopgyesan.com
