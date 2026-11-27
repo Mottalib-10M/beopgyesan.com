@@ -53,8 +53,23 @@ def liens(h):
     return re.findall(r'href=["\']([^"\']+)', h)
 
 CACHE = '/tmp/check-regles-accueils.json'
+# Cache partagé entre agents (2026-11-27, défaut 38, 3e signalement : JSONDecodeError en lisant un cache en cours
+# d'écriture) : écrit dans un fichier temporaire puis renommé (atomique) ; un cache illisible vaut un cache vide.
+def lire_cache(chemin=CACHE):
+    try:
+        if time.time() - os.path.getmtime(chemin) < 86400:
+            with open(chemin) as f: return json.load(f)
+    except (OSError, ValueError): pass
+    return {}
+
+def ecrire_cache(cache, chemin=CACHE):
+    import tempfile
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(chemin), suffix='.tmp')
+    with os.fdopen(fd, 'w') as f: json.dump(cache, f)
+    os.replace(tmp, chemin)
+
 def accueils_portefeuille(moi):
-    cache = json.load(open(CACHE)) if os.path.exists(CACHE) and time.time() - os.path.getmtime(CACHE) < 86400 else {}
+    cache = lire_cache()
     def get(dom):
         if dom in cache: return dom, cache[dom]
         try:
@@ -69,7 +84,9 @@ def accueils_portefeuille(moi):
             return dom, ''
     with cf.ThreadPoolExecutor(12) as ex:
         res = dict(ex.map(get, [d for d in DOMAINES if d != moi]))
-    cache.update(res); json.dump(cache, open(CACHE, 'w'))
+    cache.update(res)
+    try: ecrire_cache(cache)
+    except OSError: pass
     return {d: h for d, h in res.items() if h}
 
 out, h = accueil_local(site)
@@ -97,6 +114,9 @@ autres = accueils_portefeuille(moi)
 # pas encore en ligne au moment du contrôle ; sans cette comparaison, chacun passe seul puis les deux tombent à
 # « à revoir » une fois publiés (4 paires du lot du 2026-11-14 à 61-68 %). On compare donc aussi l'accueil construit
 # (dist/) de chaque dossier voisin.
+# 2026-11-27 (défaut 24) : un jumeau local à 60-79 % ne fait plus échouer (il ne compte que s'il est déjà construit :
+# le même site passait puis échouait selon l'ordre des builds voisins) ; il est affiché. ≥ 80 % reste KO.
+locaux = {}
 _parent = os.path.dirname(os.path.abspath(site))
 for _d in sorted(os.listdir(_parent)):
     _p = os.path.join(_parent, _d)
@@ -104,10 +124,14 @@ for _d in sorted(os.listdir(_parent)):
         continue
     _o, _h = accueil_local(_p)
     if _h and _d not in autres:
-        autres[_d + ' (build local)'] = _h
+        locaux[_d + ' (build local)'] = _h
 proche = max(((d, jaccard(s, structure(x))) for d, x in autres.items()), key=lambda t: t[1], default=('', 0))
 pct = round(proche[1] * 100)
+jumeau = max(((d, jaccard(s, structure(x))) for d, x in locaux.items()), key=lambda t: t[1], default=('', 0))
+pj = round(jumeau[1] * 100)
+if pj >= 80 and pj > pct: proche, pct = jumeau, pj
 res['trame'] = ('inconnu' if len(s) < 5 else 'ko' if pct >= 80 else 'a-verifier' if pct >= 60 else 'ok', f'site le plus proche : {proche[0]} ({pct} % de blocs en commun)')
+if 60 <= pj < 80: print(f'   (avertissement) jumeau local : {jumeau[0]} ({pj} % de blocs en commun) — à différencier avant la mise en ligne des deux')
 # Chiffres
 visible = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[\s\S]*?</\1>", " ", h, flags=re.I))
 prim = sources_officielles.primaires_du_site(site, strict=False)
@@ -132,5 +156,5 @@ for r, (st, msg) in res.items():
     mark = {'ok': '  ', 'a-verifier': '? ', 'ko': '✗ ', 'inconnu': '~ '}[st]
     print(f'{mark}{r:12s} {st:10s} {msg}')
     ko += st in ('ko', 'a-verifier')
-print(f'check-regles : {len(autres)} accueils comparés, {ko} règle(s) KO ou à revoir')
+print(f'check-regles : {len(autres) + len(locaux)} accueils comparés, {ko} règle(s) KO ou à revoir')
 sys.exit(1 if ko else 0)

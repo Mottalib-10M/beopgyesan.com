@@ -14,7 +14,8 @@ const cache = new Map<string, Intl.NumberFormat>();
 function nf(opts: Intl.NumberFormatOptions, lang?: string): Intl.NumberFormat {
   const tag = localeDe(lang);
   const k = tag + JSON.stringify(opts);
-  if (!cache.has(k)) cache.set(k, new Intl.NumberFormat(tag, opts));
+  // Italien : « 4.000 € » comme « 12.000 € » (Intl n'y groupe pas 4 chiffres par défaut, défaut 29).
+  if (!cache.has(k)) cache.set(k, new Intl.NumberFormat(tag, tag.startsWith('it') && opts.useGrouping === undefined ? { ...opts, useGrouping: 'always' } : opts));
   return cache.get(k)!;
 }
 export function formatMoney(value: number, decimals = 0, lang?: string): string {
@@ -67,9 +68,12 @@ export function parseLocaleNumber(input: string, lang?: string): number {
  *  jamais le format machine. Fuseau UTC forcé, sinon la date recule d'un jour à l'ouest de Greenwich.
  *  Le format ISO reste dans l'attribut `datetime` de la balise <time>. */
 export function displayDate(iso: string, langTag: string): string {
-  const s = new Date(`${iso}T00:00:00Z`).toLocaleDateString(langTag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // 2026-11-27 (défaut 30) : langue-pays du site (LOCALE_TAG, « en-GB ») quand la page est dans sa langue ; `LANG_TAGS`
+  // (« en ») écrivait la date à l'américaine.
+  const tag = localeDe(langTag);
+  const s = new Date(`${iso}T00:00:00Z`).toLocaleDateString(tag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   // Français : « 1er novembre », jamais « 1 novembre » (ordinal du premier jour du mois).
-  return langTag.startsWith('fr') ? s.replace(/^1 /, '1er ') : s;
+  return tag.startsWith('fr') ? s.replace(/^1 /, '1er ') : s;
 }
 
 /** Montant en wons, arrondi au won : « 2,500,000원 » (ko), « ₩2,500,000 » (en). Le signe est gardé. */

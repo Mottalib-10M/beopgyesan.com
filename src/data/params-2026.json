@@ -1663,7 +1663,11 @@
   },
   "valeurs": {
    "soga": 20000000,
-   "salaire": 3000000
+   "salaire": 3000000,
+   "_parOutil": "Clés « outil.champ » (trame 2026-11-27, test 26c) : pages dont l'exemple propre au sujet est un autre montant (1심 avec avocat, 지급명령 du titre de la page).",
+   "byeonhosa.soga": 50000000,
+   "sosong.soga": 50000000,
+   "jigeup.soga": 10000000
   }
  }
 }

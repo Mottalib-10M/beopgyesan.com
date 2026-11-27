@@ -7,7 +7,7 @@
  *   2. Tous les champs de saisie du formulaire à la même hauteur (±2 px).
  *   3. Le contenu occupe la largeur du conteneur de la page, aligné sur l'en-tête :
  *      pas de colonne étroite collée à gauche avec un vide à droite.
- *   4. Aucun débordement horizontal à 390 px.
+ *   4. Aucun débordement horizontal à 390 px, ni une fois les replis ouverts (details, « lire tout », 2026-11-27).
  *   5. Rythme vertical : ≥ 32 px entre le calculateur et ce qui suit ; blanc au-dessus de
  *      chaque H2 du contenu entre 24 et 80 px (ni collé, ni trou) ; entre deux blocs d'un même
  *      texte (paragraphe, tableau, liste) jamais plus de 48 px.
@@ -32,7 +32,8 @@
  *      build, ni sur un lien partagé rechargé. Lire l'URL ou la date du jour pendant le premier
  *      rendu donne un HTML différent de celui du build : l'erreur survient à chaque visite.
  *
- * Usage : node check-layout.mjs <dossier-du-site | https://domaine> [--max 400]
+ * Usage : node check-layout.mjs <dossier-du-site | https://domaine> [--max=400] [--menu-seul]
+ *   - le menu du haut est mesuré en premier ; un défaut arrête le contrôle aussitôt ; --menu-seul : lui seul
  *   - un dossier : sert <dossier>/dist en local (build frais obligatoire)
  *   - une URL    : lit le sitemap du site en ligne
  * Sortie : liste des pages fautives, code 1 s'il y en a.
@@ -44,6 +45,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import { aller } from './onglet-neuf.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -52,6 +54,7 @@ catch { ({ chromium } = require(join(execSync('npm root -g').toString().trim(), 
 
 const arg = process.argv[2];
 const MAX = Number((process.argv.find((a) => a.startsWith('--max=')) || '--max=400').split('=')[1]);
+const MENU_SEUL = process.argv.includes('--menu-seul');
 if (!arg) { console.error('usage: check-layout.mjs <site-dir | https://domain>'); process.exit(2); }
 
 // Un site qui borne sa colonne de lecture le declare, en disant pourquoi. Sans
@@ -352,8 +355,10 @@ async function hydration(browser, url) {
     await p.goto(u, { waitUntil: 'domcontentloaded' }).catch(() => {}); await pause(300);
     let shared = null;
     if (!later) { // produire un lien partagé par une vraie saisie
-      const i = p.locator('main form input[inputmode="decimal"]').first();
-      if (await i.count()) { await i.click(); await p.keyboard.type('4321'); await i.press('Tab'); await pause(300); shared = p.url(); }
+      // Champ VISIBLE seulement (2026-11-26) : le premier champ chiffré peut être dans un repli fermé (<Fond>) ; le clic
+      // attendait 30 s puis le script plantait sans message (restrainingorderbystate.com). Clic borné à 5 s.
+      const i = p.locator('main form input[inputmode="decimal"]:visible').first();
+      if (await i.count() && await i.click({ timeout: 5000 }).then(() => true, () => false)) { await p.keyboard.type('4321'); await i.press('Tab'); await pause(300); shared = p.url(); }
     }
     await ctx.close(); return { errs: errs.filter((e) => /#41[89]|#42[35]|hydrat/i.test(e)), shared };
   };
@@ -362,6 +367,19 @@ async function hydration(browser, url) {
   const b = await run(url, false);
   if (b.shared && b.shared !== url) { const c = await run(b.shared, true); if (c.errs.length) out.push(`hydratation : ${c.errs.length} erreur(s) React sur un lien partagé (${b.shared.replace(/^https?:\/\/[^/]+/, '')})`); }
   return out;
+}
+
+// 4 bis — débordement replis ouverts (défaut 42, 2026-11-27) : une URL de source ou une longue liste dans un <details>
+// fermé ne déborde qu'une fois ouvert ; seules les captures « -replis » le montraient (site 14). Exécuté dans la page.
+function debordeReplis() {
+  const replis = [...document.querySelectorAll('main details:not([open]), main input.clamp-toggle:not(:checked)')];
+  if (!replis.length) return '';
+  for (const e of replis) { if (e.tagName === 'DETAILS') { e.removeAttribute('name'); e.open = true; } else { e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); } }
+  const over = document.documentElement.scrollWidth - innerWidth;
+  if (over <= 1) return '';
+  const dehors = (x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.right > innerWidth + 1; };
+  const c = [...document.querySelectorAll('main *')].find((x) => dehors(x) && !x.closest('.overflow-x-auto') && ![...x.children].some(dehors));
+  return `débordement horizontal de ${over} px une fois les replis ouverts${c ? ` (« ${(c.textContent || c.tagName).replace(/\s+/g, ' ').trim().slice(0, 50)} »)` : ''} — couper les URL et listes longues (overflow-wrap: anywhere)`;
 }
 
 // 6 — saisie hors limite : exécuté sur la première page qui porte un calculateur.
@@ -412,41 +430,16 @@ async function sitemapUrls(b) {
 
 const browser = await chromium.launch();
 const faults = [];
-// 390 px, c'est l'iPhone récent. La moitié du parc Android est à 360, et un
-// iPhone SE ou un affichage agrandi descend à 320 : c'est là que les
-// débordements apparaissent, et le contrôle ne les voyait pas
-// (netsalaire.com, 2026-09-24 — six pages se balayaient latéralement).
-const LARGEURS = [[1440, 900, 'desktop'], [390, 844, 'mobile'], [360, 780, 'mobile 360'], [320, 720, 'mobile 320']];
-for (const [vw, vh, label] of LARGEURS) {
-  const ctx = await browser.newContext({ viewport: { width: vw, height: vh } });
-  const page = await ctx.newPage();
-  let overChecked = false;
-  for (const u of pages) {
-    // Pas de `networkidle` : une balise de mesure chargée par un setTimeout
-    // suffit à ce que le réseau ne retombe jamais au repos, et chaque page
-    // consommait alors ses 30 secondes de délai (netsalaire.com, 2026-09-24).
-    await page.goto(u, { waitUntil: 'domcontentloaded' }).catch(() => {});
-    await page.waitForTimeout(250);
-    const issues = await page.evaluate(inspect, EDITORIAL);
-    if (label === 'desktop' && !overChecked && await page.locator('main form input[inputmode="decimal"]').count()) {
-      overChecked = true; issues.push(...await hydration(browser, u)); issues.push(...await overMax(page));
-    }
-    if (label === 'mobile') {
-      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      if (over > 1) issues.push(`débordement horizontal de ${over} px`);
-    }
-    const path = u.replace(base, '') || '/';
-    for (const i of issues) if (label === 'desktop' || !/contenu décentré|rangée|blanc avant le titre|unité «|^liste #/.test(i)) faults.push(`[${label}] ${path} — ${i}`);
-  }
-  await ctx.close();
-}
 // Menu du haut : chaque intitulé sur une seule ligne, rien hors de l'écran, à toutes
 // les largeurs d'ordinateur (règle du 2026-10-25 : 75 sites avaient un menu sur deux
 // lignes, « Mé- thode » coupé, ou un sous-menu caché qui débordait à droite).
+// 2026-11-26 (défauts de la vague de portage, point 6) : mesuré EN PREMIER, en quelques secondes ; un menu fautif arrête
+// le contrôle tout de suite (il faut reconstruire de toute façon) au lieu d'attendre la fin du balayage des pages.
+// `--menu-seul` : ce contrôle seul (après un changement de menu, avant `check:navigateur` complet).
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await ctx.newPage();
-  await page.goto(pages[0], { waitUntil: 'domcontentloaded' }).catch(() => {});
+  let page = await ctx.newPage();
+  [page] = await aller(page, pages[0], { waitUntil: 'domcontentloaded' });
   for (const w of [1024, 1100, 1280, 1440]) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.waitForTimeout(150);
@@ -482,6 +475,41 @@ for (const [vw, vh, label] of LARGEURS) {
       return out;
     });
     for (const i of issues) faults.push(`[menu ${w}] ${i}`);
+  }
+  await ctx.close();
+  if (faults.length || MENU_SEUL) {
+    await browser.close(); server?.close();
+    console.log(`check-layout${MENU_SEUL ? ' --menu-seul' : ''}: menu à 1 024, 1 100, 1 280, 1 440 px, ${faults.length} défaut(s)${faults.length && !MENU_SEUL ? ' — pages non balayées : corriger le menu d\'abord' : ''}`);
+    for (const f of faults) console.log('  ' + f);
+    process.exit(faults.length ? 1 : 0);
+  }
+}
+// 390 px, c'est l'iPhone récent. La moitié du parc Android est à 360, et un
+// iPhone SE ou un affichage agrandi descend à 320 : c'est là que les
+// débordements apparaissent, et le contrôle ne les voyait pas
+// (netsalaire.com, 2026-09-24 — six pages se balayaient latéralement).
+const LARGEURS = [[1440, 900, 'desktop'], [390, 844, 'mobile'], [360, 780, 'mobile 360'], [320, 720, 'mobile 320']];
+for (const [vw, vh, label] of LARGEURS) {
+  const ctx = await browser.newContext({ viewport: { width: vw, height: vh } });
+  let page = await ctx.newPage();
+  let overChecked = false;
+  for (const u of pages) {
+    // Pas de `networkidle` : une balise de mesure chargée par un setTimeout
+    // suffit à ce que le réseau ne retombe jamais au repos, et chaque page
+    // consommait alors ses 30 secondes de délai (netsalaire.com, 2026-09-24).
+    [page] = await aller(page, u, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(250);
+    const issues = await page.evaluate(inspect, EDITORIAL);
+    if (label === 'desktop' && !overChecked && await page.locator('main form input[inputmode="decimal"]:visible').count()) {
+      overChecked = true; issues.push(...await hydration(browser, u)); issues.push(...await overMax(page));
+    }
+    if (label === 'mobile') {
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (over > 1) issues.push(`débordement horizontal de ${over} px`);
+      else { const r = await page.evaluate(debordeReplis); if (r) issues.push(r); }
+    }
+    const path = u.replace(base, '') || '/';
+    for (const i of issues) if (label === 'desktop' || !/contenu décentré|rangée|blanc avant le titre|unité «|^liste #/.test(i)) faults.push(`[${label}] ${path} — ${i}`);
   }
   await ctx.close();
 }

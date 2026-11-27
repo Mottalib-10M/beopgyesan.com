@@ -91,9 +91,8 @@ describe('10. tableaux et repli des réglages', () => {
     const h = renderToStaticMarkup(createElement(Rows, { rows: [['Règle', 'Le délai court à partir de la notification écrite']] }));
     expect(h).not.toContain('text-right');
   });
-  it('repli des réglages : jamais « already filled in » seul, il dit que ce sont des exemples à changer', () => {
-    expect(LIBELLES_TRAME.en.plusDeReglages).toMatch(/^Change .*example values/);
-    expect(LIBELLES_TRAME.fr.plusDeReglages).toMatch(/^Modifier .*exemple/);
-    for (const l of Object.values(LIBELLES_TRAME)) expect(l.plusDeReglages).not.toMatch(/\(optional, already filled in\)|déjà remplis\)/);
+  it('repli des réglages : jamais « already filled in »', () => {
+    // 2026-11-27 : « exemple » sort du titre (AVANT-APRES-2 §2, trame-2026-11-27e) ; reste : jamais « already filled in ».
+    for (const l of Object.values(LIBELLES_TRAME)) expect(l.plusDeReglages(3)).not.toMatch(/\(optional, already filled in\)|déjà remplis\)/);
   });
 });

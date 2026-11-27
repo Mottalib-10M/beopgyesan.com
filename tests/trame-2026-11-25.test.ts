@@ -90,8 +90,8 @@ describe('4. replis « Details » et « Sources » sous le résultat', () => {
   it('fermés par défaut, contenu dans le HTML', () => {
     for (const C of [MiniSim, MiniSimAutonome]) {
       const h = renderToStaticMarkup(createElement(C, { kind: 'k', lang: 'en', defaults: { st: 1 } }));
-      expect(h).toMatch(/<details data-details="true"[^>]*><summary[^>]*>Details<\/summary>/);
-      expect(h).toMatch(/<details data-sources="true"[^>]*><summary[^>]*>Sources<\/summary>[\s\S]*read on 25 November 2026/);
+      expect(h).toMatch(/<details data-details="true"[^>]*><summary[^>]*>Details(?:<svg[\s\S]*?<\/svg>)?<\/summary>/); // 2026-11-27 : chevron
+      expect(h).toMatch(/<details data-sources="true"[^>]*><summary[^>]*>Sources(?:<svg[\s\S]*?<\/svg>)?<\/summary>[\s\S]*read on 25 November 2026/);
       expect(h).not.toMatch(/<details[^>]*data-(details|sources)[^>]*\bopen/);
     }
   });

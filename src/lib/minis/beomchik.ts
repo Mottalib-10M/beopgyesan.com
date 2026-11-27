@@ -26,7 +26,7 @@ export default (l: L): MiniSpec => ({
     const base = a.beomchik ?? 0;
     const t = M.beomchikTotal(base, etape === 2 ? 2 : 1);
     // 시속 80km 초과 : 범칙행위가 아님 (도로교통법 제162조) ; 형사 벌금 (제154조 제9호, 제153조 제2항 제2호).
-    const crim = (Tr.criminalSpeed as Record<string, number>)[key];
+    const crim = (Tr.criminalSpeed as unknown as Record<string, number>)[key];
     if (!base && crim) {
       const C = Tr.criminalSpeed;
       return {
@@ -43,12 +43,12 @@ export default (l: L): MiniSpec => ({
     }
     const rows: Array<[string, string]> = [[T(l, '범칙금 (운전자에게 부과)', 'Fine (charged to the driver)'), won(base, l)]];
     rows.push([T(l, `${num(Tr.beomchikDays1 + 1, l)}~${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}일째에 내면 (+${pct(Tr.beomchikSecondSurcharge, l, 0)})`, `Paid on days ${num(Tr.beomchikDays1 + 1, l)} to ${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)} (+${pct(Tr.beomchikSecondSurcharge, l, 0)})`), won(M.beomchikTotal(base, 2).total, l)]);
+    rows.push([T(l, `${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}일 안에도 못 냈다면: 경찰이 잡은 간단한 재판(즉결심판) 날 전까지 ${pct(Tr.beomchikSummarySurcharge, l, 0)} 더해 내면 법원에 안 가도 됨`, `After day ${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}: summary court, unless paid before it (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`), won(M.beomchikTotal(base, 3).total, l)]);
     rows.push([T(l, '벌점', 'Licence points'), T(l, `${num(a.points, l)}점`, `${num(a.points, l)} points`)]);
     rows.push([T(l, '면허정지', 'Licence suspension'), a.points >= Tr.pointsSuspendFrom
       ? T(l, `이 위반만으로 정지 (${num(Tr.pointsSuspendFrom, l)}점 이상)`, `Yes, this offence alone (${num(Tr.pointsSuspendFrom, l)}+ points)`)
       : T(l, `벌점이 모여 ${num(Tr.pointsSuspendFrom, l)}점이 되면 정지`, `From ${num(Tr.pointsSuspendFrom, l)} accumulated points`)]);
-    rows.push([T(l, `${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}일 안에도 못 냈다면: 경찰이 잡은 간단한 재판(즉결심판) 날 전까지 ${pct(Tr.beomchikSummarySurcharge, l, 0)} 더해 내면 법원에 안 가도 됨`, `After day ${num(Tr.beomchikDays1 + Tr.beomchikDays2, l)}: summary court, unless paid before it (+${pct(Tr.beomchikSummarySurcharge, l, 0)})`), won(M.beomchikTotal(base, 3).total, l)]);
-    if (a.gwatae) rows.push([T(l, '같은 위반이 카메라에 찍혔다면: 과태료', 'Same offence on camera: owner fine'), T(l, `${won(a.gwatae, l)}, 벌점 없음`, `${won(a.gwatae, l)}, no points`)]);
+    if (a.gwatae) rows.push([T(l, '딱지가 아니라 카메라 단속 우편 고지서였다면: 과태료', 'If it was a camera notice by post instead: owner fine'), T(l, `${won(a.gwatae, l)}, 벌점 없음`, `${won(a.gwatae, l)}, no points`)]);
     return {
       head: [T(l, '경찰이 직접 준 딱지(범칙금)', 'Ticket handed over by police'), won(t.total, l)],
       rows,

@@ -32,6 +32,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import { aller } from './onglet-neuf.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -82,7 +83,7 @@ if (live) base = arg.replace(/\/$/, ''); else ({ base, server } = await serve(ar
 const urls = (await sitemapUrls(base)).slice(0, MAX);
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-const page = await ctx.newPage();
+let page = await ctx.newPage();
 const chemin = (u) => { const x = new URL(u); return x.pathname + x.search + x.hash; };
 
 const fautes = [];
@@ -92,9 +93,10 @@ for (const u of urls) {
   const redirs = [];
   const onResp = (r) => { if (r.request().isNavigationRequest() && r.status() >= 300 && r.status() < 400) redirs.push(`${r.status()} ${chemin(r.url())}`); };
   page.on('response', onResp);
-  const resp = await page.goto(u, { waitUntil: 'load' }).catch(() => null);
+  let resp, cause;
+  [page, resp, cause] = await aller(page, u, { waitUntil: 'load' }, (q) => { redirs.length = 0; q.on('response', onResp); });
   page.off('response', onResp);
-  if (!resp) { fautes.push(`${c} — ne charge pas`); continue; }
+  if (!resp) { fautes.push(`${c} — ne charge pas (${cause})`); continue; }
   if (redirs.length) fautes.push(`${c} — redirection depuis l'URL du sitemap (${redirs.join(', ')})`);
   if (resp.status() !== 200) fautes.push(`${c} — répond ${resp.status()}`);
 

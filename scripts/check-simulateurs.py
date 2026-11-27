@@ -35,7 +35,15 @@ SERVICE = re.compile(r'/(?:tietoa|laskentatapa|yhteystiedot|toimitusperiaatteet|
 INPUT = re.compile(r'<input\b(?![^>]*type="(?:hidden|search|checkbox|radio|submit|button)")[^>]*>|<select\b|<button\b[^>]*\baria-pressed='
                    r'|<a\b(?=[^>]*\bdata-lien-outil\b)[^>]*\bhref="[^"]*\?[^"]*=', re.I)
 
-CITATION = re.compile(r'§\s*\d|\b(?:Art\.|Artikel|Article|Artículo|Articolo|Artigo|Artykuł)\s*\d|\bU\.S\.C\.|\b[A-Z][a-z]{1,4}\.\s*(?:Stat|Code|Fam\.\s*Code)\.?\s|\bs\.\s*\d+\(\d|\b\d+\s*(?:BGB|EStG|SGB|AO)\b|제\s*\d+\s*조')
+# 2026-11-26 (défauts de la vague de portage, point 9) : « art. 26 » en minuscules, « §§ », « s. 117 » / « ss. 117 »
+# (loi britannique, sans parenthèse) n'étaient pas vus. Insensible à la casse pour les mots d'article seulement
+# (« 5 ao » est du portugais, pas l'Abgabenordnung).
+CITATION = re.compile(r'§+\s*\d|\b(?i:art\.|artikel|article|artículo|articolo|artigo|artykuł)\s*\d|\bU\.S\.C\.|\b[A-Z][a-z]{1,4}\.\s*(?:Stat|Code|Fam\.\s*Code)\.?\s|\bs{1,2}\.\s*\d+|\b\d+\s*(?:BGB|EStG|SGB|AO)\b|제\s*\d+\s*조')
+# 2026-11-27 (défauts 22, 28) : une liste d'années ou de nombres (2025, 2026 ; 1, 2, 3 personnes) n'est pas un choix
+# décisif à mettre en boutons ; un Oui / Non codé 0 / 1 en est un (la valeur « 0 » ne veut plus dire « vide ») ; seule
+# une option sans valeur, désactivée ou au libellé d'invite (« — », « Choisir… ») marque une liste sans valeur d'avance.
+NOMBRE = re.compile(r'[\d\s.,+–-]+')
+PLACEHOLDER = re.compile(r'^\s*$|^[\s—–-]+$|^(choisi|choose|select|sélection|seleccion|wähle|bitte wähl|kies|scegli|selezion|wybierz|velg|välj|vælg|valitse|seç|pilih|선택)', re.I)
 VIDES = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
@@ -49,19 +57,20 @@ class Outils(HTMLParser):
         a = dict(attrs)
         if tag in VIDES:
             if tag == 'input' and self.outils and self.pile and any(o['prof'] <= len(self.pile) for o in self.ouverts()):
-                for o in self.ouverts(): o['champs'].append(a.get('id', '').split('-')[-1])
+                for o in self.ouverts(): o['champs'].append(a.get('id', '').split('-')[-1]); o['valeurs'].append(a.get('value', ''))
             return
         marque = 'outil' if ('data-mini' in a or 'data-calc' in a) else 'sources' if 'data-sources' in a else 'fixe' if 'data-fixe' in a else 'resultat' if 'aria-live' in a or 'data-resultat' in a else ''
         if marque == 'outil':
-            self.outils.append({'nom': a.get('data-mini') or a.get('data-calc'), 'prof': len(self.pile) + 1, 'champs': [], 'fixe': '', 'texte': '', 'fin': False})
+            self.outils.append({'nom': a.get('data-mini') or a.get('data-calc'), 'prof': len(self.pile) + 1, 'champs': [], 'valeurs': [], 'fixe': '', 'texte': '', 'fin': False})
         if tag == 'select':
-            self.select = {'id': a.get('id', ''), 'options': 0, 'choisi': None, 'vide': False}
+            self.select = {'id': a.get('id', ''), 'options': [], 'choisi': None, 'vide': False}
             for o in self.ouverts(): o['champs'].append(a.get('id', '').split('-')[-1])
         if tag == 'option' and self.select is not None:
-            self.select['options'] += 1
-            if a.get('value') in ('', '0'): self.select['vide'] = True
+            self.select['options'].append([a.get('value', ''), ''])
+            if a.get('value') == '' or 'disabled' in a: self.select['vide'] = True
+            if 'selected' in a: self.select['choisi'] = a.get('value', '')
         if tag == 'button' and 'aria-pressed' in a:
-            for o in self.ouverts(): o['champs'].append('bouton')
+            for o in self.ouverts(): o['champs'].append('bouton'); o['valeurs'].append(a.get('data-choix', '') if a.get('aria-pressed') == 'true' else '')
         self.pile.append((tag, marque))
 
     def handle_endtag(self, tag):
@@ -71,8 +80,11 @@ class Outils(HTMLParser):
             for o in self.outils:
                 if not o['fin'] and o['prof'] > len(self.pile): o['fin'] = True
             if tag == 'select' and self.select is not None:
-                if 2 <= self.select['options'] <= 5 and not self.select['vide']:
+                opts = self.select['options']
+                vide = self.select['vide'] or any(PLACEHOLDER.match(t) for _, t in opts)
+                if 2 <= len(opts) <= 5 and not vide and not all(NOMBRE.fullmatch(t) for _, t in opts):
                     for o in self.ouverts(): o.setdefault('listes', []).append(self.select['id'])
+                for o in self.ouverts(): o['valeurs'].append(self.select['choisi'] if self.select['choisi'] is not None else (opts[0][0] if opts else ''))
                 self.select = None
             if t == tag: break
 
@@ -80,6 +92,8 @@ class Outils(HTMLParser):
         return [o for o in self.outils if not o['fin']]
 
     def handle_data(self, d):
+        if self.select is not None and self.select['options'] and self.pile and self.pile[-1][0] == 'option':
+            self.select['options'][-1][1] += d.strip()
         marques = [m for _, m in self.pile]
         for o in self.ouverts():
             if 'fixe' in marques: o['fixe'] += d
@@ -107,7 +121,9 @@ for p in sorted(glob.glob(f'{site}/{out}/**/index.html', recursive=True)):
     for o in p_.outils:
         # Par langue : la même page dans une autre langue porte le même outil, à bon droit.
         langue = url.strip('/').split('/')[0] if re.fullmatch(r'[a-z]{2}', url.strip('/').split('/')[0]) else ''
-        sig = (langue, o['nom'], tuple(sorted(set(o['champs']))), ' '.join(o['fixe'].split()))
+        # Valeurs de départ comprises (2026-11-27, défaut 34) : deux pages qui donnent à l'outil des `defaults` différents
+        # (l'État, le montant de la page) ne portent pas le même outil ; 14 outils principaux étaient pris pour des doublons.
+        sig = (langue, o['nom'], tuple(sorted(set(o['champs']))), ' '.join(o['fixe'].split()), tuple(o['valeurs']))
         if sig in sigs: continue
         sigs.add(sig)
         if sig in vus and vus[sig] != url:
@@ -120,7 +136,7 @@ for p in sorted(glob.glob(f'{site}/{out}/**/index.html', recursive=True)):
             avert.append(f'{url} : liste courte réglée d\'avance ({l}) dans « {o["nom"]} » — si le choix est décisif : des boutons, sans valeur d\'avance (`choisir`, §17.1)')
 for u in bad: print(f'!! {u}')
 for d in defauts: print(f'!! {d}')
-for a in sorted(set(avert))[:20]: print(f'   (avertissement) {a}')
+for a in sorted(set(avert)): print(f'   (avertissement) {a}')  # tous (2026-11-27, défaut 28 : coupés à 20)
 print(f'{site} : {pages} page(s) de contenu, {missing} sans simulateur, {len(defauts)} défaut(s) d\'outil (doublon, citation)')
 if pages == 0: sys.exit('0 page examinée : le contrôle a échoué (RECETTE §0).')
 sys.exit(1 if missing or defauts else 0)

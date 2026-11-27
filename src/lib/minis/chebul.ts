@@ -1,10 +1,10 @@
 import * as M from '../engine/index';
 import { P } from '../engine/params';
 import { T, won, man, num, pct, date, U, type L, champsDate } from './_kit';
-import { BUILD_TODAY } from '../today';
+import { aujourdhui } from '../today';
 
 /** Jours écoulés depuis la date saisie jusqu'à aujourd'hui (Séoul), jamais négatifs. */
-const ecoules = (v: Record<string, number>) => Math.max(0, M.joursEntre(M.isoDe(v.a, v.m, v.j), BUILD_TODAY));
+const ecoules = (v: Record<string, number>) => Math.max(0, M.joursEntre(M.isoDe(v.a, v.m, v.j), aujourdhui()));
 
 /** 임금체불 : 지연이자 (근로기준법 제37조, 시행령 제17조) et 간이대지급금 (임금채권보장법 제7조). */
 export default (l: L) => ({
@@ -33,15 +33,14 @@ export default (l: L) => ({
     return {
       head: [T(l, '사장이 끝내 안 주면 나라가 대신 먼저 주는 돈 (간이대지급금)', 'What the state can advance (gani daejigeupgeum)'), won(d.total, l)] as [string, string],
       rows: [
-        [T(l, `${enPoste ? '월급날' : '퇴직한 날'}부터 오늘(${date(BUILD_TODAY, l)})까지`, `From that date to today (${date(BUILD_TODAY, l)})`), T(l, `${num(jours, l)}일`, `${num(jours, l)} days`)],
         [T(l, '사장이 줘야 할 돈 (못 받은 돈 + 이자)', 'What the employer owes (arrears + interest)'), won(montant + sev + r.interets, l)],
         [T(l, '못 받은 금액 합계', 'Total owed'), won(montant + sev, l)],
-        [T(l, `이자 붙는 날수 (${enPoste ? '정기 지급일부터' : `퇴직 ${num(P.labor.paymentDeadlineDays, l)}일 뒤부터`})`, `Days of interest (${enPoste ? 'from the missed payday' : `from day ${num(P.labor.paymentDeadlineDays + 1, l)} after leaving`})`), T(l, `${num(r.jours, l)}일`, `${num(r.jours, l)} days`)],
         [T(l, `사장에게 따로 받을 이자: 연 ${pct(r.taux, l, 0)} (나라가 주는 대지급금에는 포함 안 됨)`, `Late interest at ${pct(r.taux, l, 0)} a year (LSA art. 37)`), won(r.interets, l)],
-        [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), enPoste ? man(P.labor.daejigeup.simpleEmployed, l) : T(l, `월급 최대 ${man(P.labor.daejigeup.simpleRetiredWage, l)}, 퇴직금 최대 ${man(P.labor.daejigeup.simpleRetiredSeverance, l)}. 단, 둘을 합쳐 ${man(P.labor.daejigeup.simpleRetired, l)}까지`, `wages ${won(P.labor.daejigeup.simpleRetiredWage, l)} + severance ${won(P.labor.daejigeup.simpleRetiredSeverance, l)}, ${won(P.labor.daejigeup.simpleRetired, l)} in total`)],
-        [T(l, '받는 순서', 'Next steps'), T(l, '① 고용노동부에 "월급 못 받았다"고 신고(진정, 온라인 가능) ② 체불 확인서 받기 ③ 근로복지공단에 나라가 먼저 주는 돈(간이대지급금) 신청', '① File a wage complaint with the Ministry of Employment and Labor (online) ② get the unpaid-wage confirmation ③ apply to the Workers’ Compensation and Welfare Service for the substitute payment')],
       ] as [string, string][],
       details: [
+        [T(l, `${enPoste ? '월급날' : '퇴직한 날'}부터 오늘(${date(aujourdhui(), l)})까지`, `From that date to today (${date(aujourdhui(), l)})`), T(l, `${num(jours, l)}일`, `${num(jours, l)} days`)],
+        [T(l, `이자 붙는 날수 (${enPoste ? '정기 지급일부터' : `퇴직 ${num(P.labor.paymentDeadlineDays, l)}일 뒤부터`})`, `Days of interest (${enPoste ? 'from the missed payday' : `from day ${num(P.labor.paymentDeadlineDays + 1, l)} after leaving`})`), T(l, `${num(r.jours, l)}일`, `${num(r.jours, l)} days`)],
+        [T(l, `간이대지급금 상한 (${enPoste ? '재직자' : '퇴직자'})`, `State substitute payment cap (${enPoste ? 'current employee' : 'leaver'})`), enPoste ? man(P.labor.daejigeup.simpleEmployed, l) : T(l, `월급 최대 ${man(P.labor.daejigeup.simpleRetiredWage, l)}, 퇴직금 최대 ${man(P.labor.daejigeup.simpleRetiredSeverance, l)}. 단, 둘을 합쳐 ${man(P.labor.daejigeup.simpleRetired, l)}까지`, `wages ${won(P.labor.daejigeup.simpleRetiredWage, l)} + severance ${won(P.labor.daejigeup.simpleRetiredSeverance, l)}, ${won(P.labor.daejigeup.simpleRetired, l)} in total`)],
         [T(l, '작은 가게·아르바이트도 받을 수 있나요?', 'Small shop or part-time job?'), T(l, '예, 직원 5명 미만 사업장도 같습니다', 'Yes, workplaces with under 5 staff too')],
       ] as [string, string][],
       alert: enPoste

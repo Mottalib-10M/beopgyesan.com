@@ -32,18 +32,17 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, '매달 월급에서 지켜지는 돈', 'Pay protected each month'), won(s.protege, l)],
       rows: [
-        [T(l, '적용된 기준', 'Rule applied'), regle],
         [T(l, '매달 월급에서 가져갈 수 있는 돈 (빚 준 사람 몫)', 'Pay that can be seized each month (what a creditor can take)'), won(s.saisissable, l)],
         [T(l, `지금 통장에서 지켜지는 돈 (모든 계좌 합쳐 최대 ${man(c.seuil, l)})`, `Accounts protected (up to ${won(c.seuil, l)} in total)`), won(c.protege, l)],
         [T(l, '통장에서 압류될 수 있는 금액', 'Account money that can be seized'), won(c.saisissable, l)],
         [T(l, '월급과 통장은 어떻게 다른가요?', 'Pay and accounts'), T(l, `회사에서 월급이 압류되면 매달 ${man(s.protege, l)}이 남습니다. 통장이 압류되면 모든 통장을 합쳐 ${man(c.seuil, l)}까지 남습니다. 월급이 통장에 들어온 뒤에는 통장 기준으로 봅니다`, `${won(s.protege, l)} of pay, and separately up to ${won(c.seuil, l)} in accounts`)],
         [T(l, '가족 빚 때문에도 압류되나요?', 'Can a relative’s debt lead to seizure?'), T(l, '아니요. 내가 보증을 서거나 함께 빌리지 않았고 상속받은 빚도 아니라면, 가족의 빚으로 내 월급이나 통장은 압류되지 않습니다', 'No. Unless you guaranteed it, borrowed jointly or inherited it, a relative’s debt cannot be collected from your pay or accounts')],
-        [T(l, '통장이 막혔다면', 'If your account was frozen'), T(l, `① 은행에 ${man(c.seuil, l)}까지는 압류금지라고 알리기 ② 안 풀리면 압류를 보낸 법원에 '압류를 줄여 달라'는 신청서(압류금지채권 범위변경 신청) 내기 ③ 신청서는 법원 민원실에서 받을 수 있습니다`, `① Tell the bank the first ${won(c.seuil, l)} is protected ② if it stays frozen, apply to the court that issued the order to narrow the seizure ③ forms are at the court's civil service desk`)],
+        [T(l, '적용된 기준', 'Rule applied'), regle],
       ],
       alert: apres === 0 ? T(l, `${date(S.from, l)} 전에 접수된 압류명령에는 옛 기준 ${man(min, l)}이 적용됩니다.`, `A seizure order filed before ${date(S.from, l)} keeps the old ${won(min, l)} threshold.`)
         : T(l, "법원에서 '지급명령' 서류를 받았나요? 받은 날부터 2주 안에 그 법원에 이의신청서를 내세요. 안 내면 확정되어 월급·통장이 압류될 수 있습니다(민사소송법 제469조·제474조).", 'Got a payment order from the court? File an objection with that court within 2 weeks of receiving it, or it becomes final and enforceable (Civil Procedure Act arts. 469, 474).'),
-      note: T(l, `통장이 막혀도 모든 계좌를 합쳐 ${man(c.seuil, l)}까지는 압류할 수 없는 돈입니다. 은행이 풀어 주지 않거나 남은 돈으로 생활하기 어려우면, 압류명령을 보낸 법원에 「압류금지채권 범위변경」을 신청해 압류를 줄여 달라고 할 수 있습니다(민사집행법 제246조). 월급은 세후 금액 기준입니다. 국민연금을 「국민연금 안심통장(급여 수급 전용 계좌)」으로 받으면 그 통장의 연금은 압류할 수 없습니다(국민연금법 제54조의2·제58조 제3항). 잘 모르겠으면 대한법률구조공단(국번 없이 132)에 무료로 물어볼 수 있습니다.`,
-        'Based on take-home pay. Free questions: Korea Legal Aid Corporation, dial 132. Cash on hand and the living-expenses account share the same account ceiling. If you still cannot live on what is left, you can ask the court to widen the protection (Civil Execution Act art. 246; Enforcement Decree arts. 3, 4, 7).'),
+      note: T(l, '월급은 세후 금액 기준입니다. 국민연금을 「국민연금 안심통장(급여 수급 전용 계좌)」으로 받으면 그 통장의 연금은 압류할 수 없습니다(국민연금법 제54조의2·제58조 제3항).',
+        'Based on take-home pay. Cash on hand and the living-expenses account share the same account ceiling (Civil Execution Act art. 246; Enforcement Decree arts. 3, 4, 7).'),
     };
   },
 });

@@ -9,6 +9,7 @@ const D = P.debt, G = D.programs;
 export default (l: L): MiniSpec => ({
   title: T(l, '신용회복위원회 맞는 제도 찾기', 'Which credit recovery programme fits'),
   cta: '',
+  lignesLibres: "Outil d'orientation : la réponse est le dispositif (rangé par jours de retard), pas un montant ; taux et plafonds publiés en lignes.",
   exemple: (v) => T(l, `예: 카드값 연체 ${num(v.jours, l)}일, 무담보 채무 ${man(v.dette, l)}`, `Example for a card debt ${num(v.jours, l)} days overdue and ${won(v.dette, l)} of unsecured debt`),
   inputs: [
     { id: 'jours', label: T(l, '연체일수', 'Days overdue'), def: 45, unit: T(l, '일', 'days'), max: 36_500, help: T(l, '가장 오래 밀린 대출 기준입니다. 아직 연체 전이면 0을 넣습니다.', 'Count from the oldest missed payment; enter 0 if you are not late yet.') },

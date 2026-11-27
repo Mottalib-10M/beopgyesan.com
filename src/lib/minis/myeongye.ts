@@ -18,6 +18,7 @@ export default (l: L): MiniSpec => {
   return {
     title: T(l, '명예훼손 형량·공소시효 계산', 'Defamation penalty and limitation check'),
     cta: '',
+  lignesLibres: "Peine légale : aucune somme payée ou reçue, seulement des plafonds et des délais.",
     exemple: T(l, '예: 단체 대화방에 동료에 대한 허위 소문을 올린 경우', 'Example for a false rumour about a colleague posted in a group chat'),
     inputs: [
       { id: 'medium', label: T(l, '어떻게 퍼뜨렸나요', 'How was it spread'), def: 2, options: [

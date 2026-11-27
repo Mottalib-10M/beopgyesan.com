@@ -148,7 +148,11 @@ ISO_DATE = re.compile(r'\b20\d{2}-\d{2}-\d{2}\b')
 # l'élément <time> daté qu'il faut trouver, en haut comme en bas.
 TIME_DATE = re.compile(r'<time[^>]+datetime="20\d{2}-\d{2}-\d{2}', re.I)
 # Champ de simulateur dans le <main> (même définition que check-simulateurs.py).
-SIMU_INPUT = re.compile(r'<input\b(?![^>]*type="(?:hidden|search|checkbox|radio|submit|button)")[^>]*>|<select\b|<button\b[^>]*\baria-pressed=|role="slider"', re.I)
+# 2026-11-26 (défauts de la vague de portage, point 4) : un lien vers l'outil qui porte la valeur de la page
+# (`data-lien-outil`, « /tool/?debt=30000 », §9.3) tient lieu de simulateur, comme dans check-simulateurs : la page
+# n'est pas une « page de lecture » à date en haut.
+SIMU_INPUT = re.compile(r'<input\b(?![^>]*type="(?:hidden|search|checkbox|radio|submit|button)")[^>]*>|<select\b|<button\b[^>]*\baria-pressed=|role="slider"'
+                        r'|<a\b(?=[^>]*\bdata-lien-outil\b)[^>]*\bhref="[^"]*\?[^"]*=', re.I)
 
 
 # Mots de position (19 langues de libelles-trame) : interdits dans les libellés de la trame (2026-11-26).

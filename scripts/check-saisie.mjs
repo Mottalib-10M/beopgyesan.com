@@ -34,16 +34,9 @@ import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { execSync } from 'node:child_process';
-
-const require = createRequire(import.meta.url);
-let chromium;
-try { ({ chromium } = require('playwright')); }
-catch { ({ chromium } = require(join(execSync('npm root -g').toString().trim(), 'playwright'))); }
-
-const arg = process.argv[2];
-const MAX = Number((process.argv.find((a) => a.startsWith('--max=')) || '--max=20').split('=')[1]);
-if (!arg) { console.error('usage: check-saisie.mjs <site-dir | https://domain>'); process.exit(2); }
+import { aller } from './onglet-neuf.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 
@@ -79,6 +72,58 @@ async function sitemapUrls(b) {
   return [...out];
 }
 
+const CHAMPS = 'input[type="number"]:visible, input[inputmode="decimal"]:visible, input[inputmode="numeric"]:visible';
+/**
+ * b) et c) sur les champs visibles de la page (8 au plus). Chaque champ est RETROUVÉ par son id à chaque geste
+ * (2026-11-27, point 51) : un champ `showIf` qui disparaît pendant la frappe d'un autre champ puis réapparaît est un
+ * nouvel élément ; l'ancienne poignée, détachée, le faisait déclarer « inutilisable » à tort. Un champ caché au moment
+ * de son essai est sauté (il dépend d'un autre champ), pas fautif. Sans id : l'élément trouvé au départ.
+ */
+export async function essayerChamps(page, chemin, fautes) {
+  const champs = await page.$$(CHAMPS);
+  for (const ch of champs.slice(0, 8)) {
+    const [id, nomme] = await ch.evaluate((e) => [e.id || e.name || e.getAttribute('aria-label') || '(sans id)', !!e.id]);
+    const el = nomme ? page.locator(`[id="${id}"]`).first() : ch;
+    if (nomme && !(await el.isVisible().catch(() => false))) continue;
+    try {
+      // b) effacement. On vide par `fill('')`, qui sélectionne le contenu et émet
+      //    l'événement d'entrée comme le ferait un utilisateur. Ne PAS passer par
+      //    « Control+A puis Delete » : dans un champ de saisie, Control+A ramène le
+      //    curseur en début de ligne au lieu de tout sélectionner, et Delete efface
+      //    alors le premier caractère. Le contrôle accusait ainsi les sites d'un
+      //    défaut qui n'était que le sien — « 1500 » devenait « 500 », et taper
+      //    « 1 » par-dessus donnait « 100 », exactement le symptôme recherché.
+      await el.click();
+      await el.fill('');
+      await page.waitForTimeout(120);
+      const vide = await el.inputValue();
+      if (vide !== '') fautes.push(`${chemin} — #${id} : ne se vide pas, « ${vide} » reste après effacement`);
+
+      // c) frappe de « 1 » puis de « 500 », caractère par caractère
+      for (const attendu of ['1', '500']) {
+        await el.click();
+        await el.fill('');
+        await el.type(attendu, { delay: 60 });
+        await page.waitForTimeout(180);
+        const v = (await el.inputValue()).replace(/\s| /g, '');
+        if (v !== attendu) fautes.push(`${chemin} — #${id} : « ${attendu} » tapé, « ${v} » affiché`);
+      }
+    } catch (e) {
+      fautes.push(`${chemin} — #${id} : champ inutilisable (${e.constructor.name})`);
+    }
+  }
+}
+
+async function main() {
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require('playwright')); }
+catch { ({ chromium } = require(join(execSync('npm root -g').toString().trim(), 'playwright'))); }
+
+const arg = process.argv[2];
+const MAX = Number((process.argv.find((a) => a.startsWith('--max=')) || '--max=20').split('=')[1]);
+if (!arg) { console.error('usage: check-saisie.mjs <site-dir | https://domain>'); process.exit(2); }
+
 const live = /^https?:\/\//.test(arg);
 let base, server;
 if (live) base = arg.replace(/\/$/, ''); else ({ base, server } = await serve(arg));
@@ -88,13 +133,14 @@ if (live) base = arg.replace(/\/$/, ''); else ({ base, server } = await serve(ar
 const toutes = await sitemapUrls(base);
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-const page = await ctx.newPage();
-page.setDefaultTimeout(5000); // une action bloquée ne doit jamais garder le verrou Playwright (2026-10-22)
+let page = await ctx.newPage();
+const delai = (q) => q.setDefaultTimeout(5000);
+delai(page); // une action bloquée ne doit jamais garder le verrou Playwright (2026-10-22)
 
 const pages = [];
 for (const u of toutes) {
   if (pages.length >= MAX) break;
-  await page.goto(u, { waitUntil: 'domcontentloaded' }).catch(() => {});
+  [page] = await aller(page, u, { waitUntil: 'domcontentloaded' }, delai);
   const n = await page.locator('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]').count();
   if (n) pages.push(u);
 }
@@ -105,7 +151,7 @@ for (const u of pages) {
       // le réseau de retomber au repos et chaque page consommait alors ses
       // trente secondes de délai (netsalaire.com, 2026-09-24). `load` suffit :
       // les feuilles de style et les images sont là, c'est tout ce qu'il faut.
-  await page.goto(u, { waitUntil: 'load' }).catch(() => {});
+  [page] = await aller(page, u, { waitUntil: 'load' }, delai);
   await page.waitForTimeout(250);
   const chemin = u.replace(base, '') || '/';
 
@@ -126,36 +172,7 @@ for (const u of pages) {
   }
 
   // b) et c) effacement puis frappe
-  const champs = await page.$$('input[type="number"]:visible, input[inputmode="decimal"]:visible, input[inputmode="numeric"]:visible');
-  for (const ch of champs.slice(0, 8)) {
-    const id = await ch.evaluate((e) => e.id || e.name || e.getAttribute('aria-label') || '(sans id)');
-    try {
-      // b) effacement. On vide par `fill('')`, qui sélectionne le contenu et émet
-      //    l'événement d'entrée comme le ferait un utilisateur. Ne PAS passer par
-      //    « Control+A puis Delete » : dans un champ de saisie, Control+A ramène le
-      //    curseur en début de ligne au lieu de tout sélectionner, et Delete efface
-      //    alors le premier caractère. Le contrôle accusait ainsi les sites d'un
-      //    défaut qui n'était que le sien — « 1500 » devenait « 500 », et taper
-      //    « 1 » par-dessus donnait « 100 », exactement le symptôme recherché.
-      await ch.click();
-      await ch.fill('');
-      await page.waitForTimeout(120);
-      const vide = await ch.inputValue();
-      if (vide !== '') fautes.push(`${chemin} — #${id} : ne se vide pas, « ${vide} » reste après effacement`);
-
-      // c) frappe de « 1 » puis de « 500 », caractère par caractère
-      for (const attendu of ['1', '500']) {
-        await ch.click();
-        await ch.fill('');
-        await ch.type(attendu, { delay: 60 });
-        await page.waitForTimeout(180);
-        const v = (await ch.inputValue()).replace(/\s| /g, '');
-        if (v !== attendu) fautes.push(`${chemin} — #${id} : « ${attendu} » tapé, « ${v} » affiché`);
-      }
-    } catch (e) {
-      fautes.push(`${chemin} — #${id} : champ inutilisable (${e.constructor.name})`);
-    }
-  }
+  await essayerChamps(page, chemin, fautes);
 }
 await ctx.close();
 await browser.close();
@@ -165,3 +182,7 @@ console.log(`check-saisie: ${pages.length} page(s) à calculateur, ${fautes.leng
 for (const f of fautes.slice(0, 50)) console.log('  ' + f);
 if (fautes.length > 50) console.log(`  … et ${fautes.length - 50} de plus`);
 process.exit(fautes.length ? 1 : 0);
+}
+
+// Lancé tel quel (pas importé par un test) : le contrôle tourne.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

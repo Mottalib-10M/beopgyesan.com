@@ -26,6 +26,9 @@ import { join } from 'node:path';
 
 const dist = process.argv.find((a, i) => i > 1 && !a.startsWith('--')) || 'dist';
 const CHECK = process.argv.includes('--check');
+// Balise entière, attributs entre guillemets compris (2026-11-27, défaut 31) : un « > » dans un content="…" (« Taux > 5 % »)
+// coupait la balise et la fin de l'attribut était traitée comme du texte (meta description modifiée).
+const TAG = /(<[a-zA-Z!\/](?:[^>"']|"[^"]*"|'[^']*')*>)/;
 const NB = ' ';
 
 const UNIT = /(\d) (?=(?:%|€|\$|CHF|Fr\.|h\b|\d{3}(?!\d)))/g;
@@ -96,7 +99,7 @@ function fix(html) {
   // déclaré à Google. Le sauter faisait diverger la réponse déclarée de la
   // réponse affichée, ce que le contrôle §7 signale (2026-09-25).
   const pile = [];
-  const out = html.split(/(<[a-zA-Z!\/][^>]*>)/).map((part) => {
+  const out = html.split(TAG).map((part) => {
     if (part.startsWith('<')) {
       const m = part.match(/^<(\/?)(script|style|pre|textarea|astro-island|code|kbd)\b/i);
       if (m) {
@@ -129,8 +132,10 @@ function fix(html) {
     // nombre nu (« "annualPercentageRate": 0.32 ») produirait un JSON invalide,
     // donc un balisage ignoré en entier (rightetf.com, 2026-09-25).
     if (ldJson > 0) {
-      return part.replace(/"(?:[^"\\]|\\.)*"/g, (chaine) => {
+      return part.replace(/"(?:[^"\\]|\\.)*"/g, (chaine, off, str) => {
         const interieur = chaine.slice(1, -1);
+        // « description » du JSON-LD = la meta description, qui n'est jamais retouchée : on la laisse identique (défaut 31).
+        if (/"description"\s*:\s*$/.test(str.slice(Math.max(0, off - 20), off))) return chaine;
         // Une clé JSON n'est pas du texte lisible : on ne touche qu'aux valeurs,
         // reconnaissables à ce qu'elles ne sont pas suivies d'un deux-points.
         return '"' + typographie(interieur) + '"';
@@ -142,9 +147,10 @@ function fix(html) {
 }
 
 // Toute décimale à point, unité ou non (« 13.18 € », « 0.5 maand », « divisé par 111.8 »),
-// sauf numéros d'articles et de documents (« art. 22.2 », « artikel 11.7a », « Mémento 2.01 »), dates,
+// sauf numéros de lois, de Befund et de recueils (« loi n° 44.11 », « Befund 1.4 », « Nr. 18.11 », 2026-11-27, défaut 24),
+// numéros d'articles et de documents (« art. 22.2 », « artikel 11.7a », « Mémento 2.01 »), dates,
 // numéros de section (« 8.1 Responsable »), cylindrées (« 1.5 TSI ») et normes (« ECE 22.05 »).
-const DOT_DECIMAL = /(?<![\d.,’'\w])(?<!(?:art\.?|artikel|Art\.?|§|Abs\.?|al\.|Form\.?|art[ií]culos?|Art[ií]culos?|articles?|Articles?|artigos?|Artigos?)\s?)(?<!\d\.\d[\d.a-z)]*,?\s(?:y|e|et|and|und|o|ou)\s)(?<!(?:Mémento|Merkblatt|Memento)[^\d]{0,14})(?<!(?:ECE|norme|\^|Ducato|\d\.\d\d ou|version|TLS|ETH|RGAA|WCAG|HTTP|Web)\s?)(?:\d{1,3}(?:['’]\d{3})+|\d+)\.\d{1,2}(?![\d.\w])(?!\s(?:[A-Z][a-zé]|TSI|TDI|TFSI|TCe|PureTech|BlueHDi|dCi|HDi|THP|hybride|essence|diesel|ou\s\d))/g;
+const DOT_DECIMAL = /(?<![\d.,’'\w])(?<!(?:art\.?|artikel|Art\.?|§|Abs\.?|al\.|Form\.?|[Ll]ois?|n°|nº|N°|Nr\.?|Nummer|Befund(?:e|en|es)?:?|art[ií]culos?|Art[ií]culos?|articles?|Articles?|artigos?|Artigos?)\s?)(?<!\d\.\d[\d.a-z)]*,?\s(?:y|e|et|and|und|o|ou)\s)(?<!(?:Mémento|Merkblatt|Memento)[^\d]{0,14})(?<!(?:ECE|norme|\^|Ducato|\d\.\d\d ou|version|TLS|ETH|RGAA|WCAG|HTTP|Web)\s?)(?:\d{1,3}(?:['’]\d{3})+|\d+)\.\d{1,2}(?![\d.\w])(?!\s(?:[A-Z][a-zé]|TSI|TDI|TFSI|TCe|PureTech|BlueHDi|dCi|HDi|THP|hybride|essence|diesel|ou\s\d))/g;
 /** Texte réellement lu par le visiteur : hors script, style et code. */
 function texteVisible(html) {
   // Les blocs script et style partent d'abord, en bloc : un script minifié
@@ -154,7 +160,7 @@ function texteVisible(html) {
   // ressortait comme du texte visible (salairebrutonet.com, 2026-09-26).
   html = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
   let skip = 0;
-  return html.split(/(<[a-zA-Z!\/][^>]*>)/).map((part) => {
+  return html.split(TAG).map((part) => {
     if (part.startsWith('<')) {
       const m = part.match(/^<(\/?)(script|style|pre|textarea|astro-island|code|kbd)\b/i);
       if (m) skip = Math.max(0, skip + (m[1] ? -1 : (part.endsWith('/>') ? 0 : 1)));

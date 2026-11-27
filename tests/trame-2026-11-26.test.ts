@@ -31,7 +31,7 @@ vi.mock('../src/lib/mini-specs', () => ({
 }));
 const { default: MiniSim } = await import('../src/components/calc/MiniSim');
 const { default: MiniSimAutonome } = await import('../src/components/calc/MiniSimAutonome');
-const { Shell, Head } = await import('../src/components/calc/kit');
+const { Shell, Head, montrerRappel } = await import('../src/components/calc/kit');
 const { default: NumberField } = await import('../src/components/ui/NumberField');
 
 // Mots de position, mêmes que POSITION de scripts/check-trame.py.
@@ -71,8 +71,13 @@ describe('1. aucun verdict avant la première saisie', () => {
     expect(apres).not.toContain('data-exemple');
   });
   it('ligne de rappel : masquée pendant l’exemple, jamais en nowrap', () => {
+    // Comportement (défauts du 2026-11-26, point 12) : plus la chaîne exacte du code.
+    const cle = { label: 'Fee', value: '$90' };
+    expect(montrerRappel(true, cle, false)).toBe(true);
+    expect(montrerRappel(true, cle, true)).toBe(false);
+    expect(montrerRappel(false, cle, false)).toBe(false);
+    expect(montrerRappel(true, null, false)).toBe(false);
     const k = src('components/calc/kit.tsx');
-    expect(k).toContain('dessous && cle && !enExemple');
     expect(k.slice(k.indexOf('data-rappel-resultat'), k.indexOf('</button>', k.indexOf('data-rappel-resultat')))).not.toContain('whitespace-nowrap');
   });
   // Le site construit : chaque outil (MiniSim, Shell) porte au premier rendu la mention d'exemple ou une attente.

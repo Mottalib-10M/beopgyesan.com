@@ -1,0 +1,33 @@
+---
+/**
+ * Texte d'exemple chiffré posé sous un outil (2026-11-27, défauts 41, 44 ; testeurs du 26/11 : « l'exemple Weber répété
+ * partout », « texte figé sous mon résultat »). Le texte vient de la PAGE (slot) : chaque page a le sien, propre à son
+ * sujet (un exemple de succession ne s'affiche pas sur une page de divorce). Il est étiqueté « Exemple » et se replie dès
+ * que le lecteur a saisi ou choisi une valeur dans l'outil (`trame:saisie`, émis par MiniSim et MiniSimAutonome) : il
+ * reste présent dans le HTML (indexé) et s'ouvre au toucher.
+ * `kind` : ne réagit qu'à l'outil de ce sujet (deux outils sur la page) ; sans `kind`, à tout outil de la page.
+ * Usage : <Exemple lang={lang} titre="Mme Weber, 68 ans, couronne à 1 200 €" kind="krone">…texte…</Exemple>
+ * 2026-11-27 (D4, point 51) — `enLigne` : l'exemple reste DANS le paragraphe citable (check-seo §21, 120 mots ; sorti en
+ * bloc, il faisait tomber des pages sous le seuil) : <p>Résumé… <Exemple enLigne lang={lang} kind="krone">Mme Weber…</Exemple> …</p>.
+ * Étiquette « Exemple : », texte caché à la première saisie (`annoncerSaisie`). Paragraphe en `set:html` : exempleEnLigne()
+ * de lib/exemple-page.ts, même rendu.
+ */
+import { libelleDp, libellesTrame } from '../lib/libelles-trame';
+interface Props { lang: string; titre?: string; kind?: string; enLigne?: boolean }
+const { lang, titre = '', kind = '', enLigne = false } = Astro.props;
+---
+{enLigne ? <span data-exemple-texte={kind}><strong>{libelleDp(libellesTrame(lang).exempleTitre, lang)}</strong>{' '}<slot /></span> : <details data-exemple-page={kind} open class="group not-prose my-6 rounded-xl border border-dashed border-navy-300 bg-white px-4 py-3">
+  <summary class="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
+    <span class="shrink-0 rounded bg-navy-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-navy-700">{libellesTrame(lang).exempleTitre}</span>
+    <span class="min-w-0 flex-1">{titre}</span>
+    <svg class="h-5 w-5 shrink-0 text-navy-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </summary>
+  <div class="prose prose-slate mt-3 max-w-none text-sm"><slot /></div>
+</details>}
+<script>
+  // Première saisie dans l'outil : l'exemple se replie (son titre « Exemple » reste visible).
+  window.addEventListener('trame:saisie', (e) => {
+    const k = (e as CustomEvent<{ kind?: string }>).detail?.kind;
+    document.querySelectorAll<HTMLDetailsElement>('details[data-exemple-page]').forEach((d) => { if (!d.dataset.exemplePage || d.dataset.exemplePage === k) d.open = false; });
+  });
+</script>

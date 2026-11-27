@@ -8,7 +8,8 @@ import { ajouterAns, ajouterMois, ajouterJours } from './dates';
 
 export type OffenceId = keyof typeof P.penal.offences;
 export const OFFENCES = Object.keys(P.penal.offences) as OffenceId[];
-export const offence = (id: OffenceId) => P.penal.offences[id];
+/** Champs facultatifs selon l'infraction (tsc : l'union des objets JSON ne les connaît pas tous). */
+export const offence = (id: OffenceId) => P.penal.offences[id] as { law: string; prisonMax: number; fineMax: number; victimVeto?: boolean; complaintOnly?: boolean; life?: boolean };
 
 /**
  * Années de prescription selon la peine maximale (제249조 ①) : `prisonMax` en années (999 = 무기), `fineMax` > 0

@@ -70,7 +70,10 @@ function mesure() {
   const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   // Curseurs ARIA compris (globalfinancepro.com, 2026-10-12 : les sliders n'étaient pas vus).
   // Champs désactivés exclus : une liste à cocher Markdown (cases disabled) n'est pas un simulateur (cartegrisesimple.fr, 2026-10-12).
-  const ctrlSel = 'input:not([type=hidden]):not([type=search]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button[aria-pressed], [role=slider], [role=spinbutton]';
+  // La case « lire tout » du résumé replié (Clamp, .clamp-toggle) n'est pas un champ : sur une page dont l'outil est
+  // remplacé par un lien `data-lien-outil`, elle était prise pour un simulateur → « résultat introuvable » (probatepoa,
+  // steuernselbststaendige, 2026-11-26).
+  const ctrlSel = 'input:not([type=hidden]):not([type=search]):not([disabled]):not(.clamp-toggle), select:not([disabled]), textarea:not([disabled]), button[aria-pressed], [role=slider], [role=spinbutton]';
   const inMain = ctrlSel.split(',').map((x) => `main ${x.trim()}`).join(', ');
   // Un formulaire de contact ou de lettre d'information (e-mail, zone de texte) n'est pas un simulateur :
   // sans cette exclusion, les pages sans calculateur de netsalaire.com étaient signalées (2026-10-12).

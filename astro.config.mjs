@@ -14,7 +14,7 @@ export default defineConfig({
          pages d'iframe, hors sitemap pour la meme raison. */
       return p !== '/' && !NOINDEX_PATHS.includes(p) && !p.startsWith('/embed/'); },
     serialize(item) {
-      item.lastmod = new Date(LAST_UPDATED);
+      item.lastmod = LAST_UPDATED; // chaîne ISO (type du plugin sitemap, tsc)
       const p = new URL(item.url).pathname;
       const pair = ROUTES.find((r) => LOCALES.some((l) => r.paths[l] === p));
       if (pair && LOCALES.length > 1) item.links = [...LOCALES.map((l) => ({ lang: l, url: `${SITE_URL}${pair.paths[l]}` })), { lang: 'x-default', url: `${SITE_URL}${pair.paths[DEFAULT_LOCALE]}` }];
@@ -23,5 +23,7 @@ export default defineConfig({
   })],
   i18n: { defaultLocale: DEFAULT_LOCALE, locales: [...LOCALES], routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false } },
   // __BUILD_DAY__ : jour du build, identique serveur/navigateur — valeur par défaut des champs date au premier rendu.
-  vite: { plugins: [tailwindcss()], define: { __BUILD_DAY__: JSON.stringify(new Date().toISOString().slice(0, 10)) } },
+  vite: { plugins: [tailwindcss()], define: { __BUILD_DAY__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+    // Jour du build à Séoul, figé dans le bundle : le HTML et le 1er rendu du navigateur le partagent (erreur React #418 sinon).
+    __BUILD_TODAY__: JSON.stringify(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())) } },
 });

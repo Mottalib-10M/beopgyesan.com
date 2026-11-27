@@ -11,6 +11,7 @@ const ans = (x: number, l: L) => T(l, `${num(x, l, x % 1 ? 1 : 0)}년`, `${num(x
 export default (l: L): MiniSpec => ({
   title: T(l, '집행유예 계산기: 유예기간 끝나는 날', 'Suspended sentence calculator: when the period ends'),
   cta: '',
+  lignesLibres: "Outil de dates : la réponse est la fin du sursis ; aucune somme.",
   exemple: (v) => T(l, `예: 징역 ${ans(v.peine, l)}에 집행유예 ${ans(v.periode, l)}, ${date(M.isoDe(v.a, v.m, v.j), l)} 판결 확정`,
     `Example for ${ans(v.peine, l)} in prison suspended for ${ans(v.periode, l)}, final on ${date(M.isoDe(v.a, v.m, v.j), l)}`),
   inputs: [

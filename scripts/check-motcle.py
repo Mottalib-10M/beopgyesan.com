@@ -141,6 +141,11 @@ def analyse(h):
     manque = [z for z, ok in (("H1", a(h1)), ("1er paragraphe", a(p1)), ("H2", any(a(x) for x in h2s))) if not ok]
     # Seule la première phrase compte : une intro suivie, dans le même paragraphe, de la mention est correcte
     # (canadiancitizenshipquiz.com, clbnclc.com, 2026-11-11).
+    # Chapeau « Mot-clé : … » (2026-11-27, défaut 29) : le terme collé en tête suivi d'un deux-points pour passer ce
+    # contrôle se lit comme une étiquette, pas comme une phrase. Le terme s'écrit dans la phrase.
+    tete = html.unescape(p1).strip().split(":", 1)
+    if len(tete) == 2 and kw and a(tete[0]) and len(norm(tete[0])) <= len(norm(key)) + 1:  # le terme seul (et son année), pas une phrase
+        manque.append("chapeau qui commence par « mot-clé : » (écrire le terme dans une phrase)")
     if MENTION.search(re.split(r"(?<=[.!?])\s", premier_texte(apres))[0][:160]):
         manque.append("mention « site indépendant » avant l'introduction")
     return key, manque, html.unescape(p1).strip()[:90]
@@ -150,19 +155,25 @@ def main():
     arg = (sys.argv[1] if len(sys.argv) > 1 else ".").rstrip("/")
     dist = next((os.path.join(arg, d) for d in ("dist", "out") if os.path.isdir(os.path.join(arg, d))), arg)
     fautes, n = [], 0
-    for f in sorted(glob.glob(f"{dist}/**/index.html", recursive=True)):
+    ecart = collections.Counter()
+    fichiers = sorted(glob.glob(f"{dist}/**/index.html", recursive=True))
+    for f in fichiers:
         url = "/" + os.path.relpath(f, dist).replace("index.html", "")
         if SERVICE.search(url):
-            continue
+            ecart["page de service"] += 1; continue
         h = open(f, encoding="utf8").read()
-        if re.search(r'<meta[^>]+name="robots"[^>]+noindex', h) or "<h1" not in h or 'http-equiv="refresh"' in h:
-            continue
+        cause = ("noindex" if re.search(r'<meta[^>]+name="robots"[^>]+noindex', h) else "redirection" if 'http-equiv="refresh"' in h
+                 else "sans <h1> dans le HTML (PageLayout sans prop hero ?)" if "<h1" not in h else "")
+        if cause:
+            ecart[cause] += 1; continue
         n += 1
         key, manque, p1 = analyse(h)
         if manque:
             fautes.append((url, key, manque, p1))
     if n == 0:
-        print("check-motcle : 0 page lue — le contrôle a échoué, il n'a rien vérifié")
+        # La cause (2026-11-27, défaut 19 : « 0 page lue » sans dire pourquoi ; c'était un gabarit sans <h1>).
+        print(f"check-motcle : 0 page lue — le contrôle a échoué, il n'a rien vérifié ({len(fichiers)} index.html sous {dist}"
+              + (" : " + ", ".join(f"{k} {v}" for k, v in ecart.items()) if ecart else " : build absent ?") + ")")
         sys.exit(2)
     print(f"check-motcle : {len(fautes)}/{n} page(s) où le terme-clé du titre manque",
           dict(collections.Counter(z for x in fautes for z in x[2])))

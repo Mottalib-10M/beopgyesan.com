@@ -15,8 +15,15 @@ import { BUILD_TODAY } from '../today';
  *  Années : les 10 dernières jusqu'à l'année en cours (Séoul). */
 const ANNEE = Number(BUILD_TODAY.slice(0, 4));
 const suite = (de: number, a: number) => Array.from({ length: a - de + 1 }, (_, i) => de + i);
-export const champsDate = (l: L, label: string, [a, m, j]: [number, number, number], help?: string) => [
-  { id: 'a', label, def: a, help, options: suite(ANNEE - 10, ANNEE).reverse().map((y) => ({ value: String(y), label: T(l, `${y}년`, String(y)) })) },
-  { id: 'm', label: T(l, '월', 'Month'), def: m, options: suite(1, 12).map((x) => ({ value: String(x), label: T(l, `${x}월`, String(x)) })) },
-  { id: 'j', label: T(l, '일', 'Day'), def: j, options: suite(1, 31).map((x) => ({ value: String(x), label: T(l, `${x}일`, String(x)) })) },
-];
+/** 2026-11-27 (trame D) : la date renverse la réponse (délai, mise à jour) → `decisif` (jamais repliée) ; `dateExemple` :
+ *  après hydratation, la date d'exemple devient « aujourd'hui du lecteur − même écart qu'au build » (jamais un délai déjà
+ *  passé parce que le build est ancien). */
+export const champsDate = (l: L, label: string, [a, m, j]: [number, number, number], help?: string) => {
+  const joursAvant = Math.round((Date.UTC(+BUILD_TODAY.slice(0, 4), +BUILD_TODAY.slice(5, 7) - 1, +BUILD_TODAY.slice(8, 10)) - Date.UTC(a, m - 1, j)) / 864e5);
+  const ex = (partie: 'a' | 'm' | 'j') => ({ decisif: true, dateExemple: { joursAvant, partie } });
+  return [
+    { id: 'a', label, def: a, help, options: suite(ANNEE - 10, ANNEE).reverse().map((y) => ({ value: String(y), label: T(l, `${y}년`, String(y)) })), ...ex('a') },
+    { id: 'm', label: T(l, '월', 'Month'), def: m, options: suite(1, 12).map((x) => ({ value: String(x), label: T(l, `${x}월`, String(x)) })), ...ex('m') },
+    { id: 'j', label: T(l, '일', 'Day'), def: j, options: suite(1, 31).map((x) => ({ value: String(x), label: T(l, `${x}일`, String(x)) })), ...ex('j') },
+  ];
+};

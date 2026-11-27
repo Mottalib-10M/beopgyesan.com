@@ -1,0 +1,145 @@
+
+> beopgyesan.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> beopgyesan.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+16:32:44 [types] Generated 30ms
+16:32:44 [build] output: "static"
+16:32:44 [build] mode: "static"
+16:32:44 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/beopgyesan.com/dist/
+16:32:44 [build] Collecting build info...
+16:32:44 [build] ✓ Completed in 54ms.
+16:32:44 [build] Building static entrypoints...
+16:32:46 [vite] ✓ built in 2.02s
+16:32:47 [vite] ✓ built in 943ms
+16:32:47 [build] Rearranging server assets...
+
+ generating static routes 
+16:32:47   ├─ /404.html (+16ms) 
+16:32:47   ├─ /embed/beopwon-biyong/index.html (+27ms) 
+16:32:47   ├─ /embed/court-cost-calculator/index.html (+10ms) 
+16:32:47   ├─ /en/about/index.html (+8ms) 
+16:32:47   ├─ /en/contact/index.html (+7ms) 
+16:32:47   ├─ /en/cookies/index.html (+4ms) 
+16:32:47   ├─ /en/editorial-policy/index.html (+4ms) 
+16:32:47   ├─ /en/legal-notice/index.html (+4ms) 
+16:32:47   ├─ /en/method/index.html (+6ms) 
+16:32:47   ├─ /en/privacy/index.html (+3ms) 
+16:32:47   ├─ /en/widget/index.html (+3ms) 
+16:32:47   ├─ /en/seizure-protected-amount/index.html (+16ms) 
+16:32:47   ├─ /en/unfair-dismissal/index.html (+11ms) 
+16:32:47   ├─ /en/administrative-fine/index.html (+8ms) 
+16:32:47   ├─ /en/defamation-korea/index.html (+7ms) 
+16:32:47   ├─ /en/personal-bankruptcy/index.html (+7ms) 
+16:32:47   ├─ /en/traffic-ticket/index.html (+7ms) 
+16:32:47   ├─ /en/debt-adjustment/index.html (+8ms) 
+16:32:47   ├─ /en/unpaid-wages/index.html (+7ms) 
+16:32:47   ├─ /en/payment-order/index.html (+6ms) 
+16:32:47   ├─ /en/insult-offence/index.html (+7ms) 
+16:32:47   ├─ /en/drink-driving-fine/index.html (+6ms) 
+16:32:47   ├─ /en/criminal-complaint/index.html (+6ms) 
+16:32:47   ├─ /en/dismissal-notice-pay/index.html (+4ms) 
+16:32:47   ├─ /en/civil-lawsuit-cost/index.html (+4ms) 
+16:32:47   ├─ /en/credit-recovery/index.html (+4ms) 
+16:32:47   ├─ /en/lawyer-fees/index.html (+4ms) 
+16:32:47   ├─ /en/car-accident-settlement/index.html (+6ms) 
+16:32:47   ├─ /en/fraud-offence/index.html (+5ms) 
+16:32:47   ├─ /en/personal-workout/index.html (+4ms) 
+16:32:47   ├─ /en/suspended-sentence/index.html (+5ms) 
+16:32:47   ├─ /en/certified-letter/index.html (+4ms) 
+16:32:47   ├─ /en/fresh-start-fund/index.html (+4ms) 
+16:32:47   ├─ /en/jeonse-fraud/index.html (+5ms) 
+16:32:47   ├─ /en/fast-track-debt-adjustment/index.html (+4ms) 
+16:32:47   ├─ /en/lease-registration-order/index.html (+6ms) 
+16:32:47   ├─ /en/index.html (+8ms) 
+16:32:47   ├─ /ko/about/index.html (+3ms) 
+16:32:47   ├─ /ko/contact/index.html (+2ms) 
+16:32:47   ├─ /ko/cookies/index.html (+2ms) 
+16:32:47   ├─ /ko/editorial-policy/index.html (+2ms) 
+16:32:47   ├─ /ko/legal-notice/index.html (+4ms) 
+16:32:47   ├─ /ko/method/index.html (+2ms) 
+16:32:47   ├─ /ko/privacy/index.html (+2ms) 
+16:32:47   ├─ /ko/widget/index.html (+2ms) 
+16:32:47   ├─ /ko/apryu/index.html (+4ms) 
+16:32:47   ├─ /ko/budang-haego/index.html (+6ms) 
+16:32:47   ├─ /ko/gwataeryo/index.html (+5ms) 
+16:32:47   ├─ /ko/myeongye-hweson/index.html (+5ms) 
+16:32:47   ├─ /ko/pasan/index.html (+3ms) 
+16:32:47   ├─ /ko/beomchikgeum/index.html (+6ms) 
+16:32:47   ├─ /ko/chaemu-jojeong/index.html (+5ms) 
+16:32:47   ├─ /ko/imgeum-chebul/index.html (+8ms) 
+16:32:48   ├─ /ko/jigeup-myeongnyeong/index.html (+3ms) 
+16:32:48   ├─ /ko/moyokjoe/index.html (+5ms) 
+16:32:48   ├─ /ko/eumju-unjeon-beolgeum/index.html (+6ms) 
+16:32:48   ├─ /ko/gosojang/index.html (+4ms) 
+16:32:48   ├─ /ko/haego-yego-sudang/index.html (+3ms) 
+16:32:48   ├─ /ko/minsa-sosong/index.html (+3ms) 
+16:32:48   ├─ /ko/sinyong-hoebok/index.html (+3ms) 
+16:32:48   ├─ /ko/byeonhosa-biyong/index.html (+3ms) 
+16:32:48   ├─ /ko/gyotong-sago-hapuigeum/index.html (+3ms) 
+16:32:48   ├─ /ko/sagijoe/index.html (+3ms) 
+16:32:48   ├─ /ko/wokeuaut/index.html (+3ms) 
+16:32:48   ├─ /ko/jiphaeng-yuye/index.html (+4ms) 
+16:32:48   ├─ /ko/naeyong-jeungmyeong/index.html (+3ms) 
+16:32:48   ├─ /ko/saechulbal-gigeum/index.html (+3ms) 
+16:32:48   ├─ /ko/jeonse-sagi/index.html (+4ms) 
+16:32:48   ├─ /ko/sinsok-chaemu-jojeong/index.html (+3ms) 
+16:32:48   ├─ /ko/imchagwon-deunggi/index.html (+5ms) 
+16:32:48   ├─ /ko/index.html (+7ms) 
+16:32:48   ├─ /index.html (+5ms) 
+16:32:48 ✓ Completed in 460ms.
+
+16:32:48 [build] ✓ Completed in 3.48s.
+16:32:48 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:32:48 [build] 72 page(s) built in 3.57s
+16:32:48 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 54 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/beopgyesan.com
+
+
+ Test Files  12 passed (12)
+      Tests  197 passed (197)
+   Start at  16:32:53
+   Duration  1.20s (transform 3.70s, setup 0ms, import 4.72s, tests 2.02s, environment 2ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 54 pages indexables, 0 à corriger
+
+. : 54 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 71 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 75 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 100 source(s), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 52 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 54 pages, 54 avec hreflang, 0 à corriger
+. : 27 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (73 pages, Clarity sur 0, GA4 sur 0, langues en, ko)
+check-droits : 71 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : motfailurerates.co.uk (27 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/52 page(s) où le terme-clé du titre manque {}
+check-charte : 48 fichier(s), 25 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 18 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour f55c11e (reports/logs/.statique-ok)

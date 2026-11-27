@@ -330,16 +330,16 @@ describe('8. FAQ repliée', () => {
 describe('9. champs repliés : valeur actuelle visible', () => {
   it('le titre du repli dit « Ce que nous avons supposé » puis une ligne « libellé : valeur » par champ caché, localisé', () => {
     const fr = renderToStaticMarkup(createElement(MiniSim, { kind: 'k', lang: 'fr' }));
-    expect(fr).toContain('Modifier les autres données'); // libellé du 2026-11-15 (§17.9)
-    expect(fr).toMatch(/data-actuellement[^>]*><span class="block">Ce que nous avons supposé\u00a0:<\/span>/);
+    expect(fr).toMatch(/Affiner le calcul\u00a0: \d+ autres? donnée/); // libellé du 2026-11-27 (AVANT-APRES-2 §2)
+    expect(fr).toMatch(/data-actuellement[^>]*><span class="block">Elles? changen?t le résultat. Pour l’instant\u00a0:<\/span>/);
     expect(fr).toMatch(/data-suppose[^>]*>Âge\u00a0: <span class="font-semibold[^"]*">40\u00a0ans<\/span><\/span>/);
     expect(fr).toMatch(/data-suppose[^>]*>Statut\u00a0: <span class="font-semibold[^"]*">Non-cadre<\/span>/);
     const en = renderToStaticMarkup(createElement(MiniSimAutonome, { kind: 'k', lang: 'en', defaults: { age: 61 } }));
-    expect(en).toContain('We assumed:');
+    expect(en).toMatch(/(They change|It changes) the result\. Right now:/);
     expect(en).toMatch(/data-suppose[^>]*>Âge: <span[^>]*>61\u00a0ans<\/span>/);
     expect(en).not.toContain('Now:');
-    expect(resumeRepli('es', [{ label: 'Edad', valeur: '40' }])).toBe('Lo que hemos supuesto: Edad: 40');
-    expect(resumeRepli('fr', [{ label: 'Âge', valeur: '40 ans' }, { label: 'Statut', valeur: 'Cadre' }])).toBe('Ce que nous avons supposé\u00a0: Âge\u00a0: 40 ans · Statut\u00a0: Cadre');
+    expect(resumeRepli('es', [{ label: 'Edad', valeur: '40' }])).toBe('Cambia el resultado. Por ahora: Edad: 40');
+    expect(resumeRepli('fr', [{ label: 'Âge', valeur: '40 ans' }, { label: 'Statut', valeur: 'Cadre' }])).toBe('Elles changent le résultat. Pour l’instant\u00a0: Âge\u00a0: 40 ans · Statut\u00a0: Cadre');
     expect(resumeRepli('en', [{ label: 'Age', valeur: '40' }], 'Assumed')).toBe('Assumed: Age: 40');
   });
   it('les champs facultatifs sont dans le repli, les autres en dehors', () => {
@@ -391,13 +391,13 @@ describe('10. mention d’exemple : ce que l’exemple suppose (2026-11-09)', ()
 
 describe('11. « ce que nous avons supposé » : localisé, deux-points de la langue', () => {
   it('jamais l’anglais « Now » dans une autre langue', () => {
-    for (const l of ['es', 'fr', 'de', 'it', 'pt', 'zh', 'ja', 'ar', 'es-MX', 'pt_BR']) expect(libellesTrame(l).actuellement).not.toMatch(/^Now$/);
-    expect(libellesTrame('es').actuellement).toBe('Lo que hemos supuesto');
+    for (const l of ['es', 'fr', 'de', 'it', 'pt', 'zh', 'ja', 'ar', 'es-MX', 'pt_BR']) expect(libellesTrame(l).actuellement(2)).not.toMatch(/^Now$/);
+    expect(libellesTrame('es').actuellement(2)).toBe('Cambian el resultado. Por ahora');
     expect(deuxPoints('fr-CA')).toBe('\u00a0:');
     expect(deuxPoints('ja')).toBe('：');
     expect(deuxPoints('es')).toBe(':');
     const es = renderToStaticMarkup(createElement(MiniSim, { kind: 'k', lang: 'es' }));
-    expect(es).toContain('Lo que hemos supuesto:');
+    expect(es).toMatch(/Cambian? el resultado\. Por ahora:/);
   });
 });
 

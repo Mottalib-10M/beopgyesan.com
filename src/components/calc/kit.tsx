@@ -19,11 +19,18 @@
  *  - une ligne fixe dit que le résultat suit la frappe (pas de bouton Calculer, §17.2) ;
  *  - ligne de rappel : le chiffre passe à la ligne au lieu de chevaucher son libellé.
  *  Contrôle : tests/trame-2026-11-26.test.ts (chaque carte du build porte la mention ou une attente).
+ *
+ * 2026-11-27 (reproches communs des testeurs du 26/11, tests/trame-2026-11-27.test.ts) :
+ *  - `<Head reponse>` : la réponse (oui / non, éligible) en gros, `label : value` (le seuil) en ligne secondaire ;
+ *  - `<EtapeSuivante>` : la ligne « Étape suivante » sous le résultat (texte + lien facultatif) ;
+ *  - gros chiffre sans mot coupé : taille choisie selon le mot le plus long (`tailleTitre`), césure propre.
  */
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { valeurEnMots } from './MiniSim';
+import { tailleTitre } from '../../lib/mini-etat';
+import type { Ensuite } from '../../lib/mini-types';
 import MentionExemple from './MentionExemple';
-import { champsExemple, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
+import { champsExemple, libelleDp, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
 
 type Cle = { label: string; value: string };
 /** Le chiffre clé du résultat, remonté par <Head> vers la ligne de rappel de <Shell>. */
@@ -33,6 +40,9 @@ const EnExemple = createContext({ enExemple: false, lang: 'en' });
 
 /** Mention d'exemple de Shell : `touched` du calculateur, ce que l'exemple suppose, champs visibles (listes / chiffres). */
 export interface ExempleShell { touched: Record<string, boolean>; suppose?: string; champs?: Array<{ options?: unknown; choisir?: string }> }
+
+/** Ligne de rappel : carte du résultat sous le premier écran, chiffre clé connu, et jamais pendant l'exemple. */
+export const montrerRappel = (dessous: boolean, cle: Cle | null, enExemple: boolean) => dessous && !!cle && !enExemple;
 
 export function Shell({ form, result, id, after, lang = 'en', exemple }: { form: ReactNode; result: ReactNode; id: string; after?: ReactNode; lang?: string; exemple?: ExempleShell }) {
   const card = useRef<HTMLDivElement>(null);
@@ -45,7 +55,7 @@ export function Shell({ form, result, id, after, lang = 'en', exemple }: { form:
   const enExemple = !!exemple && (!exemple.champs || champsExemple(exemple.champs).length > 0) && resultatExemple(exemple.touched);
   return (
     <div className="not-prose rounded-xl border border-navy-200 bg-white p-4 sm:p-6" data-chrome data-calc={id}>
-      {dessous && cle && !enExemple && (
+      {montrerRappel(dessous, cle, enExemple) && cle && (
         <button type="button" aria-hidden="true" tabIndex={-1} data-rappel-resultat onClick={() => card.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           className="mb-4 flex w-full items-baseline justify-between gap-3 rounded-lg border border-accent-200 bg-accent-50 px-3 py-2 text-left lg:hidden">
           <span className="min-w-0 text-sm font-medium text-navy-700">{cle.label}</span>
@@ -67,19 +77,40 @@ export function Shell({ form, result, id, after, lang = 'en', exemple }: { form:
 
 /** Chiffre principal de la carte. `rappel` : texte court de la ligne de rappel quand `value` est une phrase.
  *  `verdict` : la valeur est un verdict (oui/non, éligible, la procédure) : tue tant que la carte montre l'exemple. */
-export function Head({ label, value, sub, rappel, verdict = false }: { label: string; value: string; sub?: string; rappel?: string; verdict?: boolean }) {
+export function Head({ label, value, sub, rappel, verdict = false, reponse }: { label: string; value: string; sub?: string; rappel?: string; verdict?: boolean;
+  /** La réponse (« Non : il manque 163 € ») : en gros ; `label : value` (le seuil) passe dessous, en ligne secondaire. */
+  reponse?: string }) {
   const report = useContext(ChiffreCle);
   const { enExemple, lang } = useContext(EnExemple);
-  useEffect(() => { report?.({ label, value: rappel ?? value }); }, [report, label, value, rappel]);
+  useEffect(() => { report?.({ label, value: rappel ?? reponse ?? value }); }, [report, label, value, rappel, reponse]);
+  const masque = verdict && enExemple;
+  if (reponse && !masque) return (
+    <>
+      <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(reponse, 'text-4xl')}`}>{reponse}</p>
+      <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(label, lang)} <span className="tabular-nums font-semibold text-navy-900">{value}</span></p>
+      {sub && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
+    </>
+  );
   const phrase = value.length > 24; // verdict en phrase : plus petit qu'un nombre, pour tenir en trois lignes
   return (
     <>
       <p className="text-sm font-medium text-navy-700">{label}</p>
-      {verdict && enExemple
+      {masque
         ? <p data-verdict-attente className="mt-1 text-lg font-semibold text-navy-900">{libellesTrame(lang).verdictAttente}</p>
-        : <p className={`tabular-nums mt-1 font-bold text-navy-900 ${phrase ? 'text-2xl leading-snug' : 'text-4xl'}`}>{value}</p>}
-      {sub && !(verdict && enExemple) && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
+        : <p className={`tabular-nums mt-1 font-bold text-navy-900 [overflow-wrap:break-word] ${phrase ? `${tailleTitre(value, 'text-2xl')} leading-snug` : tailleTitre(value, 'text-4xl')}`}>{value}</p>}
+      {sub && !masque && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
     </>
+  );
+}
+
+/** Ligne « Étape suivante » sous le résultat : ce que le lecteur fait maintenant, lien facultatif (même rendu que MiniSim). */
+export function EtapeSuivante({ texte, lien }: Ensuite) {
+  const { lang } = useContext(EnExemple);
+  return (
+    <p data-ensuite className="mt-4 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
+      <span className="font-semibold">{libelleDp(libellesTrame(lang).ensuite, lang)}</span> {texte}
+      {lien && <> <a href={lien[1]} className="font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800">{lien[0]}</a></>}
+    </p>
   );
 }
 

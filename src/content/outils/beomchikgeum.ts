@@ -23,7 +23,7 @@ const grille = (h: Helpers) => KEYS.map((k) => {
   const s = h.M.amende(k, 'school');
   const b = a.beomchik ?? 0;
   // 80 km/h 초과 : pas de 범칙금 (형사 벌금, 도로교통법 제153조·제154조) ; la case le dit au lieu d'un montant.
-  const crim = (Tr.criminalSpeed as Record<string, number>)[k];
+  const crim = (Tr.criminalSpeed as unknown as Record<string, number>)[k];
   const pas = h.lang === 'ko' ? `범칙금 없음 (형사 벌금 최대 ${h.man(crim ?? 0)})` : `No ticket (criminal fine up to ${h.won(crim ?? 0)})`;
   if (!a.beomchik && crim) return [nom(k, h.lang), pas, h.num(a.points), '–', '–', h.num(s.points)];
   return [nom(k, h.lang), h.won(b), h.num(a.points), h.won(h.M.beomchikTotal(b, 2).total), s.zoneDouble ? h.won(s.beomchik ?? 0) : '–', s.zoneDouble ? h.num(s.points) : '–'];

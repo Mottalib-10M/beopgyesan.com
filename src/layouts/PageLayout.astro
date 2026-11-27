@@ -9,8 +9,11 @@ import type { FAQItem } from '../lib/seo';
 import { libellesTrame } from '../lib/libelles-trame';
 import Fond from '../components/Fond.astro';
 interface BreadcrumbItem { label: string; href?: string }
-interface Props { title: string; description: string; lang: Locale; canonical?: string; ogImage?: string; noindex?: boolean; jsonLd?: string[]; related?: Array<{ href: string; name: string; description: string }>; faqs?: FAQItem[]; sources?: Array<{ name: string; url: string }>; breadcrumbs?: BreadcrumbItem[]; showAuthor?: boolean; dateEnHaut?: boolean; faqOuverte?: number }
-const { title, description, lang, canonical, ogImage, noindex = false, jsonLd = [], related = [], faqs = [], sources = [], breadcrumbs = [], showAuthor = true, dateEnHaut = false, faqOuverte = -1 } = Astro.props;
+interface Props { title: string; description: string; lang: Locale; canonical?: string; ogImage?: string; noindex?: boolean; jsonLd?: string[]; related?: Array<{ href: string; name: string; description: string }>; faqs?: FAQItem[]; sources?: Array<{ name: string; url: string }>; breadcrumbs?: BreadcrumbItem[]; showAuthor?: boolean; dateEnHaut?: boolean; faqOuverte?: number;
+  /** 2026-11-27 (point 19) : bandeau du haut avec le H1, attendu par les ContentPage / HomePage des sites récents (sans lui,
+   *  aucun H1 et check-motcle « 0 page lue »). Un site peut aussi passer son propre bandeau par le slot « hero ». */
+  hero?: { h1: string; intro: string; small?: string; links?: Array<{ href: string; label: string }> } }
+const { title, description, lang, canonical, ogImage, noindex = false, jsonLd = [], related = [], faqs = [], sources = [], breadcrumbs = [], showAuthor = true, dateEnHaut = false, faqOuverte = -1, hero } = Astro.props;
 const ui = t(lang);
 ---
 <BaseLayout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} noindex={noindex} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
@@ -19,7 +22,19 @@ const ui = t(lang);
        bas de page et dans dateModified (RECETTE §8.4). À droite, sur la ligne fine du fil
        d'Ariane : seule sur sa ligne, elle laissait ≈ 100 px de blanc (§10.3, check-layout 13). */}
   {dateEnHaut && <p slot="crumb-aside" data-chrome class="ml-auto text-sm text-navy-700">{ui.updatedOn} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, __LT[lang])}</time></p>}
-  <div class="mx-auto max-w-6xl px-4 pb-8 pt-4">
+  {/* Repris de goldenvisacosts.com / visabyincome.com / companysetupcost.com (bandeau §10.5, H1 et chapeau en blanc). */}
+  <slot name="hero" />
+  {hero && (
+    <div data-hero class="mt-3 bg-accent-700">
+      <div class="mx-auto max-w-6xl px-4 pb-5 pt-4">
+        <h1 class="text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">{hero.h1}</h1>
+        <p class="mt-2 max-w-none text-base text-white sm:text-lg">{hero.intro}</p>
+        {hero.small && <p class="mt-1 text-sm text-white">{hero.small}</p>}
+        {hero.links && <p class="mt-3 flex flex-wrap gap-2">{hero.links.map((l) => <a href={l.href} class="inline-flex min-h-11 items-center rounded-lg border-2 border-white px-3 py-1.5 text-sm font-semibold text-white no-underline hover:bg-accent-800">{l.label} →</a>)}</p>}
+      </div>
+    </div>
+  )}
+  <div class={`mx-auto max-w-6xl px-4 pb-8 ${hero ? 'pt-3' : 'pt-4'}`}>
     <slot />
     {/* 2026-11-26 (§5) : texte de fond (slot « fond ») replié par défaut, unique et indexé. */}
     {Astro.slots.has('fond') && <Fond lang={lang}><slot name="fond" /></Fond>}

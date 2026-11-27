@@ -17,7 +17,7 @@
  * 2026-11-09 (testeurs naïfs de 11 sites, RECETTE §15.8 ; toutes les nouveautés sont facultatives) :
  * - mention d'exemple : dit ce que l'exemple suppose (`exemple` de la spec, ou prop `exemple` de la page) ;
  *   aucune mention quand il n'y a aucun champ à changer ;
- * - repli : « Ce que nous avons supposé », une ligne « libellé : valeur » par champ, valeur en gras ;
+ * - repli : « Affiner le calcul : N autres données », puis « Elles changent le résultat. Pour l’instant : » et une ligne « libellé : valeur » par champ, valeur en gras ;
  * - `out.alert` : ligne d'alerte sous le gros chiffre ; `out.go` : lien qui dépend de la réponse (remplace le cta) ;
  * - `locked` : champs fixés par la page (« … in Texas ») : ni redemandés ni modifiables, nommés sous les champs
  *   (« Set by this page: State: Texas ») ; leur valeur vient de `defaults`, sinon de `def` ;
@@ -38,15 +38,28 @@
  * - choix décisif (`choisir`) de 5 options au plus : des boutons, aucun réglé d'avance (pas une liste) ;
  * - bouton rapide retenu sans créer de « Show your choice » sur la page d'un autre État (lib/mini-etat.ts) ;
  * - repli des réglages : un titre qui a l'air d'un bouton (bordure, chevron, verbe « Change »).
+ *
+ * 2026-11-27 (reproches communs des testeurs du 26/11, reports/trame-2026-11-27/ETAT-D1.md) :
+ * - `out.reponse` : la réponse (oui / non, éligible) en gros, le seuil ou le montant (`head`) en ligne secondaire ; un
+ *   verdict tu (`out.verdict`, exemple) tait aussi l'alerte, les lignes et l'étape suivante (défauts 23, 46) ;
+ * - ligne « Étape suivante » (`out.ensuite` ou `spec.ensuite`) sous le résultat ;
+ * - un clic vaut saisie ; Oui / Non et listes de 5 options au plus en boutons, non enfoncés tant que le lecteur n'a pas
+ *   choisi (« Exemple : Non » dessous) ; aide (`help`) affichée sous les boutons ;
+ * - champ `decisif` (et date d'exemple) hors du repli ; la mention d'exemple ne cite pas la phrase fixe quand les
+ *   valeurs viennent de l'adresse ; un bloc `<Exemple>` de la page se replie à la première saisie (`annoncerSaisie`) ;
+ * - « Details » / « Sources » en boutons avec chevron ; pas de « ?: » ; année sans séparateur (`groupeDe`) ; gros
+ *   chiffre sans mot coupé (`tailleTitre`) ; spec mémoïsée (rendus en boucle, défauts 34, 37).
  */
-import { localeDe } from '../../lib/format';
+import { useEffect, useMemo, useState } from 'react';
+import { passerAuJourDuLecteur } from '../../lib/today';
+import { localeDe, nombreBrut } from '../../lib/format';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { getSpec } from '../../lib/mini-specs';
 import MentionExemple from './MentionExemple';
-import { avecValeur, champsExemple, deuxPoints, exempleSuppose, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
+import { avecValeur, champsExemple, deuxPoints, libelleDp, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
 import { formatNumber } from '../../lib/format';
-import { enBoutons, optionsDe, useMiniEtat } from '../../lib/mini-etat';
+import { annoncerSaisie, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, supposeAffiche, tailleTitre, useMiniEtat, valeurDuLecteur } from '../../lib/mini-etat';
 import type { MiniInput } from '../../lib/mini-types';
 
 interface Props { kind: string; lang?: string; href?: string; title?: string; idPrefix?: string; defaults?: Record<string, number>; saisiParLeLecteur?: boolean;
@@ -59,21 +72,33 @@ interface Props { kind: string; lang?: string; href?: string; title?: string; id
 export const valeurEnMots = (x: string) => x.length > 12 && /\p{L}{3}/u.test(x);
 
 export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
-  const spec = getSpec(kind, lang);
-  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
+  // Mémoïsée : un objet neuf à chaque rendu relançait l'effet de useMiniEtat (rendus en boucle, défauts 34, 37).
+  // beopgyesan.com : « 오늘 » du build au 1er rendu (même HTML), puis celui du lecteur ; une copie de la spec, une seule fois,
+  // fait recalculer le résultat (dates de 임금체불, 부당해고) sans écart d'hydratation (React #418).
+  const [jour, setJour] = useState(0);
+  useEffect(() => { if (passerAuJourDuLecteur()) setJour(1); }, []);
+  const spec = useMemo(() => (jour ? { ...getSpec(kind, lang) } : getSpec(kind, lang)), [kind, lang, jour]);
+  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
+  const saisi = !resultatExemple(touched);
+  useEffect(() => { if (saisi) annoncerSaisie(kind); }, [saisi, kind]);
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
   const champ = (i: MiniInput) => (enBoutons(i)
     ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium text-navy-700">{i.label}</legend>
-        <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = String(v[i.id]) === o.value; return (
-          <button key={o.value} type="button" aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))}
-            className={`rounded-lg border px-3 py-2 text-sm font-medium ${oui ? 'border-accent-600 bg-accent-600 text-white' : 'border-navy-300 bg-white text-navy-800 hover:border-accent-500'}`}>{o.label}</button>); })}</div></fieldset>
+        <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, touched, o.value, parAdresse); return (
+          <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))}
+            className={`rounded-lg border px-3 py-2 text-sm font-medium ${oui ? 'border-accent-600 bg-accent-600 text-white' : 'border-navy-300 bg-white text-navy-800 hover:border-accent-500'}`}>{o.label}</button>); })}</div>
+        {!valeurDuLecteur(i, touched, parAdresse) && <p data-choix-exemple className="mt-1 text-xs text-navy-600">{libelleDp(lib.exempleTitre, lang)} {valeurAffichee(i, v[i.id], lang)}</p>}
+        {i.help && <p className="mt-1 text-xs text-navy-500">{i.help}</p>}</fieldset>
     : i.options
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={optionsDe(i)!} help={i.help} />
-    : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} lang={lang} />);
+    : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} lang={lang} groupe={groupeDe(i)} />);
   const lien: [string, string] | undefined = out?.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
   const enExemple = champsExemple(visibles).length > 0 && resultatExemple(touched);
+  /** Verdict tu tant que c'est l'exemple : rien d'autre ne le contredit (alerte, lignes, étape suivante, défaut 23). */
+  const masque = !!out?.verdict && enExemple;
+  const ensuite = out?.ensuite ?? spec.ensuite;
   const bouton = 'font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800';
   return (
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-4 rounded-xl bg-white p-3 sm:p-4">
@@ -87,49 +112,62 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
               {retour(i.id) !== undefined && <button type="button" data-retour className={bouton} onClick={() => { set(i.id)(retour(i.id)!); debloquer(i.id); }}>{avecValeur(lib.retourA, valeurAffichee(i, retour(i.id)!, lang))}</button>}
             </p>
           ))}
-          {visibles.filter((i) => !i.avance).map(champ)}
+          {visibles.filter((i) => !dansRepli(i)).map(champ)}
           {avances.length > 0 && (
             <details data-repli className="group rounded-lg border border-navy-200 px-3 py-2">
               <summary className="flex cursor-pointer list-none flex-col text-sm [&::-webkit-details-marker]:hidden">
-                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border border-accent-300 bg-white px-3 py-1.5 font-medium text-accent-700 hover:border-accent-500">{lib.plusDeReglages}<Chevron /></span>
+                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border border-accent-300 bg-white px-3 py-1.5 font-medium text-accent-700 hover:border-accent-500">{lib.plusDeReglages(avances.length)}<Chevron /></span>
                 <span data-actuellement className="mt-1 block text-xs font-normal text-navy-600">
-                  <span className="block">{lib.actuellement}{dp}</span>
-                  {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{i.label}{dp} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}
+                  <span className="block">{lib.actuellement(avances.length)}{dp}</span>
+                  {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{libelleDp(i.label, lang)} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}
                 </span></summary>
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>
             </details>
           )}
-          {memoire && <p data-memoire className="text-xs text-navy-600">{lib.memoire} <button type="button" className={bouton} onClick={oublier}>{lib.oublier}</button></p>}
         </form>
         <div aria-live="polite" data-resultat className="rounded-lg bg-accent-50 p-4">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
               <p className="mt-1">{lib.invite}</p>
-              {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.map((r) => (
-                <button key={r} type="button" data-rapide className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
+              {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.slice(0, 6).map((r) => (
+                <button key={r} type="button" data-rapide={r} className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
             </div>
           ) : (<>
-            {!out.vide && <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />}
-            <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>
-            {out.verdict && enExemple
-              ? <p data-verdict-attente className="mt-1 text-base font-semibold text-navy-900">{lib.verdictAttente}</p>
-              : <p className="tabular-nums mt-1 text-[2.1rem] font-bold leading-tight text-accent-600 [overflow-wrap:anywhere]">{out.head[1]}</p>}
-            {out.alert && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
-            <Lignes rows={out.rows} />
-            {out.note && <p className="mt-2 text-xs text-navy-700">{out.note}</p>}
+            {!out.vide && <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={supposeAffiche(exemple, spec.exemple, v, adresse || memoire)} />}
+            {out.reponse && !masque ? (<>
+              <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`}>{out.reponse}</p>
+              <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(out.head[0], lang)} <span className="tabular-nums font-semibold text-navy-900">{out.head[1]}</span></p>
+            </>) : (<>
+              {/* Verdict tu d'une réponse : le seuil (« Nötig ») seul, sans valeur, n'a pas de sens (point 50). */}
+              {!(masque && out.reponse) && <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>}
+              {masque
+                ? <p data-verdict-attente className="mt-1 text-base font-semibold text-navy-900">{lib.verdictAttente}</p>
+                : <p className={`tabular-nums mt-1 font-bold leading-tight text-accent-600 [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`}>{out.head[1]}</p>}
+            </>)}
+            {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
+            {!masque && <Lignes rows={out.rows} fort />}
+            {out.note && !masque && <p className="mt-2 text-xs text-navy-700">{out.note}</p>}
+            {ensuite && !masque && (
+              <p data-ensuite className="mt-3 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
+                <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
+                {ensuite.lien && <> <a href={ensuite.lien[1]} className={bouton}>{ensuite.lien[0]}</a></>}
+              </p>
+            )}
             {out.details && (
-              <details data-details className="mt-3 border-t border-navy-200 pt-2 text-sm">
-                <summary className="cursor-pointer font-medium text-accent-700">{lib.details}</summary>
+              <details data-details className="group mt-3 border-t border-navy-200 pt-3 text-sm">
+                <summary className={REPLI}>{lib.details}<Chevron /></summary>
                 {typeof out.details === 'string' ? <p className="mt-2 text-navy-700">{out.details}</p> : <Lignes rows={out.details} />}
               </details>
             )}
             {out.sources && (
-              <details data-sources className="mt-2 text-xs">
-                <summary className="cursor-pointer font-medium text-accent-700">{lib.sources}</summary>
+              <details data-sources className="group mt-2 text-xs">
+                <summary className={REPLI}>{lib.sources}<Chevron /></summary>
                 <p className="mt-1 text-navy-600">{out.sources}</p>
               </details>
             )}
+            {/* Mémoire posée avec le résultat qu'elle produit (défauts du 2026-11-26, point 11). */}
+            {memoire && <p data-memoire className="mt-3 text-xs text-navy-600">{lib.memoire} <button type="button" className={bouton} onClick={oublier}>{lib.oublier}</button></p>}
           </>)}
         </div>
       </div>
@@ -138,15 +176,18 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   );
 }
 
+/** Titre d'un repli du résultat (« Details », « Sources ») qui a l'air d'un bouton : bordure, chevron (défaut 39). */
+export const REPLI = 'inline-flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-md border border-accent-300 bg-white px-3 py-1.5 text-sm font-medium text-accent-700 hover:border-accent-500 [&::-webkit-details-marker]:hidden';
 export const Chevron = () => <svg className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
-function Lignes({ rows }: { rows: Array<[string, string]> }) {
+/** `fort` (D5) : la 1re ligne sous le gros chiffre (l'autre partie de la somme, « La caisse paie ») en valeur. */
+function Lignes({ rows, fort }: { rows: Array<[string, string]>; fort?: boolean }) {
   if (!rows.length) return null;
   return (
     <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-navy-200">
-      {rows.map(([l, x]) => (valeurEnMots(x)
-        ? <tr key={l}><td colSpan={2} className="py-1.5 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}<span className="block font-medium text-navy-900">{x}</span></td></tr>
-        : <tr key={l}><td className="py-1.5 pr-3 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>))}
+      {rows.map(([l, x], n) => { const f = fort && n === 0; return (valeurEnMots(x)
+        ? <tr key={l} data-fort={f ? '' : undefined} className={f ? 'font-semibold' : undefined}><td colSpan={2} className={`py-1.5 hyphens-auto [overflow-wrap:anywhere] ${f ? 'text-navy-900' : 'text-navy-600'}`}>{l}<span className={`block text-navy-900 ${f ? '' : 'font-medium'}`}>{x}</span></td></tr>
+        : <tr key={l} data-fort={f ? '' : undefined} className={f ? 'font-semibold' : undefined}><td className={`py-1.5 pr-3 hyphens-auto [overflow-wrap:anywhere] ${f ? 'text-navy-900' : 'text-navy-600'}`}>{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>); })}
     </tbody></table>
   );
 }
@@ -154,7 +195,7 @@ function Lignes({ rows }: { rows: Array<[string, string]> }) {
 /** Valeur d'un champ telle que le lecteur la lit : libellé de l'option choisie, ou nombre et unité (langue de la page). */
 export function valeurAffichee(i: MiniInput, x: number, lang?: string): string {
   if (i.options) return i.options.find((o) => o.value === String(x))?.label ?? String(x);
-  const n = formatNumber(x, Number.isInteger(x) ? 0 : (i.decimals ?? 0), lang);
+  const n = groupeDe(i) ? formatNumber(x, Number.isInteger(x) ? 0 : (i.decimals ?? 0), lang) : nombreBrut(x, lang);
   if (!i.unit) return n;
   // Anglais (en-US, en-GB, en-AU…) : symbole monétaire devant (« $6,000 », « £54.85 ») et « 6% »
   // collé ; ailleurs, unité après le nombre avec une espace insécable (« 6 000 € », « 6 % »).
