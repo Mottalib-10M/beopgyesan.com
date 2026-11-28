@@ -1210,7 +1210,7 @@ T_ITKO['ko'] = dict(
     <p><a href={route('cookies', lang)}>쿠키</a> 페이지도 참조하십시오. 최종 수정일: {LAST_UPDATED}.</p>""",
     cookies="""    <h1>쿠키</h1>
     {GA4_ID ? (<>
-    <p>이 사이트는 Google Analytics 방문자 측정 쿠키만 저장합니다. 광고 쿠키나 소셜 미디어 쿠키는 사용하지 않습니다. 처리에 관한 자세한 내용은 <a href={route('privacy', lang)}>개인정보처리방침</a>에 있습니다.</p>
+    <p>이 사이트는 Google Analytics 방문자 측정 쿠키만 저장합니다. 저장되는 쿠키는 이 방문자 측정용 쿠키가 전부입니다. 처리에 관한 자세한 내용은 <a href={route('privacy', lang)}>개인정보처리방침</a>에 있습니다.</p>
     <h2>저장되는 쿠키</h2>
     <table><thead><tr><th>이름</th><th>제공자</th><th>목적</th><th>보존 기간</th></tr></thead><tbody>
     <tr><td><code>_ga</code></td><td>Google Analytics</td><td>무작위 식별자로 방문자 구분</td><td>최대 13개월(390일)</td></tr>

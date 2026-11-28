@@ -1,15 +1,17 @@
 ---
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_URL } from '../../data/site-config';
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_URL } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'en';
-const title = 'Beopgyesan privacy: inputs stay in your browser, no cookies';
-const description = GA4_ID ? 'Beopgyesan privacy policy: Google Analytics measurement with no ads, calculator inputs kept in your browser, host logs, your GDPR rights and the CNIL.' : 'Beopgyesan privacy policy: calculator inputs kept in your browser, no cookies, no account, host logs only, your GDPR rights and the CNIL as authority.';
+const title = `Privacy policy – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Google Analytics audience measurement with cookies and no advertising; inputs kept in your browser; host logs; your rights and the supervisory authority.' : 'Inputs kept in your browser, no cookies, host logs: the data processing behind the site, your rights and the supervisory authority you can contact.';
 ---
 {/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
-     les marqueurs site:debut et site:fin. */}
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Privacy' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     <h1>Privacy policy</h1>
@@ -17,13 +19,12 @@ const description = GA4_ID ? 'Beopgyesan privacy policy: Google Analytics measur
     {/* 2026-11-27 (trame D, model jaesangyesan.com): the reassuring answer first, the legal frame after. */}
     <p class="rounded-lg border border-navy-200 bg-white px-4 py-3"><strong>The amounts and dates you enter are never sent to any server.</strong> Every calculation runs in the browser on your phone or computer. There is no sign-up, and no name, resident registration number or email address is asked for.</p>
     {/* site-tete:fin */}
-    <p>This page describes the processing of personal data linked to the use of {SITE_URL}, under Articles 12 to 14 of Regulation (EU) 2016/679 (GDPR). The publisher is established in France, so the GDPR applies.</p>
+    <p>This page describes the processing of personal data linked to the use of {SITE_URL}, under Articles 12 to 14 of Regulation (EU) 2016/679 (GDPR).</p>
     <h2>1. Controller</h2>
     <LegalIdentity lang={lang} />
     <p>For any question about your data: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. No data protection officer has been appointed, as the conditions of Article 37 GDPR are not met.</p>
     <h2>2. What you type stays in your browser</h2>
-    <p>The site’s calculations run in your browser. The claim amounts, account balances, wages, debts, deposits and dates you enter <strong>are sent to no server</strong>, are stored nowhere and are linked to no identifier. The site asks for no account, name, resident registration number or email address. A share link carries your inputs in the page address: only send it to people you choose.</p>
-    <p>For readers in Korea: because inputs never leave your browser, the site collects no personal information within the meaning of the Personal Information Protection Act (개인정보 보호법). The contact address is the only channel through which you can send us anything.</p>
+    <p>The site’s calculations run in your browser. The amounts, dates and circumstances you enter <strong>are sent to no server</strong>, are stored nowhere and are linked to no identifier. The site asks for no account, name or email address. A share link carries your inputs in the page address: only send it to people you choose.</p>
     <h2>3. Processing carried out</h2>
     <h3>Host access logs</h3>
     <p>For each request the host records the IP address, date and time, the page requested, the browser and the referring page. Purpose: security of the service and fault diagnosis. Legal basis: the publisher’s legitimate interests (Article 6(1)(f) GDPR). Retention: as set by the host’s own policy.</p>
@@ -41,9 +42,9 @@ const description = GA4_ID ? 'Beopgyesan privacy policy: Google Analytics measur
     <p>To spot errors, slow pages and buttons that do not respond, the site uses Microsoft Clarity in cookie-free mode: Clarity sets no cookies, each page view gets its own identifier, and page text and your inputs are masked. Clarity receives the page structure, clicks, scrolling, device type, load times and errors. Purpose: site stability. Legal basis: the publisher’s legitimate interests (Article 6(1)(f) GDPR). Provider: Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland. Retention: 30 days for page recordings, 13 months at most for aggregated data.</p>
     </>)}
     <h3>Messages you send us</h3>
-    <p>If you write to the contact address, your email address and message are kept for as long as needed to reply and, where relevant, fix an error, then deleted no later than three years after the last exchange. Please send no court papers or personal documents: any we receive are deleted. Legal basis: the publisher’s legitimate interests (Article 6(1)(f) GDPR).</p>
+    <p>If you write to the contact address, your email address and message are kept for as long as needed to reply and, where relevant, fix an error, then deleted no later than three years after the last exchange. Legal basis: the publisher’s legitimate interests (Article 6(1)(f) GDPR).</p>
     <h2>4. Recipients</h2>
-    <p>No data is sold, rented or passed on, and no case or contact is referred to any lawyer. Access is limited to the host{GA4_ID && ', Google Ireland Limited for Google Analytics'}{CLARITY_ID && ', Microsoft Ireland Operations Limited for Clarity'}, acting as processors under Article 28 GDPR. No advertising network operates on the site.</p>
+    <p>No data is sold, rented or passed on. Access is limited to the host{GA4_ID && ', Google Ireland Limited for Google Analytics'}{CLARITY_ID && ', Microsoft Ireland Operations Limited for Clarity'}, acting as processors under Article 28 GDPR. No advertising network operates on the site.</p>
     <h2>5. Transfers outside the European Union</h2>
     <p>Host logs may be processed in the United States.{GA4_ID && ' Google Analytics data may be transferred to Google LLC in the United States.'}{CLARITY_ID && ' Clarity data may be transferred to Microsoft Corporation in the United States.'} These transfers rely on the EU–U.S. Data Privacy Framework and the European Commission’s standard contractual clauses.</p>
     <h2>6. Your rights</h2>
@@ -52,7 +53,7 @@ const description = GA4_ID ? 'Beopgyesan privacy policy: Google Analytics measur
     {CLARITY_ID && (<p>For stability monitoring: block the <code>clarity.ms</code> domain in your browser or with a content blocker.</p>)}
     <p>You may lodge a complaint with the supervisory authority: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>).</p>
     <h2>7. No automated decision-making</h2>
-    <p>A calculation result is an estimate produced at your request, from your inputs, in your browser. It has no legal effect, binds no court or agency and is not an automated decision under Article 22 GDPR. No profiling takes place.</p>
+    <p>A calculation result is an estimate produced at your request, from your inputs, in your browser. It has no legal effect and is not an automated decision under Article 22 GDPR. No profiling takes place.</p>
     <p>See also the <a href={route('cookies', lang)}>cookies</a> page. Last updated: {LAST_UPDATED}.</p>
   </div>
 </PageLayout>

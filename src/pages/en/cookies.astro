@@ -1,14 +1,16 @@
 ---
-import PageLayout from '../../layouts/PageLayout.astro';
 import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED } from '../../data/site-config';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'en';
-const title = 'Beopgyesan cookies: none set, inputs never leave the page';
-const description = GA4_ID ? 'Beopgyesan sets Google Analytics audience cookies only: names, purpose, a lifetime of 13 months at most, the provider and how to object. No advertising cookies.' : 'Beopgyesan sets no cookies: what you enter in the court fee, seizure and fine calculators stays in your browser, and nothing is kept on your device afterwards.';
+const title = `Cookies – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Google Analytics audience measurement cookies and nothing else: names, purpose, a lifetime of 13 months at most, the provider and how to object.' : 'The site sets no cookies: what you type stays in your browser and nothing is kept on your device.';
 ---
 {/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
-     les marqueurs site:debut et site:fin. */}
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Cookies' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     <h1>Cookies</h1>
@@ -28,7 +30,7 @@ const description = GA4_ID ? 'Beopgyesan sets Google Analytics audience cookies 
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity, cookie-free</h2><p>Page stability is monitored with Microsoft Clarity in cookie-free mode: Clarity sets no cookies, each page view gets a single-use identifier, and page content and your inputs are masked. Blocking <code>clarity.ms</code> stops it.</p></>)}
     <h2>What you type</h2>
-    <p>Calculations run in your browser: the claim amount, balance, salary or dates you enter are sent to no server and are gone when you close the page.</p>
+    <p>Calculations run in your browser: what you enter is sent to no server and is gone when you close the page.</p>
     <p>Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Last updated: {LAST_UPDATED}.</p>
   </div>
 </PageLayout>

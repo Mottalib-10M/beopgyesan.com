@@ -1,34 +1,36 @@
 ---
-import PageLayout from '../../layouts/PageLayout.astro';
 import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED } from '../../data/site-config';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'ko';
-const title = '법계산 쿠키 안내: 쿠키 없이 브라우저에서만 계산합니다';
-const description = GA4_ID ? '법계산은 Google Analytics 방문 통계 쿠키만 사용합니다. 쿠키 이름, 목적, 최대 13개월의 보존 기간, 제공자와 거부 방법을 안내하며 광고 쿠키는 쓰지 않습니다.' : '법계산은 쿠키를 저장하지 않습니다. 인지대·압류금지·벌금 계산기에 입력한 금액과 날짜는 브라우저 안에만 머물고, 기기에는 아무것도 남지 않습니다.';
+const title = `쿠키 – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Google Analytics 방문자 측정 쿠키만 사용합니다. 쿠키 이름, 목적, 최대 13개월의 보존 기간, 제공자와 거부 방법을 안내합니다.' : '이 사이트는 쿠키를 저장하지 않습니다. 입력하신 내용은 브라우저에만 남으며 기기에 아무것도 저장되지 않습니다.';
 ---
 {/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
-     les marqueurs site:debut et site:fin. */}
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: '쿠키' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
-    <h1>쿠키 안내</h1>
+    <h1>쿠키</h1>
     {GA4_ID ? (<>
-    <p>이 사이트는 Google Analytics 방문 통계 쿠키만 사용하며, 광고 쿠키나 소셜 미디어 쿠키는 사용하지 않습니다. 처리 내용은 <a href={route('privacy', lang)}>개인정보 처리방침</a>에서 확인하실 수 있습니다.</p>
-    <h2>사용하는 쿠키</h2>
+    <p>이 사이트는 Google Analytics 방문자 측정 쿠키만 저장합니다. 저장되는 쿠키는 이 방문자 측정용 쿠키가 전부입니다. 처리에 관한 자세한 내용은 <a href={route('privacy', lang)}>개인정보처리방침</a>에 있습니다.</p>
+    <h2>저장되는 쿠키</h2>
     <table><thead><tr><th>이름</th><th>제공자</th><th>목적</th><th>보존 기간</th></tr></thead><tbody>
     <tr><td><code>_ga</code></td><td>Google Analytics</td><td>무작위 식별자로 방문자 구분</td><td>최대 13개월(390일)</td></tr>
     <tr><td><code>_ga_{GA4_ID.replace('G-', '')}</code></td><td>Google Analytics</td><td>현재 방문 상태 유지</td><td>최대 13개월(390일)</td></tr>
     </tbody></table>
-    <p>보존 기간은 방문할 때마다 연장되지 않습니다. Google의 기본값은 2년이며, 이 사이트는 이를 줄여 두었습니다. 목적은 방문 통계(조회한 페이지, 유입 경로, 기기, 대략적인 국가)입니다. IP 주소는 익명 처리되며 Google Analytics 4는 이를 기록하거나 저장하지 않습니다. 광고 저장, 광고 개인화, Google 신호 기능은 모두 꺼 두었습니다.</p>
-    <p>제공자: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. 데이터는 EU–미국 데이터 프라이버시 프레임워크와 유럽연합 집행위원회의 표준계약조항에 따라 미국의 Google LLC로 이전될 수 있습니다. Google의 보존 기간은 14개월입니다. 처리 근거는 발행인의 정당한 이익(GDPR 제6조 제1항 f호)입니다.</p>
+    <p>이 보존 기간은 방문할 때마다 연장되지 않습니다. Google의 기본 설정은 2년이며, 이 사이트는 이를 단축합니다. 목적: 방문자 측정(조회한 페이지, 유입 경로, 기기, 대략적인 국가). IP 주소는 익명 처리됩니다. Google Analytics 4는 IP 주소를 기록하거나 보관하지 않습니다. 광고 및 광고 목적의 공유는 없습니다. 광고 저장, 광고 개인 최적화 및 Google 신호는 비활성화되어 있습니다.</p>
+    <p>제공자: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, 아일랜드. 데이터는 EU–미국 데이터 프라이버시 프레임워크(EU–U.S. Data Privacy Framework)와 유럽연합 집행위원회의 표준계약조항에 따라 미국의 Google LLC로 이전될 수 있습니다. Google의 보존 기간: 14개월. 법적 근거: 운영자의 정당한 이익(GDPR 제6조 제1항 f호).</p>
     <h2>쿠키 거부 방법</h2>
-    <p>브라우저 설정에서 쿠키를 차단하거나 삭제하실 수 있고, <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics 차단 브라우저 부가 기능</a>을 설치하셔도 됩니다. 사이트와 계산기는 똑같이 작동합니다.</p>
+    <p>브라우저 설정에서 쿠키를 차단하거나 삭제하거나, <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics 차단 브라우저 부가기능</a>을 설치하십시오. 사이트와 계산기는 동일하게 작동합니다.</p>
     </>) : (<>
-    <p>이 사이트는 쿠키를 하나도 저장하지 않습니다 (no cookies). 처리 내용은 <a href={route('privacy', lang)}>개인정보 처리방침</a>에서 확인하실 수 있습니다.</p>
+    <p>이 사이트는 <strong>쿠키를 저장하지 않습니다</strong>. 처리에 관한 자세한 내용은 <a href={route('privacy', lang)}>개인정보처리방침</a>에 있습니다.</p>
     </>)}
-    {CLARITY_ID && (<><h2>Microsoft Clarity(쿠키 미사용 모드)</h2><p>페이지 안정성은 Microsoft Clarity의 쿠키 미사용 모드로 점검합니다. 페이지를 볼 때마다 일회용 식별자가 부여되고, 페이지 내용과 입력값은 가려집니다. <code>clarity.ms</code>를 차단하면 점검도 멈춥니다.</p></>)}
+    {CLARITY_ID && (<><h2>Microsoft Clarity(쿠키 없음)</h2><p>페이지 안정성은 쿠키 없는 모드의 Microsoft Clarity로 측정합니다. Clarity는 쿠키를 저장하지 않고, 페이지 조회마다 일회용 식별자가 부여되며, 페이지 내용과 입력하신 내용은 가려집니다. <code>clarity.ms</code>를 차단하면 측정이 중단됩니다.</p></>)}
     <h2>입력하신 내용</h2>
-    <p>계산은 브라우저 안에서 이루어집니다. 입력하신 청구 금액, 통장 잔액, 급여, 날짜는 어떤 서버로도 전송되지 않으며 페이지를 닫으면 사라집니다.</p>
+    <p>계산은 이용자의 브라우저에서 이루어집니다. 입력하신 내용은 어떤 서버로도 전송되지 않으며 페이지를 닫으면 사라집니다.</p>
     <p>문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. 최종 수정일: {LAST_UPDATED}.</p>
   </div>
 </PageLayout>

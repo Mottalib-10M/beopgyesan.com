@@ -25,8 +25,8 @@ const lang = 'ko';
     <p>사이트 고유의 글, 그래픽, 계산기, 코드는 보호되며 발행인에게 권리가 있습니다. 원문 페이지 링크를 밝히는 짧은 인용은 허용합니다. 인용한 법령은 그대로 공공 저작물입니다.</p>
     <h2>계산기 퍼가기</h2><p>인지대·송달료 계산기는 표시된 링크를 유지하는 조건으로 iframe을 이용해 무료로 게시할 수 있습니다. <a href={route('widget', lang)}>계산기 퍼가기</a> 페이지를 참고하십시오.</p>
     {/* gen-legal-pages:terms */}
-    <h2>개인정보와 쿠키</h2>
-    {GA4_ID ? (<p>계산기에 입력하신 내용은 브라우저에만 남습니다. 이 사이트는 광고 없이 Google Analytics 방문 통계 쿠키(<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 최대 13개월)를 사용합니다{CLARITY_ID && '. 페이지 안정성은 쿠키 미사용 모드의 Microsoft Clarity로 점검합니다'}. 자세한 내용, 처리 근거, 거부 방법은 <a href={route('privacy', lang)}>개인정보 처리방침</a>과 <a href={route('cookies', lang)}>쿠키 안내</a>에 있습니다.</p>) : (<p>계산기에 입력하신 내용은 브라우저에만 남고, 이 사이트는 쿠키를 저장하지 않습니다{CLARITY_ID && '. 페이지 안정성은 쿠키 미사용 모드의 Microsoft Clarity로 익명 점검합니다'}. 「개인정보 보호법」상 개인정보도 수집하지 않습니다. <a href={route('privacy', lang)}>개인정보 처리방침</a>과 <a href={route('cookies', lang)}>쿠키 안내</a>를 참고하십시오.</p>)}
+    <h2>개인정보 및 쿠키</h2>
+    {GA4_ID ? (<p>계산기에 입력하신 내용은 브라우저에만 남습니다. 이 사이트는 Google Analytics 방문자 측정 쿠키(<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 최대 13개월)를 저장하며 광고는 없습니다{CLARITY_ID && '. 페이지 안정성은 쿠키 없이 Microsoft Clarity로 측정합니다'}. 자세한 내용, 법적 근거 및 거부 방법: <a href={route('privacy', lang)}>개인정보처리방침</a> 및 <a href={route('cookies', lang)}>쿠키</a> 페이지.</p>) : (<p>계산기에 입력하신 내용은 브라우저에만 남으며 이 사이트는 쿠키를 저장하지 않습니다{CLARITY_ID && '. 페이지 안정성은 쿠키 없이 Microsoft Clarity로 익명 측정합니다'}. <a href={route('privacy', lang)}>개인정보처리방침</a> 및 <a href={route('cookies', lang)}>쿠키</a> 페이지를 참조하십시오.</p>)}
     {/* /gen-legal-pages:terms */}
     <h2>신고</h2><p>불법 콘텐츠나 법령 요약의 오류는 페이지 주소와 사유를 적어 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 알려 주십시오.</p>
     <p>최종 수정일: {LAST_UPDATED}.</p>

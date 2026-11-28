@@ -1,58 +1,59 @@
 ---
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_URL } from '../../data/site-config';
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_URL } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'ko';
-const title = '법계산 개인정보 처리방침: 입력값은 브라우저에만 남습니다';
-const description = GA4_ID ? '법계산 개인정보 처리방침입니다. 광고 없는 Google Analytics 방문 통계, 브라우저에만 남는 입력값, 호스팅 접속 기록, GDPR상 권리와 감독기관을 안내합니다.' : '법계산 개인정보 처리방침입니다. 입력값은 브라우저에만 남고 쿠키와 회원가입이 없으며, 호스팅 접속 기록, GDPR상 권리와 감독기관(CNIL)을 안내합니다.';
+const title = `개인정보처리방침 – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? '쿠키를 사용하는 Google Analytics 방문자 측정(광고 없음), 브라우저에만 남는 입력값, 호스팅 업체 로그, 이용자의 권리와 감독기관을 안내합니다.' : '브라우저에만 남는 입력값, 쿠키 미사용, 호스팅 업체 로그 등 이 사이트의 개인정보 처리와 이용자의 권리, 감독기관을 안내합니다.';
 ---
 {/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
-     les marqueurs site:debut et site:fin. */}
-<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: '개인정보 처리방침' }]} showAuthor={false}>
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: '개인정보처리방침' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
-    <h1>개인정보 처리방침</h1>
+    <h1>개인정보처리방침</h1>
     {/* site-tete:debut */}
     {/* 2026-11-27 (trame D, modèle jaesangyesan.com) : la réponse rassurante d'abord, le cadre juridique ensuite. */}
     <p class="rounded-lg border border-navy-200 bg-white px-4 py-3"><strong>입력하신 금액과 날짜는 어떤 서버로도 전송되지 않습니다.</strong> 계산은 모두 휴대폰이나 컴퓨터의 브라우저 안에서 이루어집니다. 회원가입이 없고 이름, 주민등록번호, 이메일 주소도 묻지 않습니다.</p>
     {/* site-tete:fin */}
-    <p>이 방침은 {SITE_URL} 이용과 관련된 개인정보 처리를 유럽연합 일반개인정보보호규정(GDPR, Regulation (EU) 2016/679) 제12조부터 제14조에 따라 설명합니다. 발행인이 프랑스에 소재하므로 GDPR이 적용됩니다.</p>
-    <h2>1. 개인정보 처리자</h2>
+    <p>이 페이지는 {SITE_URL} 이용과 관련된 개인정보 처리를 규정(EU) 2016/679(GDPR) 제12조~제14조 및 대한민국 이용자에 대해서는 「개인정보 보호법」에 따라 설명합니다.</p>
+    <h2>1. 개인정보처리자</h2>
     <LegalIdentity lang={lang} />
-    <p>개인정보에 관한 문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. GDPR 제37조의 요건에 해당하지 않아 개인정보 보호책임자(DPO)는 따로 지정하지 않았습니다.</p>
+    <p>개인정보에 관한 문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. GDPR 제37조의 요건에 해당하지 않으므로 개인정보 보호책임자(DPO)를 지정하지 않았습니다.</p>
     <h2>2. 입력하신 내용은 브라우저에만 남습니다</h2>
-    <p>이 사이트의 계산은 모두 브라우저 안에서 이루어집니다. 입력하신 청구 금액, 통장 잔액, 급여, 채무, 보증금, 날짜는 <strong>어떤 서버로도 전송되지 않으며</strong>, 어디에도 저장되지 않고 어떤 식별자와도 연결되지 않습니다. 회원가입, 이름, 주민등록번호, 이메일 주소를 요구하지 않습니다. 공유 링크에는 입력값이 주소에 담기므로 원하는 사람에게만 보내십시오.</p>
-    <p>입력값이 브라우저 밖으로 나가지 않으므로, 이 사이트는 「개인정보 보호법」에서 말하는 개인정보를 수집하지 않습니다. 저희에게 무언가를 보내실 수 있는 경로는 문의 이메일 하나뿐입니다.</p>
+    <p>이 사이트의 계산은 이용자의 브라우저에서 실행됩니다. 입력하신 금액, 날짜, 상황은 <strong>어떤 서버로도 전송되지 않으며</strong>, 어디에도 저장되지 않고, 어떤 식별자와도 연결되지 않습니다. 이 사이트는 계정, 이름, 이메일 주소를 요구하지 않습니다. 공유 링크에는 입력하신 내용이 페이지 주소에 담기므로, 원하는 사람에게만 보내십시오.</p>
     <h2>3. 처리 내용</h2>
-    <h3>호스팅 접속 기록</h3>
-    <p>호스팅 업체는 요청마다 IP 주소, 일시, 요청한 페이지, 브라우저, 유입 페이지를 기록합니다. 목적은 서비스 보안과 장애 진단이며, 처리 근거는 발행인의 정당한 이익(GDPR 제6조 제1항 f호)입니다. 보존 기간은 호스팅 업체의 정책을 따릅니다.</p>
+    <h3>호스팅 업체의 접속 로그</h3>
+    <p>호스팅 업체는 요청마다 IP 주소, 날짜와 시간, 요청한 페이지, 브라우저, 이전 페이지를 기록합니다. 목적: 서비스 보안 및 장애 진단. 법적 근거: 운영자의 정당한 이익(GDPR 제6조 제1항 f호). 보존 기간: 호스팅 업체의 정책에 따릅니다.</p>
     {GA4_ID ? (<>
-    <h3>Google Analytics 방문 통계</h3>
-    <p>이 사이트는 방문 수를 세고 어떤 페이지가 유용한지 파악하기 위해 Google Analytics 4를 사용합니다. 수집 항목은 조회한 페이지, 유입 페이지, 체류 시간, 기기와 브라우저 종류, 대략적인 국가와 도시입니다. 이를 위해 기기에 두 개의 쿠키를 저장합니다. <code>_ga</code>는 무작위 식별자로 방문자를 구분하고, <code>_ga_{GA4_ID.replace('G-', '')}</code>는 방문 상태를 유지합니다. 보존 기간은 최대 13개월(390일)이며 방문할 때마다 연장되지 않습니다. Google의 기본값은 2년입니다.</p>
-    <p>IP 주소는 익명 처리됩니다. Google Analytics 4는 IP 주소를 기록하거나 저장하지 않고, 수집 시점에 대략적인 국가와 도시를 파악하는 데에만 씁니다. Google Analytics로 보내는 페이지 주소에서는 매개변수를 제거하므로 공유 링크에 담긴 입력값은 포함되지 않습니다. 이 사이트에는 광고가 없으며 광고 저장, 광고 사용자 데이터, 광고 개인화, Google 신호 기능은 모두 꺼 두었고, 통계 데이터를 광고주와 공유하지 않습니다.</p>
-    <p>목적: 방문 통계. 처리 근거: 발행인의 정당한 이익(GDPR 제6조 제1항 f호). 제공자: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google의 보존 기간: 방문 단위·식별자 단위 데이터는 14개월 후 삭제되며 익명 합계만 남습니다.</p>
+    <h3>Google Analytics를 이용한 방문자 측정</h3>
+    <p>이 사이트는 방문 수를 세고 어떤 페이지가 유용한지 파악하기 위해 Google Analytics 4를 사용합니다. 수집 항목은 조회한 페이지, 이전 페이지, 방문 시간, 기기 및 브라우저 유형, 대략적인 국가와 도시입니다. 이를 위해 Google Analytics는 이용자의 기기에 두 개의 쿠키를 저장합니다. <code>_ga</code>는 무작위 식별자로 방문자를 구분하고, <code>_ga_{GA4_ID.replace('G-', '')}</code>는 방문 상태를 유지합니다. 보존 기간은 최대 13개월(390일)로 설정되어 있으며 방문할 때마다 연장되지 않습니다. Google의 기본 설정은 2년입니다.</p>
+    <p>IP 주소는 익명 처리됩니다. Google Analytics 4는 IP 주소를 기록하거나 보관하지 않으며, 수집 시점에 대략적인 국가와 도시를 파악하는 데에만 사용합니다. Google Analytics로 전송되는 페이지 주소에서는 매개변수가 제거되므로 공유 링크에 담긴 입력값은 포함되지 않습니다. 이 사이트는 광고를 게재하지 않습니다. 광고 저장, 광고 사용자 데이터, 광고 개인 최적화 및 Google 신호는 비활성화되어 있으며, 측정 데이터는 어떤 광고주와도 공유되지 않습니다.</p>
+    <p>목적: 방문자 측정. 법적 근거: 운영자의 정당한 이익(GDPR 제6조 제1항 f호). 제공자: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, 아일랜드. Google의 보존 기간: 방문 및 식별자 수준 데이터는 14개월 후 삭제되며, 익명 합계만 남습니다.</p>
     </>) : (<>
-    <h3>방문 통계 없음</h3>
-    <p>이 사이트는 쿠키를 저장하지 않으며 (no cookies), 방문 분석 도구나 광고 도구도 쓰지 않습니다.</p>
+    <h3>방문자 측정 없음</h3>
+    <p>이 사이트는 쿠키를 저장하지 않으며 분석 도구나 광고 도구를 사용하지 않습니다.</p>
     </>)}
     {CLARITY_ID && (<>
-    <h3>Microsoft Clarity를 이용한 안정성 점검(쿠키 미사용 모드)</h3>
-    <p>오류, 느린 페이지, 반응하지 않는 버튼을 찾기 위해 Microsoft Clarity를 쿠키 미사용 모드로 사용합니다. 페이지를 볼 때마다 별도의 식별자가 부여되고, 페이지 내용과 입력값은 가려집니다. Clarity는 페이지 구조, 클릭, 스크롤, 기기 종류, 로딩 시간, 오류를 받습니다. 목적: 사이트 안정성. 처리 근거: 발행인의 정당한 이익(GDPR 제6조 제1항 f호). 제공자: Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland. 보존 기간: 페이지 기록 30일, 집계 데이터 최대 13개월.</p>
+    <h3>Microsoft Clarity를 이용한 기술적 안정성 측정(쿠키 없음)</h3>
+    <p>오류, 느린 페이지, 반응하지 않는 버튼을 찾기 위해 이 사이트는 Microsoft Clarity를 쿠키 없는 모드로 사용합니다. Clarity는 쿠키를 저장하지 않고, 페이지 조회마다 별도의 식별자가 부여되며, 페이지 텍스트와 입력하신 내용은 가려집니다. Clarity는 페이지 구조, 클릭, 스크롤, 기기 유형, 로딩 시간, 오류를 수신합니다. 목적: 사이트 안정성. 법적 근거: 운영자의 정당한 이익(GDPR 제6조 제1항 f호). 제공자: Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, 아일랜드. 보존 기간: 페이지 기록은 30일, 집계 데이터는 최대 13개월입니다.</p>
     </>)}
     <h3>보내 주신 메시지</h3>
-    <p>문의 주소로 연락하시면 이메일 주소와 메시지를 답변과 오류 수정에 필요한 기간 동안 보관하고, 마지막 연락일로부터 3년 안에 삭제합니다. 소송 서류나 개인 문서는 보내지 마십시오. 받더라도 삭제합니다. 처리 근거는 발행인의 정당한 이익(GDPR 제6조 제1항 f호)입니다.</p>
-    <h2>4. 제공받는 자</h2>
-    <p>어떤 정보도 판매, 대여, 제3자 제공하지 않으며, 사건이나 연락처를 변호사에게 넘기지 않습니다. 접근은 호스팅 업체{GA4_ID && ', Google Analytics를 위한 Google Ireland Limited'}{CLARITY_ID && ', Clarity를 위한 Microsoft Ireland Operations Limited'}로 한정되며, 이들은 GDPR 제28조에 따른 수탁자로 처리합니다. 사이트에서 운영되는 광고 네트워크는 없습니다.</p>
+    <p>연락처 주소로 메일을 보내시면, 이메일 주소와 메시지는 답변하고 필요한 경우 오류를 수정하는 데 필요한 기간 동안 보관한 뒤, 마지막 연락일로부터 늦어도 3년 이내에 삭제합니다. 법적 근거: 운영자의 정당한 이익(GDPR 제6조 제1항 f호).</p>
+    <h2>4. 수령인</h2>
+    <p>어떤 데이터도 판매, 대여 또는 양도하지 않습니다. 데이터에 접근할 수 있는 곳은 호스팅 업체{GA4_ID && ', Google Analytics의 Google Ireland Limited'}{CLARITY_ID && ', Clarity의 Microsoft Ireland Operations Limited'}뿐이며, 이들은 GDPR 제28조에 따른 수탁처리자입니다. 이 사이트에서는 어떤 광고 네트워크도 운영되지 않습니다.</p>
     <h2>5. 유럽연합 밖으로의 이전</h2>
-    <p>호스팅 접속 기록은 미국에서 처리될 수 있습니다.{GA4_ID && ' Google Analytics 데이터는 미국의 Google LLC로 이전될 수 있습니다.'}{CLARITY_ID && ' Clarity 데이터는 미국의 Microsoft Corporation으로 이전될 수 있습니다.'} 이러한 이전은 EU–미국 데이터 프라이버시 프레임워크와 유럽연합 집행위원회의 표준계약조항에 근거합니다.</p>
-    <h2>6. 정보주체의 권리</h2>
-    <p>GDPR 제15조부터 제22조에 따라 열람권, 정정권, 삭제권, 처리제한권, 반대권, 개인정보 이동권을 가지십니다. <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 요청하시면 1개월 안에 답변드립니다. 회원 계정이 없으므로 대개 귀하를 식별할 수 있는 정보를 보유하고 있지 않으며, 그 경우 그렇다고 알려 드립니다.</p>
-    {GA4_ID && (<p>저희에게 연락하지 않고 방문 통계를 거부하시려면 브라우저 설정에서 쿠키를 차단하거나 삭제하시거나, <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics 차단 브라우저 부가 기능</a>을 설치하십시오. 사이트는 똑같이 작동합니다.</p>)}
-    {CLARITY_ID && (<p>안정성 점검을 거부하시려면 브라우저나 콘텐츠 차단 도구에서 <code>clarity.ms</code> 도메인을 차단하십시오.</p>)}
-    <p>감독기관에 민원을 제기하실 수 있습니다: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>).</p>
+    <p>호스팅 업체의 로그는 미국에서 처리될 수 있습니다.{GA4_ID && ' Google Analytics 데이터는 미국의 Google LLC로 이전될 수 있습니다.'}{CLARITY_ID && ' Clarity 데이터는 미국의 Microsoft Corporation으로 이전될 수 있습니다.'} 이러한 이전은 EU–미국 데이터 프라이버시 프레임워크(EU–U.S. Data Privacy Framework)와 유럽연합 집행위원회의 표준계약조항에 근거합니다.</p>
+    <h2>6. 이용자의 권리</h2>
+    <p>이용자는 GDPR 제15조~제22조에 따른 열람, 정정, 삭제, 처리 제한, 반대 및 이동의 권리를 가집니다. <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 연락해 주시면 1개월 이내에 답변합니다. 이용자 계정이 없으므로 대부분의 경우 이용자를 식별할 수 있는 데이터를 보유하고 있지 않으며, 그 경우 그 사실을 알려 드립니다.</p>
+    {GA4_ID && (<p>연락하지 않고 방문자 측정을 거부하려면 브라우저 설정에서 쿠키를 차단하거나 삭제하거나, <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics 차단 브라우저 부가기능</a>을 설치하십시오. 사이트는 동일하게 작동합니다.</p>)}
+    {CLARITY_ID && (<p>안정성 측정의 경우: 브라우저 또는 콘텐츠 차단기로 <code>clarity.ms</code> 도메인을 차단하십시오.</p>)}
+    <p>감독기관에 민원을 제기하실 수 있습니다: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>). 대한민국에서는 개인정보보호위원회(PIPC) 또는 한국인터넷진흥원 개인정보침해 신고센터(privacy.kisa.or.kr, ☎ 118)에도 문의하실 수 있습니다.</p>
     <h2>7. 자동화된 결정 없음</h2>
-    <p>계산 결과는 귀하의 요청에 따라 귀하가 입력한 값으로 브라우저에서 만들어진 추정치입니다. 법적 효력이 없고 법원이나 기관을 구속하지 않으며, GDPR 제22조의 자동화된 결정에 해당하지 않습니다. 프로파일링도 하지 않습니다.</p>
-    <p><a href={route('cookies', lang)}>쿠키 안내</a>도 함께 참고하십시오. 최종 수정일: {LAST_UPDATED}.</p>
+    <p>계산 결과는 이용자의 요청에 따라 이용자가 입력한 내용으로 이용자의 브라우저에서 산출한 추정치입니다. 어떠한 법적 효과도 없으며 GDPR 제22조에 따른 자동화된 결정이 아닙니다. 프로파일링은 하지 않습니다.</p>
+    <p><a href={route('cookies', lang)}>쿠키</a> 페이지도 참조하십시오. 최종 수정일: {LAST_UPDATED}.</p>
   </div>
 </PageLayout>
