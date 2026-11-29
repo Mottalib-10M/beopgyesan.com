@@ -147,3 +147,11 @@ main td[data-long] { text-align: left; }
 .bande { background: var(--color-accent-50); box-shadow: 0 0 0 100vmax var(--color-accent-50); clip-path: inset(0 -100vmax); padding-block: 1rem; }
 summary { list-style: none; } summary::-webkit-details-marker { display: none; }
 .mini-bloc { border: 1px solid var(--color-accent-200); border-top: 6px solid var(--color-taeguk-red); border-radius: .75rem; margin-block: 1.5rem; }
+/* 2026-11-29 (check-rendu 12, MASTERFACTORY §10.3) : fil d'Ariane dans le bandeau du titre, aucune bande blanche sous l'en-tête. */
+main:has(:is(.hero, .heros, .hero-band, .bandeau, [data-hero])) > [data-fil] { background: #0047A0; border-image: conic-gradient(#0047A0 0 0) fill 0 / 0 / 0 100vmax 2px; position: relative; z-index: 1; padding-bottom: .25rem; }
+main:has(:is(.hero, .heros, .hero-band, .bandeau, [data-hero])) > [data-fil] :is(nav, ol, li, a, span, p, time) { color: #fff !important; }
+main:has(:is(.hero, .heros, .hero-band, .bandeau, [data-hero])) > [data-fil] + div, main:has(:is(.hero, .heros, .hero-band, .bandeau, [data-hero])) > [data-fil] + div > article:first-child > :is(.hero, .heros, .hero-band, .bandeau, [data-hero]):first-child { padding-top: 0 !important; margin-top: 0 !important; }
+main > [data-fil] + :is(.hero, .heros, .hero-band, .bandeau, [data-hero]) { margin-top: 0 !important; }
+/* Accueil (sans fil d'Ariane) : le bandeau colle à l'en-tête. */
+main > :is(.hero, .heros, .hero-band, .bandeau, [data-hero]):first-child, main:not(:has(> [data-fil])) > div:first-child > :is(.hero, .heros, .hero-band, .bandeau, [data-hero]):first-child { margin-top: 0 !important; }
+main:not(:has(> [data-fil])) > div:first-child:has(> :is(.hero, .heros, .hero-band, .bandeau, [data-hero]):first-child) { padding-top: 0 !important; }
