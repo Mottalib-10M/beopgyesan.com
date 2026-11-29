@@ -22,7 +22,7 @@ const exBrut = M.injiBrut(25_000_000);
 const sal = M.salaire(4_000_000);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: ko ? '홈' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header class="heros"><h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1></header>
   {ko ? (
   <div class="prose prose-slate max-w-none">
     <p>법계산의 계산기는 국가법령정보센터(law.go.kr)에 공포된 법령, 대법원과 각급 법원의 공지, 정부 부처의 고시에 적힌 숫자만 씁니다. 모든 금액, 비율, 기간은 한 파일에 모여 있고, 각 숫자 옆에 근거 조문과 확인 날짜가 붙어 있습니다. 마지막 확인일은 <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>입니다. 페이지 본문은 숫자를 직접 적지 않고 이 파일에서 읽어 오므로, 법이 바뀌면 한 곳만 고치면 모든 페이지가 함께 바뀝니다.</p>

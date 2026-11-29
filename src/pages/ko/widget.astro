@@ -7,9 +7,9 @@ const lang = 'ko';
 const code = `<iframe src="${SITE_URL}/embed/beopwon-biyong/" title="법원 인지대·송달료 계산기" width="100%" height="900" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="법계산 위젯: 인지대·송달료 계산기를 무료로 퍼가기" description="소송과 지급명령의 인지대·송달료 계산기를 iframe 코드 한 줄로 무료로 게시하세요. 회원가입과 쿠키가 없고, 금액은 법령 개정에 맞춰 바로 갱신됩니다." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: '홈', path: route('home', lang) }, { name: '계산기 퍼가기', path: route('widget', lang) }])]} breadcrumbs={[{ label: '계산기 퍼가기' }]} showAuthor={false}>
-  <header class="mb-6">
-    <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">인지대·송달료 계산기 퍼가기</h1>
-    <p class="mt-3 text-lg text-navy-700">코드 한 줄만 복사하면 됩니다. 회원가입도 비용도 없습니다. 커뮤니티, 주민센터, 지역 언론에서 1분 만에 게시할 수 있습니다.</p>
+  <header class="heros">
+    <h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">인지대·송달료 계산기 퍼가기</h1>
+    <p class="mt-2 text-base sm:text-lg">코드 한 줄만 복사하면 됩니다. 회원가입도 비용도 없습니다. 커뮤니티, 주민센터, 지역 언론에서 1분 만에 게시할 수 있습니다.</p>
   </header>
   <div class="prose prose-slate max-w-none">
     <pre class="overflow-x-auto rounded-lg bg-navy-900 p-4 text-sm text-white"><code>{code}</code></pre>

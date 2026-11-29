@@ -8,7 +8,7 @@ import { P } from '../../lib/engine/params';
 const lang = 'ko';
 ---
 <PageLayout title="법계산 사이트 소개: 누가, 왜 법령 원문으로 계산하나요" description="법계산을 누가 운영하는지, 왜 인지대·송달료·압류금지 금액을 국가법령정보센터 법령 원문으로 계산하는지, 수치의 출처와 저희가 하지 않는 일을 밝힙니다." lang={lang} noindex={true} showAuthor={false} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: '홈', path: route('home', lang) }, { name: '사이트 소개', path: route('about', lang) }])]} breadcrumbs={[{ label: '사이트 소개' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">법계산 소개</h1></header>
+  <header class="heros"><h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">법계산 소개</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>법계산은 프랑스에 소재한 Radif Partners가 운영합니다. 지급명령을 신청하기 전, 통장이 압류된 직후, 집주인이 보증금을 돌려주지 않을 때 가장 먼저 떠오르는 질문, 즉 비용은 얼마인지, 얼마까지 보호되는지, 시간은 얼마나 걸리는지에 답하기 위해 만들었습니다.</p>

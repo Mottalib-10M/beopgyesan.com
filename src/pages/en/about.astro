@@ -8,7 +8,7 @@ import { P } from '../../lib/engine/params';
 const lang = 'en';
 ---
 <PageLayout title="Beopgyesan: who publishes this Korean legal cost calculator" description="Who publishes Beopgyesan, why it computes Korean court fees, seizure limits and fines from statutes on law.go.kr, where each figure comes from, what we are not." lang={lang} noindex={true} showAuthor={false} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Beopgyesan</h1></header>
+  <header class="heros"><h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">About Beopgyesan</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Beopgyesan (법계산) is published by Radif Partners, a company based in France. It answers the questions you face before filing a payment order, after your bank account is frozen or when your landlord will not return the deposit: how much will this cost, how much is protected, and how long will it take?</p>

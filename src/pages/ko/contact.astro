@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'ko';
 ---
 <PageLayout title="법계산 문의: 오류 제보와 계산기 퍼가기 안내" description="바뀐 금액이나 반영되지 않은 법령 개정을 제보하거나 계산 방법을 묻고, 계산기를 퍼가실 때 연락하실 곳입니다. 개별 법률 상담은 하지 않습니다." lang={lang} noindex={true} breadcrumbs={[{ label: '문의' }]} showAuthor={false}>
+  <header class="heros"><h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">문의</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>문의</h1>
     <p>연락처는 하나뿐이며 매주 확인합니다: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. 전화나 문의 양식은 운영하지 않습니다.</p>
     <h2>오류 제보</h2>
     <p>바뀐 출처의 링크(law.go.kr 조문, 법원이나 기관의 공지)를 보내 주시거나, 입력값만 담긴 계산기 링크를 보내 주십시오. 신분증, 소송 서류, 사건 기록 등 개인 문서는 보내지 마십시오. 저희에게 필요하지 않으며, 받더라도 삭제합니다. 처리 절차는 <a href={route('editorial', lang)}>편집 원칙</a>에 적어 두었습니다.</p>

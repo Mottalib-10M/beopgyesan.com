@@ -113,7 +113,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-4 rounded-xl bg-white p-3 sm:p-4">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+        {/* Colonnes collantes (écran assez haut) : pas de grand vide sous la plus courte (MASTERFACTORY §17.2). */}
+        <form className="self-start [@media(min-width:640px)_and_(min-height:700px)]:sticky [@media(min-width:640px)_and_(min-height:700px)]:top-6 space-y-3" onSubmit={(e) => e.preventDefault()}>
           {fixes.map((i) => (
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>
@@ -134,7 +135,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </details>
           )}
         </form>
-        <div aria-live="polite" data-resultat className="rounded-lg bg-accent-50 p-4">
+        <div aria-live="polite" data-resultat className="self-start [@media(min-width:640px)_and_(min-height:700px)]:sticky [@media(min-width:640px)_and_(min-height:700px)]:top-6 rounded-lg bg-accent-50 p-4">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>

@@ -12,8 +12,8 @@ const description = GA4_ID ? 'Google Analytics 방문자 측정 쿠키만 사용
      les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
      à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: '쿠키' }]} showAuthor={false}>
+  <header class="heros"><h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">쿠키</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>쿠키</h1>
     {GA4_ID ? (<>
     <p>이 사이트는 Google Analytics 방문자 측정 쿠키만 저장합니다. 저장되는 쿠키는 이 방문자 측정용 쿠키가 전부입니다. 처리에 관한 자세한 내용은 <a href={route('privacy', lang)}>개인정보처리방침</a>에 있습니다.</p>
     <h2>저장되는 쿠키</h2>
