@@ -10,7 +10,7 @@ export const CURRENCY = 'KRW';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-25';
-export const LAST_UPDATED = '2026-11-25';
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"ko": "한국의 소송·압류·채무조정·벌금 비용과 기간을 법령 원문으로 계산하는 독립 계산기 발행인", "en": "Publisher of an independent calculator for the cost and timing of lawsuits, seizures, debt relief and fines in South Korea, built from the statutes"};
 export const AUTHOR_DESC: Record<string, string> = {"ko": "Radif Partners는 국가법령정보센터(law.go.kr)의 법령 원문과 대법원·법원 전자소송·신용회복위원회·경찰청이 공개한 기준을 읽고, 날짜와 출처를 밝혀 계산기에 옮깁니다. 변호사·법무사가 아니며 사건을 소개하거나 연락처를 넘기지 않습니다.", "en": "Radif Partners reads the statutes on Korea's National Law Information Center (law.go.kr) and the figures published by the Supreme Court, the e-court, the Credit Counseling and Recovery Service and the National Police Agency, then turns them into dated, sourced calculators. We are not lawyers, refer no cases and pass on no contact details."};
