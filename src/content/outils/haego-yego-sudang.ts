@@ -13,6 +13,8 @@ const EX = preavis(3_000_000, W.weeklyHoursMax, 12, 0).montant;
 /** Cas du tableau : salaire mensuel, heures par semaine. Le premier = salaire minimum mensuel 2026. */
 const CAS = (min: number): Array<[number, number]> => [[min, W.weeklyHoursMax], [2_500_000, W.weeklyHoursMax], [3_000_000, W.weeklyHoursMax], [4_000_000, W.weeklyHoursMax], [5_000_000, W.weeklyHoursMax], [1_200_000, 20]];
 
+/** Millésime du salaire minimum au jour du build : 10 700 wons dès le 1er janvier 2027 (minimumwage.go.kr, lu le 2026-12-24). */
+const anMin = (h: { today: string }): '2026' | '2027' => (h.today >= '2027-01-01' ? '2027' : '2026');
 export default defineGuide({
   id: 'haego-yego-sudang',
   group: 'travail',
@@ -30,7 +32,7 @@ export default defineGuide({
     intro: (h) => `사업주가 해고하려면 ${h.num(W.noticeDays)}일 전에 알려야 하고, 그러지 않았다면 ${h.num(W.noticeDays)}일분 이상의 통상임금을 해고예고수당으로 줘야 합니다. <!--ex-->월 통상임금 ${h.man(3_000_000)}인 주 ${h.num(W.weeklyHoursMax)}시간 근로자라면 ${h.won(EX)}입니다.<!--/ex-->`,
     resume: (h) => `해고예고수당은 사업주가 근로자를 해고하면서 ${h.num(W.noticeDays)}일 전에 예고하지 않았을 때 지급해야 하는 ${h.num(W.noticeDays)}일분 이상의 통상임금입니다(근로기준법 제26조). 금액은 통상시급에 1일 소정근로시간을 곱한 1일 통상임금에 ${h.num(W.noticeDays)}일을 곱해 구합니다. 주 ${h.num(W.weeklyHoursMax)}시간 근로자는 유급 주휴시간을 더해 월 ${h.num(h.M.heuresMois(W.weeklyHoursMax))}시간으로 시급을 나누므로, 월 통상임금 ${h.man(3_000_000)}이면 ${h.won(EX)}입니다. 예고를 했더라도 ${h.num(W.noticeDays)}일에 하루라도 모자라면 ${h.num(W.noticeDays)}일분 전액을 줘야 합니다. 다만 계속 근로한 기간이 ${h.num(W.noticeMinMonths)}개월 미만인 근로자, 천재·사변 등 부득이한 사유로 사업을 계속할 수 없는 경우, 근로자가 고의로 사업에 막대한 지장을 주어 고용노동부령이 정한 사유에 해당하는 경우에는 예고 의무가 없습니다. 이 규정은 상시 근로자 ${h.num(W.minEmployees)}명 미만 사업장에도 적용되고, 해고가 정당한지와는 별개로 판단합니다.`,
     body: (h) => {
-      const min = h.P.labor.minWage['2026'] * h.M.heuresMois(W.weeklyHoursMax);
+      const an = anMin(h), min = h.P.labor.minWage[an] * h.M.heuresMois(W.weeklyHoursMax);
       return `
 <h2>해고예고 의무: ${h.num(W.noticeDays)}일 전 예고 또는 ${h.num(W.noticeDays)}일분 임금</h2>
 <p>${h.src('geungi26', '근로기준법 제26조')}에 따라 사업주는 근로자를 해고하려면 적어도 ${h.num(W.noticeDays)}일 전에 예고해야 합니다. 예고하지 않았다면 ${h.num(W.noticeDays)}일분 이상의 통상임금을 지급해야 하는데, 이 돈이 해고예고수당입니다. 갑자기 일자리를 잃은 근로자가 다음 일을 찾을 동안 생계를 유지하도록 하려는 제도입니다.</p>
@@ -46,7 +48,7 @@ export default defineGuide({
 ${h.table(['월 통상임금', '주 소정근로시간', '통상시급', '1일 통상임금', '해고예고수당'], CAS(min).map(([m, hs]) => {
   const r = h.M.preavis(m, hs, 12, 0);
   return [h.won(m), `${h.num(hs)}시간`, h.won(r.horaire), h.won(r.journalier), h.won(r.montant)];
-}), `계속 근로 12개월, 당일 해고 통보 기준. 첫 줄은 2026년 최저임금(시간급 ${h.won(h.P.labor.minWage['2026'])}) 월 환산액입니다. 계산기와 같은 엔진으로 계산했습니다.`, ['r', 'r', 'r', 'r', 'r'])}
+}), `계속 근로 12개월, 당일 해고 통보 기준. 첫 줄은 ${an}년 최저임금(시간급 ${h.won(h.P.labor.minWage[an])}) 월 환산액입니다. 계산기와 같은 엔진으로 계산했습니다.`, ['r', 'r', 'r', 'r', 'r'])}
 <p>단시간 근로자는 1주 소정근로시간을 ${h.num(W.workDaysPerWeek)}일로 나눈 시간이 1일 소정근로시간이 됩니다. 주 ${h.num(W.juhyuMinWeeklyHours)}시간 미만으로 일하는 초단시간 근로자는 주휴시간이 없으므로 월 시간 수가 그만큼 줄어듭니다.</p>
 
 <h2>해고예고수당을 받지 못하는 세 가지 경우</h2>
@@ -96,7 +98,7 @@ ${h.table(['월 통상임금', '주 소정근로시간', '통상시급', '1일 �
     intro: (h) => `A Korean employer must give ${h.num(W.noticeDays)} days' notice of dismissal or pay at least ${h.num(W.noticeDays)} days of ordinary wages instead. <!--ex-->On ${h.won(3_000_000)} a month for a ${h.num(W.weeklyHoursMax)}-hour week, that is ${h.won(EX)}.<!--/ex-->`,
     resume: (h) => `Dismissal notice pay (haego yego sudang, 해고예고수당) is the sum a Korean employer must pay when it dismisses a worker without giving at least ${h.num(W.noticeDays)} days' notice: no less than ${h.num(W.noticeDays)} days of ordinary wages (tongsang imgeum, 통상임금), under article 26 of the Labor Standards Act. It is worked out as the ordinary hourly wage times the contractual daily hours, times ${h.num(W.noticeDays)}. For a ${h.num(W.weeklyHoursMax)}-hour week, the monthly wage is divided by ${h.num(h.M.heuresMois(W.weeklyHoursMax))} paid hours, which include paid weekly rest, so ${h.won(3_000_000)} a month gives ${h.won(EX)}. Notice that falls even one day short of ${h.num(W.noticeDays)} days triggers the full amount. Three exceptions apply: a worker with less than ${h.num(W.noticeMinMonths)} months of continuous service; a natural disaster or similar event that makes it impossible to carry on the business; and deliberate serious harm to the business listed in a ministry ordinance. The rule covers workplaces of every size, including those with fewer than ${h.num(W.minEmployees)} employees, and applies whether or not the dismissal itself was justified.`,
     body: (h) => {
-      const min = h.P.labor.minWage['2026'] * h.M.heuresMois(W.weeklyHoursMax);
+      const an = anMin(h), min = h.P.labor.minWage[an] * h.M.heuresMois(W.weeklyHoursMax);
       return `
 <h2>The rule: ${h.num(W.noticeDays)} days' notice or ${h.num(W.noticeDays)} days' pay</h2>
 <p>${h.src('geungi26', 'Article 26 of the Labor Standards Act')} requires an employer to warn a worker at least ${h.num(W.noticeDays)} days before dismissal. Without that warning, it must pay at least ${h.num(W.noticeDays)} days of ordinary wages. The point is to give someone who loses their job suddenly enough to live on while they look for the next one.</p>
@@ -112,7 +114,7 @@ ${h.table(['월 통상임금', '주 소정근로시간', '통상시급', '1일 �
 ${h.table(['Monthly wage', 'Hours a week', 'Hourly', 'Daily', 'Notice pay'], CAS(min).map(([m, hs]) => {
   const r = h.M.preavis(m, hs, 12, 0);
   return [h.won(m), h.num(hs), h.won(r.horaire), h.won(r.journalier), h.won(r.montant)];
-}), `Twelve months of service, dismissed on the day. The first row is the 2026 minimum wage (${h.won(h.P.labor.minWage['2026'])} an hour) as a monthly sum. Same engine as the calculator.`, ['r', 'r', 'r', 'r', 'r'])}
+}), `Twelve months of service, dismissed on the day. The first row is the ${an} minimum wage (${h.won(h.P.labor.minWage[an])} an hour) as a monthly sum. Same engine as the calculator.`, ['r', 'r', 'r', 'r', 'r'])}
 <p>For part-time workers, daily hours are the weekly contractual hours divided by ${h.num(W.workDaysPerWeek)}. A worker contracted for fewer than ${h.num(W.juhyuMinWeeklyHours)} hours a week gets no paid weekly rest, so the monthly hour count is lower.</p>
 
 <h2>When no notice pay is owed</h2>

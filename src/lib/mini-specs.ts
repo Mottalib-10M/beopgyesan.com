@@ -66,8 +66,8 @@ const ENSUITE: Record<string, Record<Lang, string> | { sans: string }> = {
     ko: '같은 문서를 3부 만들어 우체국 창구에 냅니다 (상대방 1부, 우체국 보관 1부, 내 1부). 문안이 어려우면 대한법률구조공단(132)에 상의하세요.',
     en: 'Print three copies and take them to a post office counter (one for the other side, one kept by the post office, one for you). For help with the wording: Korea Legal Aid Corporation, 132.' },
   saechulbal: { // saechulbal-gigeum
-    ko: '새출발기금 누리집(새출발기금.kr)에서 본인 인증 뒤 채무를 조회해 신청합니다. 기한이 가까우니 먼저 새출발기금.kr이나 1660-1378에서 현재 신청기한을 확인하세요.',
-    en: 'Sign in on the Fresh Start Fund site (새출발기금.kr), check your debts and apply. The deadline is close: first confirm it on the site or at 1660-1378.' },
+    ko: '새출발기금 누리집(새출발기금.kr)에서 본인 인증 뒤 채무를 조회해 신청합니다. 먼저 새출발기금.kr이나 1660-1378에서 현재 신청기한을 확인하세요.',
+    en: 'Sign in on the Fresh Start Fund site (새출발기금.kr), check your debts and apply. First confirm the current deadline on the site or at 1660-1378.' },
   sago: { sans: 'Montant du barème d’assurance seulement ; aucune démarche du lecteur sourcée sur la page.' },
   sinbok: CCRS, sinsok: CCRS, workout: CCRS,
   sosong: { // minsa-sosong : 민사소송법 제110조 ; 전자소송

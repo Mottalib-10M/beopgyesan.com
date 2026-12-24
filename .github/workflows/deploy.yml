@@ -9,6 +9,10 @@ on:
     workflows: [update-data]
     types: [completed]
   workflow_dispatch:
+  # 1er et 2 janvier, heure de Séoul : date limite du 새출발기금 (31/12/2026) et salaire minimum 2027 (textes selon la date du build).
+  schedule:
+    - cron: '20 15 31 12 *'
+    - cron: '20 15 1 1 *'
 
 permissions:
   contents: read
